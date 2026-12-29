@@ -1783,6 +1783,16 @@ async function exportFullReportPDF() {
 
   if (!F) return;
 
+  // Perfis de leitor do CAEd (os mesmos do Fluir Diagnóstica)
+  const lim = (() => { try { const c = JSON.parse((Fluir.cache().config || {}).perfil_leitor || '{}'); return { iniciante: Number(c.iniciante) || 10, fluente: Number(c.fluente) || 20 }; } catch (e) { return { iniciante: 10, fluente: 20 }; } })();
+  const nivelOriginal = window.fluencyLevel;
+  window.fluencyLevel = function (ppm, modo) {
+    if (typeof isIncl === 'function' && isIncl()) return nivelOriginal(ppm, modo);
+    if (ppm >= lim.fluente) return { name: 'Leitor Fluente', color: '#22c55e', idx: 3 };
+    if (ppm >= lim.iniciante) return { name: 'Leitor Iniciante', color: '#f59e0b', idx: 1 };
+    return { name: 'Pré-Leitor', color: '#ef4444', idx: 0 };
+  };
+
   const sub = document.getElementById('home-sub');
   if (sub) sub.textContent = `Fluir Leitura · Turma ${F.turma.codigo}`;
 

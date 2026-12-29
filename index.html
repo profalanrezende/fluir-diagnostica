@@ -19,7 +19,7 @@
   --navy:#1c3d6e; --navy-2:#264f8c; --ink:#172033; --ink-2:#4a5672; --mute:#8a94ab;
   --bg:#f3f5f9; --card:#fff; --line:#e3e8f1; --teal:#0e9f8a; --teal-2:#0b8574;
   --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --info:#2563eb;
-  --l1:#dc2626; --l2:#ea580c; --l3:#d97706; --l4:#65a30d; --l5:#16a34a; --l6:#2563eb;
+  --l1:#9b1c1c; --l2:#e8590c; --l3:#f2a33a; --l4:#4fb3a0; --l5:#2f80ed; --l6:#1c3d6e; --p1:#b4451f; --p2:#dfa42b; --p3:#1f8a70;
   --r:14px; --sh:0 1px 2px rgba(23,32,51,.06),0 6px 20px rgba(23,32,51,.06);
   --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --head:'Lexend','Inter',system-ui,sans-serif;
 }
@@ -256,6 +256,179 @@ main{max-width:1040px;margin:0 auto;padding:22px 18px 40px}
 .btn-leitura{background:linear-gradient(135deg,#f97316,#ef4444);box-shadow:0 6px 16px -6px rgba(239,68,68,.6)}
 .btn-leitura svg{width:14px;height:14px}
 .btn-leitura:hover{filter:brightness(1.08)}
+
+/* ═══ v1.2 · níveis com texto legível ═══ */
+.nv.on[data-n=l3],.nv.on[data-n=l4]{color:#14212f}
+.legend b{color:#fff}
+/* ═══ navegação ═══ */
+.top-in{gap:18px}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav-i{position:relative;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;border:0;background:transparent;color:#c9d6ea;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.nav-i svg{width:17px;height:17px}
+.nav-i:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-i.on{background:rgba(255,255,255,.14);color:#fff}
+.nav-i.on::after{content:"";position:absolute;left:13px;right:13px;bottom:-11px;height:3px;border-radius:3px;background:var(--teal)}
+.nav-n{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;display:inline-grid;place-items:center}
+.crumb{display:inline-flex;align-items:center;gap:4px;margin:0 0 6px -4px;padding:4px 6px;border:0;background:none;color:var(--ink-2);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;border-radius:8px}
+.crumb:hover{color:var(--navy);background:#eef2f7}
+.crumb svg{width:15px;height:15px}
+@media (max-width:860px){
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;justify-content:space-around;gap:0;background:var(--navy);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(16,32,60,.25)}
+  .nav-i{flex-direction:column;gap:3px;font-size:11px;padding:6px 8px;flex:1}
+  .nav-i.on::after{display:none}
+  .nav-n{position:absolute;top:2px;right:calc(50% - 22px)}
+  main.com-nav{padding-bottom:84px}
+  .foot{padding-bottom:84px}
+  .enviar-bar{bottom:64px}
+}
+/* ═══ conversas ═══ */
+.convs{display:grid;gap:8px}
+.convs.mini{margin-top:10px;gap:6px}
+.conv{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.conv:hover{border-color:#b9c7da;box-shadow:0 4px 14px -6px rgba(28,61,110,.25)}
+.conv:active{transform:scale(.995)}
+.conv.nova{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+.conv.compacta{padding:8px 12px;background:#f7f9fc;align-items:center}
+.conv-ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#e8f6f3;color:var(--teal)}
+.conv-ic.sol{background:#fff4e0;color:#b45309}
+.conv-ic svg{width:16px;height:16px}
+.conv.compacta .conv-ic{width:24px;height:24px}
+.conv-c{flex:1;min-width:0;display:grid;gap:3px}
+.conv-t{font-size:13px;color:var(--ink-2)}
+.conv-t b{color:var(--ink)}
+.conv-p{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv.compacta .conv-p{font-size:13px}
+.conv-m{flex:none;display:grid;justify-items:end;gap:4px}
+.conv-m small{font-size:11.5px;color:var(--mute)}
+.conv-r{color:var(--teal)!important;font-weight:600}
+.composer{padding:14px 16px;margin-bottom:16px}
+.composer .f{margin-bottom:10px}
+.composer-acts{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.composer-acts select{max-width:220px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#e9eef5;margin-bottom:14px;flex-wrap:wrap}
+.seg-i{border:0;background:transparent;padding:8px 14px;border-radius:9px;font:600 13.5px Inter,system-ui,sans-serif;color:var(--ink-2);cursor:pointer}
+.seg-i.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(28,61,110,.15)}
+.seg-i b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--teal);color:#fff;font-size:11px;margin-left:4px}
+.sel-c{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:#fff}
+.lnk-n{border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:left}
+.lnk-n:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+/* ═══ bandeja lateral ═══ */
+#tray{position:fixed;inset:0;z-index:80;pointer-events:none}
+#tray .tray-bg{position:absolute;inset:0;background:rgba(15,28,48,.32);opacity:0;transition:opacity .25s}
+#tray .tray-p{position:absolute;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-18px 0 40px -18px rgba(15,28,48,.45);transform:translateX(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+#tray.on{pointer-events:auto}
+#tray.on .tray-bg{opacity:1}
+#tray.on .tray-p{transform:none}
+.tray-h{display:flex;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.tray-h h2{margin:2px 0 2px;font:700 18px/1.25 Lexend,Inter,sans-serif;color:var(--navy)}
+.tray-h p{margin:0;font-size:13px;color:var(--ink-2)}
+.tray-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.ico-x{flex:none;width:36px;height:36px;border-radius:10px;border:0;background:#f0f3f8;color:var(--ink-2);display:grid;place-items:center;cursor:pointer}
+.ico-x:hover{background:#e3e9f1;color:var(--ink)}
+.ico-x svg{width:18px;height:18px}
+.tray-dec{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;background:#fff8eb;border-bottom:1px solid #f6dfb0;font-size:13.5px;font-weight:600;color:#8a5300}
+.tray-dec>div{display:flex;gap:6px}
+.tray-dec.espera{font-weight:500}
+.tray-dec.fim{background:#f4f7fb;border-color:var(--line);color:var(--ink-2);font-weight:500;justify-content:flex-start}
+.msgs{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:12px;background:#f7f9fc}
+.msg{max-width:86%;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 13px;animation:pop .25s ease}
+.msg.g{border-color:#cdebe4}
+.msg.eu{align-self:flex-end;background:#e8f6f3;border-color:#c4e8df;border-radius:14px 4px 14px 14px}
+.msg-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px;font-size:12.5px}
+.msg-h span{color:var(--mute);font-size:11.5px}
+.msg-t{font-size:14.5px;line-height:1.45;white-space:pre-wrap;color:var(--ink)}
+.tray-f{display:flex;gap:8px;align-items:flex-end;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.tray-f textarea{flex:1;resize:none;min-height:44px;max-height:140px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:14.5px}
+.tray-f textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,138,.15)}
+.tray-f .btn{height:44px;width:48px;padding:0;justify-content:center}
+.tray-f .btn svg{width:18px;height:18px}
+.tray-b{flex:1;overflow-y:auto;padding:6px 20px 24px}
+.tray-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.linha-meses{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.lm{display:grid;justify-items:center;gap:3px;padding:5px 0;border-radius:8px}
+.lm.atual{background:#eef6ff;box-shadow:inset 0 0 0 1.5px #bcd4f2}
+.lm small{font-size:10.5px;color:var(--mute);text-transform:uppercase}
+.sg{display:inline-grid;place-items:center;min-width:28px;height:22px;padding:0 4px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.sg.vazio{background:#eef2f7;color:#b6c0cd}
+.alertas{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.alerta{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#fff4e0;color:#8a5300;font-size:12.5px;font-weight:600}
+.alerta svg{width:13px;height:13px}
+.alerta.mini{padding:2px 8px;font-size:11.5px;margin:1px 4px 1px 0}
+.muted{color:var(--mute);font-size:13px}
+/* ═══ painel ═══ */
+.filtros{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px}
+.filtros label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.filtros select{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:14px;background:#fff;min-width:170px}
+.filtros .sp{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
+.kpi span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.kpi b{font:700 24px/1.15 Lexend,Inter,sans-serif;color:var(--navy)}
+.kpi small{font-size:12px;color:var(--mute)}
+.kpi.warn b{color:#b45309}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.chart-c{padding:16px 18px;margin-bottom:14px}
+.duo .chart-c{margin-bottom:0}
+.chart-c h3{margin:0;font:700 15.5px Lexend,Inter,sans-serif;color:var(--navy)}
+.chart-c>.muted{margin:2px 0 12px}
+.chart-c .legend{margin:10px 0 0}
+svg.g{width:100%;height:auto;display:block;overflow:visible}
+svg.g .t-r{font:600 12px Inter,system-ui,sans-serif;fill:var(--ink)}
+svg.g .t-s{font:500 11px Inter,system-ui,sans-serif;fill:var(--mute)}
+svg.g .t-v{font:700 12px Inter,system-ui,sans-serif;fill:var(--ink)}
+svg.g .t-in{font:700 11.5px Inter,system-ui,sans-serif}
+svg.g .gl{stroke:#e8edf4;stroke-width:1}
+svg.g .gb{stroke:#c9d3df;stroke-width:1}
+svg.g [data-tip]{cursor:pointer;transition:opacity .15s}
+svg.g [data-tip]:hover{opacity:.82}
+.tip{position:fixed;z-index:120;pointer-events:none;background:#14212f;color:#fff;font:500 12.5px Inter,system-ui,sans-serif;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;max-width:280px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tb-wrap{padding:0;overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+.tb th{text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:10px 12px;border-bottom:1.5px solid var(--line);white-space:nowrap;background:#fafbfd;position:sticky;top:0}
+.tb td{padding:9px 12px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+.tb .n{text-align:right}.tb .c{text-align:center;padding-left:4px;padding-right:4px}
+.tb tr.clic{cursor:pointer}
+.tb tr.clic:hover td{background:#f5f9fd}
+.tb td.up{color:#15803d;font-weight:700}.tb td.down{color:#b91c1c;font-weight:700}
+.tb.reg td{white-space:nowrap}
+.chart-c .tb{margin-top:4px}
+.busca{padding:9px 13px;border-radius:10px;border:1.5px solid var(--line);font:inherit;min-width:220px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.duo{grid-template-columns:1fr}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:20px}.filtros select{min-width:0;width:100%}.filtros label{flex:1}.busca{min-width:0;flex:1}.conv-m small:not(.conv-r){display:none}}
+@media print{.nav,#tray,.filtros{display:none!important}}
+@media (max-width:640px){.filtros{gap:10px}.filtros label{flex:1 1 140px}.filtros .sp{display:none}.filtros .btn{flex:1 1 140px;justify-content:center}}
+
+/* ═══ v1.3 · perfis de leitor (CAEd) e ponto de partida ═══ */
+.sg.pf{border-radius:999px}
+.par{display:inline-flex;gap:3px}
+.flu .sg{vertical-align:-1px}
+.destaque{border-top:3px solid var(--teal)}
+.destaque h4{margin:12px 0 8px;font:700 13.5px Lexend,Inter,sans-serif;color:var(--ink)}
+.duo.sem-m{margin-bottom:0;gap:20px}
+.frase{margin:4px 0 0;font-size:13.5px;color:var(--ink)}
+.frase .up,.up{color:#15803d}.frase .down,.down{color:#b91c1c}
+.legend small{margin-left:2px}
+.perfis-caed{padding:16px 18px;margin-bottom:14px}
+.perfis-caed h3{margin:0;font:700 15.5px Lexend,Inter,sans-serif;color:var(--navy)}
+.perfis-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.perfil-i{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;background:#f7f9fc}
+.perfil-i .sg{min-width:34px;height:26px;font-size:12px}
+.perfil-i b{display:block;font-size:14px;color:var(--ink)}
+.perfil-i small{display:block;font-size:12px;color:var(--teal);font-weight:600;margin:1px 0 4px}
+.perfil-i p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.matriz th small{font-weight:500;text-transform:none;letter-spacing:0}
+.matriz td.mx{text-align:center;font-weight:700;min-width:40px;border:2px solid #fff;border-radius:6px}
+.matriz td.mx.up{background:color-mix(in srgb,#1f8a70 calc(var(--a)*100%),transparent)}
+.matriz td.mx.eq{background:color-mix(in srgb,#64748b calc(var(--a)*100%),transparent)}
+.matriz td.mx.down{background:color-mix(in srgb,#b91c1c calc(var(--a)*100%),transparent)}
+.mx-leg{display:flex;gap:6px;align-items:center;margin:8px 0 0}
+.mx-k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:8px}
+.mx-k.up{background:#8fcbb9}.mx-k.eq{background:#c3cad4}.mx-k.down{background:#e7a3a3}
+.estat{opacity:.92}
+.cfg-bloco{margin-top:18px;padding:14px;border-radius:12px;border:1px solid var(--line);background:#f7f9fc}
+.cfg-bloco p{font-size:13px;color:var(--ink-2);margin:4px 0 10px}
+@media (max-width:860px){.perfis-g{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -569,7 +742,7 @@ main{max-width:1040px;margin:0 auto;padding:22px 18px 40px}
 (function () {
 'use strict';
 
-const VERSAO = '1.1.0';
+const VERSAO = '1.3.0';
 const SERVIDOR_PADRAO = 'https://script.google.com/macros/s/AKfycbxcL1bOAWqSQ8yK5EPiojRxk_TSOn0ZSWsqppOy1S9zepERBL9_xU5BShPugqhirZT_/exec';
 if (!Fluir.servidor()) Fluir.servidor(SERVIDOR_PADRAO);
 
@@ -739,7 +912,8 @@ async function recarregar(silencioso) {
     else if (['boot', 'carregando', 'login', 'senha', 'perfil'].includes(S.view)) {
       let nav = null; try { nav = JSON.parse(sessionStorage.getItem('fluir_nav') || 'null'); } catch (e) {}
       if (nav && nav.view === 'turma' && turma(nav.turmaId)) Object.assign(S, { view: 'turma', turmaId: nav.turmaId, aba: nav.aba || 'lanc', mes: nav.mes || null });
-      else if (nav && nav.view === 'usuarios' && gestao()) S.view = 'usuarios';
+      else if (nav && ['usuarios', 'painel'].includes(nav.view) && gestao()) S.view = nav.view;
+      else if (nav && nav.view === 'conversas') S.view = 'conversas';
       else S.view = 'home';
     }
     if (!S.mes) S.mes = mesPadrao();
@@ -757,31 +931,36 @@ function ir(view, extra) { Object.assign(S, { view }, extra || {}); render(); wi
 
 function render() {
   const app = $('#app');
-  if (['home', 'turma', 'usuarios'].includes(S.view)) { try { sessionStorage.setItem('fluir_nav', JSON.stringify({ view: S.view, turmaId: S.turmaId, aba: S.aba, mes: S.mes })); } catch (e) {} }
+  if (['home', 'turma', 'usuarios', 'painel', 'conversas'].includes(S.view)) { try { sessionStorage.setItem('fluir_nav', JSON.stringify({ view: S.view, turmaId: S.turmaId, aba: S.aba, mes: S.mes })); } catch (e) {} }
   const v = S.view;
   if (v === 'login') app.innerHTML = telaLogin();
   else if (v === 'senha') app.innerHTML = telaSenha();
   else if (v === 'perfil') app.innerHTML = telaPerfil(true);
-  else if (v === 'carregando' || v === 'boot') app.innerHTML = moldura('', '<div class="grid"><div class="skel"></div><div class="skel"></div></div>');
-  else if (v === 'falha') app.innerHTML = moldura('', `<div class="card vazio"><b>Não foi possível carregar</b>${h(S.erroCarga)}<div style="margin-top:16px"><button class="btn btn-n" data-a="tentar">Tentar de novo</button></div></div>`);
+  else if (v === 'carregando' || v === 'boot') app.innerHTML = moldura('home', '<div class="grid"><div class="skel"></div><div class="skel"></div></div>');
+  else if (v === 'falha') app.innerHTML = moldura('home', `<div class="card vazio"><b>Não foi possível carregar</b>${h(S.erroCarga)}<div style="margin-top:16px"><button class="btn btn-n" data-a="tentar">Tentar de novo</button></div></div>`);
   else if (v === 'home') app.innerHTML = telaHome();
   else if (v === 'turma') app.innerHTML = telaTurma();
   else if (v === 'usuarios') app.innerHTML = telaUsuarios();
+  else if (v === 'painel') app.innerHTML = telaPainel();
+  else if (v === 'conversas') app.innerHTML = telaConversas();
   animarBarras();
+  if (S.bandeja) atualizarBandeja();
 }
 
-function moldura(voltar, corpo) {
+function moldura(atual, corpo) {
   const u = user() || {};
   const esc = S.dados?.escola || {};
+  const nav = S.dados && u.perfil ? navHtml(atual) : '';
   const banner = S.offline ? `<div class="banner">Sem conexão. Mostrando os dados de ${h(fmtData(new Date(S.cacheEm).toISOString()))}. O que você lançar fica guardado neste aparelho.</div>` : '';
   return `
   <header class="top"><div class="top-in">
-    ${voltar ? `<button class="back" data-a="${voltar}">${I.back} Voltar</button>` : `<div class="brand">${I.logo}<div>Fluir Diagnóstica<small>${h(esc.nome || 'Avaliação diagnóstica')}</small></div></div>`}
+    <div class="brand">${I.logo}<div>Fluir Diagnóstica<small>${h(esc.nome || 'Avaliação diagnóstica')}</small></div></div>
+    ${nav}
     <div class="sp"></div>
     <div class="who"><b>${h(primeiroNome(u.nome))}</b><span>${h(PERFIS[u.perfil] || '')}</span></div>
     <button class="ico-btn" data-a="config" title="Configurações">${I.cfg}</button>
   </div></header>${banner}
-  <main>${corpo}</main>
+  <main class="${nav ? 'com-nav' : ''}">${corpo}</main>
   <div class="foot">A.R.S. HTML5 GAMES e APPS · Fluir v${VERSAO}</div>`;
 }
 
@@ -870,10 +1049,11 @@ function animarBarras() { requestAnimationFrame(() => document.querySelectorAll(
 function telaTurma() {
   const t = turma(S.turmaId);
   if (!t) return moldura('home', '<div class="card vazio"><b>Turma não encontrada</b></div>');
-  const nCom = (S.dados.solicitacoes || []).filter(s => s.turma_id === t.turma_id && s.status === 'aberta').length;
-  const abas = [['lanc', 'Lançamento<span class="lg"> do mês</span>'], ['alunos', 'Alunos'], ['com', 'Comentários<span class="lg"> e pedidos</span>']];
-  const corpo = S.aba === 'alunos' ? abaAlunos(t) : (S.aba === 'com' ? abaComentarios(t) : abaLancamento(t));
+  const nCom = conversas().filter(c => c.turma_id === t.turma_id && naoLida(c)).length;
+  const abas = [['lanc', 'Lançamento<span class="lg"> do mês</span>'], ['alunos', 'Alunos'], ['com', 'Conversas']];
+  const corpo = S.aba === 'alunos' ? abaAlunos(t) : (S.aba === 'com' ? abaConversasTurma(t) : abaLancamento(t));
   return moldura('home', `
+    ${turmas().length > 1 || gestao() ? `<button class="crumb" data-a="home">${I.back} Turmas</button>` : ''}
     <div class="page-h"><div><h1>Turma ${h(t.codigo)}</h1><p>${h(t.ano_escolar)} · ${h(t.turno)} · ${h(t.ano_letivo)} · ${h(nomeUsuario(t.professor_id))}</p></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${user().perfil === 'prof' ? `<button class="btn btn-p btn-s btn-leitura" data-a="leitura">${I.play} Tirar fluência</button>` : ''}<button class="btn btn-g btn-s" data-a="editar-turma">Editar turma</button></div></div>
     <div class="tabs">${abas.map(([id, nm]) => `<button class="tab ${S.aba === id ? 'on' : ''}" data-a="aba" data-id="${id}">${nm}${id === 'com' && nCom ? `<span class="n">${nCom}</span>` : ''}</button>`).join('')}</div>
@@ -911,24 +1091,25 @@ function abaLancamento(t) {
     const cm = cmtsAluno(a.aluno_id), pd = pedidosAluno(a.aluno_id);
     const pedidosHtml = pd.map(x => { const [nv, , motivo] = String(x.detalhe).split(' · ');
       return `<div class="pedido"><span>${I.chat}<b>${h(primeiroNome(nomeUsuario(x.de_user)))}</b> pede mudar para <b style="color:var(--${h(nv)})">${h(NIVEL[nv]?.nome || nv)}</b>${motivo ? `: ${h(motivo)}` : ''}</span>
-        ${podeLancar ? `<span class="pedido-acts"><button class="btn btn-g btn-s" data-a="sol" data-id="${h(x.sol_id)}" data-ok="0">Manter</button><button class="btn btn-p btn-s" data-a="sol" data-id="${h(x.sol_id)}" data-ok="1">Aceitar</button></span>` : '<span class="chip c-env">Aguardando professor</span>'}</div>`; }).join('');
-    const cmHtml = cm.map(c => `<div class="mini-cmt ${c.perfil !== 'prof' ? 'gestao' : ''}"><b>${h(primeiroNome(nomeUsuario(c.autor_id)))}</b>${c.marcador ? ` <span class="chip c-env">${h(c.marcador)}</span>` : ''} <small>${h(fmtData(c.criado_em))}</small><div>${h(c.texto)}</div></div>`).join('');
+        <span class="pedido-acts"><button class="btn btn-g btn-s" data-a="abrir-conv" data-id="${h(x.sol_id)}">${I.chat} Conversar</button>${podeLancar ? `<button class="btn btn-g btn-s" data-a="sol" data-id="${h(x.sol_id)}" data-ok="0">Manter</button><button class="btn btn-p btn-s" data-a="sol" data-id="${h(x.sol_id)}" data-ok="1">Aceitar</button>` : '<span class="chip c-env">Aguardando professor</span>'}</span></div>`; }).join('');
+    const pedIds = pd.map(x => x.sol_id);
+    const fios = conversas().filter(c => c.aluno_id === a.aluno_id && (!c.mes_ref || c.mes_ref === mes) && !pedIds.includes(c.id));
+    const cmHtml = fios.map(c => itemConversa(c, true)).join('');
     return `<div class="card row ${v.nivel ? 'feito' : ''}" data-aluno="${h(a.aluno_id)}">
-      <div class="row-nome"><span class="num">${h(a.numero || '·')}</span><span class="nm">${h(a.nome)}${a.aee === true || a.aee === 'TRUE' ? ' <span class="chip c-aee">AEE</span>' : ''}<small data-nivel-nome>${v.nivel ? h(NIVEL[v.nivel].nome) : 'Sem nível neste mês'}</small></span></div>
+      <div class="row-nome"><span class="num">${h(a.numero || '·')}</span><span class="nm"><button class="lnk-n" data-a="ficha" data-id="${h(a.aluno_id)}">${h(a.nome)}</button>${a.aee === true || a.aee === 'TRUE' ? ' <span class="chip c-aee">AEE</span>' : ''}<small data-nivel-nome>${v.nivel ? h(NIVEL[v.nivel].nome) : 'Sem nível neste mês'}</small></span></div>
       <div class="niveis">${NIVEIS.map(n => `<button class="nv ${v.nivel === n.id ? 'on' : ''}" style="--c:var(--${n.id})" data-a="nivel" data-n="${n.id}" title="${h(n.nome)}" ${podeLancar ? '' : 'disabled'}>${n.sg}</button>`).join('')}</div>
       <div class="row-ext">
-        <span class="flu">Fluência no mês: ${ult ? `<b>${h(ult.ppm)} ppm</b> (${h(MODOS[ult.modo] || ult.modo)})` : '<b>—</b>'}</span>
+        <span class="flu">Leitura no mês: ${ult ? `${chipPerfil(perfilDe(ult.ppm))}${gestao() ? ` <small class="muted">${h(ult.ppm)} ppm</small>` : ''}` : '<b>não avaliada</b>'}</span>
         ${ant ? `<span>Mês anterior: <b>${h(NIVEL[ant]?.nome || ant)}</b></span>` : ''}
         ${podeLancar ? `<button class="lnk" data-a="obs">${aberto ? 'Ocultar observações' : 'Observação e justificativa'}</button>`
           : `${v.observacao || v.justificativa ? `<button class="lnk" data-a="obs">${aberto ? 'Ocultar' : 'Ver'} observação do professor</button>` : ''}
              <button class="lnk" data-a="cmt-aluno">Comentar</button>${v.nivel ? '<button class="lnk" data-a="pedir-nivel">Pedir alteração de nível</button>' : ''}`}
-        ${cm.length ? `<span class="chip c-rec">${I.chat}${cm.length}</span>` : ''}
       </div>
       <div class="obs ${aberto ? '' : 'hidden'}">
         <textarea data-c="observacao" placeholder="Observação (o que você notou na escrita)" ${podeLancar ? '' : 'readonly'}>${h(v.observacao)}</textarea>
         <textarea data-c="justificativa" placeholder="Justificativa (por que este nível, intervenções)" ${podeLancar ? '' : 'readonly'}>${h(v.justificativa)}</textarea>
       </div>
-      ${pedidosHtml}${cmHtml ? `<div class="mini-cmts">${cmHtml}</div>` : ''}
+      ${pedidosHtml}${cmHtml ? `<div class="convs mini">${cmHtml}</div>` : ''}
     </div>`;
   }).join('');
 
@@ -938,7 +1119,7 @@ function abaLancamento(t) {
       <div class="prog"><div class="prog-l"><span>Preenchidos</span><b id="prog-n">${preenchidos}/${alunos.length}</b></div><div class="bar"><i id="prog-bar" data-w="${pct}" style="width:0"></i></div></div>
       ${timelineHtml(st)}
     </div>
-    ${aviso}<div class="legend">${NIVEIS.map(n => `<span><b style="background:var(--${n.id})">${n.sg}</b>${n.nome}</span>`).join('')}</div>
+    ${aviso}${legendaNiveis()}${legendaPerfis()}
     <div class="lista" id="lista-lanc">${linhas}</div>
     <div class="enviar-bar">
       <div class="info" id="env-info">${sujo && podeLancar ? 'Há alterações não enviadas, guardadas neste aparelho.' : (st.enviadoEm ? `Último envio: ${h(fmtData(st.enviadoEm))}${st.lidoEm ? ` · lido em ${h(fmtData(st.lidoEm))} por ${h(primeiroNome(nomeUsuario(st.lidoPor)))}` : ''}` : `Prazo: ${h(fmtPrazo(st.prazo))}`)}</div>
@@ -996,7 +1177,7 @@ function abaComentarios(t) {
 function telaUsuarios() {
   const us = (S.dados.usuarios || []).slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
   const tNome = ids => (ids || []).map(id => (turma(id) || {}).codigo).filter(Boolean).join(', ');
-  return moldura('home', `
+  return moldura('usuarios', `
     <div class="page-h"><div><h1>Usuários</h1><p>Professores, orientação e direção com acesso ao Fluir.</p></div>
       <button class="btn btn-p" data-a="novo-usuario">${I.plus} Novo usuário</button></div>
     <div class="lista">${us.map(u => `<div class="card aluno" style="cursor:default">
@@ -1028,6 +1209,10 @@ function modalConfig() {
       <button class="btn btn-g" data-a="meu-perfil">Meu perfil</button>
       <button class="btn btn-g" data-a="minha-senha">Trocar senha</button>
       <button class="btn btn-d" data-a="sair">Sair</button></div>
+    ${user().perfil === 'dir' ? `<div class="cfg-bloco"><b>Perfis de leitor (CAEd)</b><p>Palavras lidas corretamente em 60 segundos.</p>
+      <div class="f-row"><div class="f"><label for="cfg-ini">Leitor iniciante a partir de</label><input id="cfg-ini" type="number" min="1" value="${limitesLeitor().iniciante}"></div>
+      <div class="f"><label for="cfg-flu">Leitor fluente a partir de</label><input id="cfg-flu" type="number" min="2" value="${limitesLeitor().fluente}"></div></div>
+      <button class="btn btn-g btn-s" data-a="salvar-perfis">Salvar perfis</button></div>` : ''}
     ${user().perfil === 'dir' ? `<div class="zona-risco"><b>Zona de risco</b><p>Apaga todas as turmas, alunos, lançamentos, fluências, comentários e pedidos da escola. Os usuários continuam.</p><button class="btn btn-d btn-s" data-a="limpar-hist">Limpar histórico</button></div>` : ''}` : ''}
     <div class="modal-acts"><button class="btn btn-n" data-a="fechar">Fechar</button></div>`);
 }
@@ -1173,7 +1358,11 @@ const ACOES = {
   config: modalConfig,
   'config-servidor': modalConfig,
   fechar: fecharModal,
-  sair: () => { fecharModal(); try { sessionStorage.removeItem('fluir_nav'); } catch (e) {} Fluir.sair(); S.dados = null; S.erroLogin = ''; ir('login'); },
+  sair: async () => {
+    for (let i = 0; i < 4 && Fluir.pendentes() > 0 && navigator.onLine; i++) { try { await Fluir.enviarFila(); } catch (e) {} await new Promise(r => setTimeout(r, 400)); }
+    const n = Fluir.pendentes();
+    if (n > 0 && !confirm(`Há ${n} leitura(s) deste aparelho ainda não enviadas. Elas serão enviadas quando você entrar de novo com internet. Sair mesmo assim?`)) return;
+    fecharModal(); try { sessionStorage.removeItem('fluir_nav'); } catch (e) {} Fluir.sair(); S.dados = null; S.erroLogin = ''; ir('login'); },
   'meu-perfil': () => abrirModal(telaPerfil(false)),
   'minha-senha': modalTrocarSenha,
   usuarios: () => ir('usuarios'),
@@ -1389,6 +1578,811 @@ const FORMS = {
     } catch (e) { ocupado(btn, false); $('#us-erro').textContent = e.message; tremer(f); }
   }
 };
+
+/* ═════════════════════ v1.2 · NAVEGAÇÃO, CONVERSAS, FICHA, PAINEL, PDF ═════════════════════ */
+
+const corTxt = n => (n === 'l3' || n === 'l4') ? '#14212f' : '#fff';
+const ORD = id => (NIVEL[id] && NIVEL[id].ordem) || 0;
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const alunoPorId = id => (S.dados?.alunos || []).find(a => a.aluno_id === id);
+const siglaChip = n => n ? `<span class="sg" style="background:var(--${n});color:${corTxt(n)}" title="${h(NIVEL[n]?.nome)}">${NIVEL[n]?.sg}</span>` : '<span class="sg vazio">·</span>';
+const PERFIS_LEITOR = [
+  { id: 'p1', sg: 'PL', nome: 'Pré-leitor', desc: 'Ainda não lê corretamente; começa a decodificar letras e palavras.' },
+  { id: 'p2', sg: 'LI', nome: 'Leitor iniciante', desc: 'Lê corretamente algumas palavras, mas ainda com dificuldade na decodificação e na ortografia.' },
+  { id: 'p3', sg: 'LF', nome: 'Leitor fluente', desc: 'Domina a decodificação e lê textos com fluidez e compreensão.' }
+];
+const PERFIL = Object.fromEntries(PERFIS_LEITOR.map((p, i) => [p.id, Object.assign({ ordem: i + 1 }, p)]));
+const CATS_ESC = NIVEIS.map(n => ({ id: n.id, nome: n.nome, sg: n.sg }));
+const CATS_LEI = PERFIS_LEITOR.map(p => ({ id: p.id, nome: p.nome, sg: p.sg }));
+const corTxtCat = id => (id === 'l3' || id === 'l4' || id === 'p2') ? '#14212f' : '#fff';
+function limitesLeitor() {
+  let c = {}; try { c = JSON.parse(S.dados?.config?.perfil_leitor || '{}'); } catch (e) {}
+  return { iniciante: Number(c.iniciante) || 10, fluente: Number(c.fluente) || 20 };
+}
+function perfilDe(ppm) {
+  if (ppm === '' || ppm == null || isNaN(Number(ppm))) return '';
+  const l = limitesLeitor(), v = Number(ppm);
+  return v >= l.fluente ? 'p3' : (v >= l.iniciante ? 'p2' : 'p1');
+}
+const chipPerfil = p => p ? `<span class="sg pf" style="background:var(--${p});color:${corTxtCat(p)}" title="${h(PERFIL[p].nome)}">${PERFIL[p].sg}</span> <b>${h(PERFIL[p].nome)}</b>` : '—';
+const siglaPerfil = p => p ? `<span class="sg pf" style="background:var(--${p});color:${corTxtCat(p)}" title="${h(PERFIL[p].nome)}">${PERFIL[p].sg}</span>` : '<span class="sg vazio">·</span>';
+const legendaPerfis = () => { const l = limitesLeitor();
+  return `<div class="legend">${PERFIS_LEITOR.map((p, i) => `<span title="${h(p.desc)}"><b style="background:var(--${p.id});color:${corTxtCat(p.id)}">${p.sg}</b>${p.nome}${gestao() ? ` <small class="muted">(${i === 0 ? 'até ' + (l.iniciante - 1) : i === 1 ? l.iniciante + '–' + (l.fluente - 1) : l.fluente + '+'} ppm)</small>` : ''}</span>`).join('')}</div>`; };
+function quadroPerfis() {
+  const l = limitesLeitor();
+  return `<div class="card perfis-caed"><h3>Perfis de leitor (CAEd)</h3><p class="muted">Classificados pelas palavras lidas corretamente em 60 segundos.</p>
+    <div class="perfis-g">${PERFIS_LEITOR.map((p, i) => `<div class="perfil-i"><span class="sg pf" style="background:var(--${p.id});color:${corTxtCat(p.id)}">${p.sg}</span><div><b>${p.nome}</b><small>${i === 0 ? `menos de ${l.iniciante} palavras` : i === 1 ? `de ${l.iniciante} a ${l.fluente - 1} palavras` : `${l.fluente} palavras ou mais`}</small><p>${p.desc}</p></div></div>`).join('')}</div></div>`;
+}
+const MARCADORES = ['Prioridade fluência', 'Indicado reforço', 'Revisar nível', 'Parabéns pela evolução'];
+
+/* ── Índices (recalculados só quando os dados mudam) ── */
+let _ix = null, _ixDe = null;
+function ix() {
+  if (_ixDe === S.dados && _ix) return _ix;
+  const esc = {}, flu = {}, resp = {};
+  (S.dados?.escrita || []).forEach(r => { if (!r.nivel) return; (esc[r.aluno_id] = esc[r.aluno_id] || {})[r.mes_ref] = r.nivel; });
+  (S.dados?.fluencia || []).forEach(r => {
+    const m = (flu[r.aluno_id] = flu[r.aluno_id] || {});
+    if (!m[r.mes_ref] || String(r.data) > String(m[r.mes_ref].data)) m[r.mes_ref] = r;
+  });
+  (S.dados?.comentarios || []).forEach(c => { if (c.alvo_tipo === 'resposta') (resp[c.alvo_id] = resp[c.alvo_id] || []).push(c); });
+  Object.values(resp).forEach(l => l.sort((a, b) => String(a.criado_em).localeCompare(String(b.criado_em))));
+  _ixDe = S.dados; _ix = { esc, flu, resp };
+  return _ix;
+}
+const nivelEm = (id, m) => (ix().esc[id] || {})[m] || '';
+const fluEm = (id, m) => (ix().flu[id] || {})[m] || null;
+const perfilEm = (id, m) => { const f = fluEm(id, m); return f ? perfilDe(f.ppm) : ''; };
+function partida(id, mes, qual) {
+  const ms = mesesLetivos().filter(m => m <= mes);
+  for (const m of ms) { const v = qual === 'lei' ? perfilEm(id, m) : nivelEm(id, m); if (v) return { m, v }; }
+  return null;
+}
+const ordCat = v => v.startsWith('p') ? PERFIL[v].ordem : ORD(v);
+
+/* ═════════ NAVEGAÇÃO ═════════ */
+I.grid = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>';
+I.chart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
+I.x = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+I.pdf = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg>';
+I.alerta = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/></svg>';
+
+function itensNav() {
+  const it = [['home', user().perfil === 'prof' ? 'Minha turma' : 'Turmas', I.grid]];
+  if (gestao()) it.push(['painel', 'Painel', I.chart]);
+  it.push(['conversas', 'Conversas', I.chat]);
+  if (gestao()) it.push(['usuarios', 'Usuários', I.users]);
+  return it;
+}
+function navHtml(atual) {
+  const n = conversas().filter(naoLida).length;
+  return `<nav class="nav" aria-label="Seções">${itensNav().map(([id, nm, ic]) =>
+    `<button class="nav-i ${id === atual ? 'on' : ''}" data-a="nav" data-id="${id}">${ic}<span>${nm}</span>${id === 'conversas' && n ? `<b class="nav-n">${n}</b>` : ''}</button>`).join('')}</nav>`;
+}
+
+/* ═════════ CONVERSAS (comentário / pedido + réplicas) ═════════ */
+const TIPOS_SOL = { situacao_aluno: 'Mudança de situação', alterar_nivel: 'Alteração de nível', cadastro: 'Cadastro' };
+function detSol(s) {
+  if (s.tipo !== 'alterar_nivel') return s.detalhe;
+  const [nv, m, mot] = String(s.detalhe).split(' · ');
+  return `Mudar para ${NIVEL[nv]?.nome || nv}${m ? ' em ' + mesNome(m) : ''}${mot ? '. ' + mot : ''}`;
+}
+const kVisto = () => `fluir_visto_${user()?.user_id}`;
+function vistos() { try { return JSON.parse(localStorage.getItem(kVisto()) || '{}'); } catch (e) { return {}; } }
+function marcarVisto(id, em) { const v = vistos(); v[id] = em || new Date().toISOString(); try { localStorage.setItem(kVisto(), JSON.stringify(v)); } catch (e) {} }
+
+function conversas() {
+  const r = ix().resp;
+  const cmts = (S.dados?.comentarios || []).filter(c => c.alvo_tipo !== 'resposta').map(c => ({
+    id: c.comentario_id, tipo: 'cmt', turma_id: c.turma_id, aluno_id: c.alvo_tipo === 'aluno' ? c.alvo_id : '', mes_ref: c.mes_ref,
+    autor: c.autor_id, perfil: c.perfil, criado_em: c.criado_em, texto: c.texto, marcador: c.marcador, titulo: c.alvo_tipo === 'aluno' ? 'Comentário sobre aluno' : 'Comentário geral' }));
+  const sols = (S.dados?.solicitacoes || []).map(s => ({
+    id: s.sol_id, tipo: 'sol', turma_id: s.turma_id, aluno_id: s.alvo_id, mes_ref: s.tipo === 'alterar_nivel' ? String(s.detalhe).split(' · ')[1] : '',
+    autor: s.de_user, perfil: (S.dados.usuarios.find(u => u.user_id === s.de_user) || {}).perfil, criado_em: s.criado_em, texto: detSol(s), titulo: TIPOS_SOL[s.tipo] || 'Pedido', sol: s }));
+  return cmts.concat(sols).map(c => {
+    const respostas = r[c.id] || [];
+    const ult = respostas.length ? respostas[respostas.length - 1] : null;
+    const ultimoEm = String(ult ? ult.criado_em : (c.sol && c.sol.resolvido_em > c.criado_em ? c.sol.resolvido_em : c.criado_em));
+    return Object.assign(c, { respostas, ultimoEm, ultimoAutor: ult ? ult.autor_id : (c.sol && c.sol.resolvido_em ? '' : c.autor) });
+  }).sort((a, b) => b.ultimoEm.localeCompare(a.ultimoEm));
+}
+function naoLida(c) {
+  const me = user()?.user_id;
+  if (c.ultimoAutor === me) return false;
+  return !vistos()[c.id] || vistos()[c.id] < c.ultimoEm;
+}
+function chipConversa(c) {
+  if (!c.sol) return c.marcador ? `<span class="chip c-env">${h(c.marcador)}</span>` : '';
+  const st = c.sol.status;
+  return `<span class="chip ${st === 'aberta' ? 'c-env' : (st === 'aceita' ? 'c-lido' : 'c-late')}">${st === 'aberta' ? 'Aguardando' : (st === 'aceita' ? 'Aceito' : (c.sol.tipo === 'alterar_nivel' ? 'Mantido' : 'Recusado'))}</span>`;
+}
+function itemConversa(c, compacto) {
+  const al = c.aluno_id ? alunoPorId(c.aluno_id) : null;
+  const t = turma(c.turma_id);
+  const ult = c.respostas.length ? c.respostas[c.respostas.length - 1] : null;
+  const quem = ult ? ult.autor_id : c.autor, texto = ult ? ult.texto : c.texto;
+  return `<button class="conv ${naoLida(c) ? 'nova' : ''} ${compacto ? 'compacta' : ''}" data-a="abrir-conv" data-id="${h(c.id)}">
+    <span class="conv-ic ${c.tipo}">${c.tipo === 'sol' ? I.alerta : I.chat}</span>
+    <span class="conv-c">
+      <span class="conv-t"><b>${h(c.titulo)}</b>${!compacto && t ? ` · ${h(t.codigo)}` : ''}${al && !compacto ? ` · ${h(primeiroNome(al.nome))}` : ''}${c.mes_ref ? ` · ${h(mesNome(c.mes_ref))}` : ''}</span>
+      <span class="conv-p"><b>${h(primeiroNome(nomeUsuario(quem)))}:</b> ${h(String(texto).slice(0, 140))}</span>
+    </span>
+    <span class="conv-m">${chipConversa(c)}<small>${h(fmtData(c.ultimoEm))}</small>${c.respostas.length ? `<small class="conv-r">${c.respostas.length} resposta${c.respostas.length > 1 ? 's' : ''}</small>` : ''}</span>
+  </button>`;
+}
+function listaConversas(lista, vazio) {
+  return lista.length ? `<div class="convs">${lista.map(c => itemConversa(c)).join('')}</div>` : `<div class="card vazio"><b>Nada por aqui</b>${vazio}</div>`;
+}
+
+function telaConversas() {
+  const f = S.cFiltro || 'todas';
+  let lista = conversas();
+  if (S.cTurma) lista = lista.filter(c => c.turma_id === S.cTurma);
+  const nNao = lista.filter(naoLida).length, nPed = lista.filter(c => c.sol && c.sol.status === 'aberta').length;
+  if (f === 'nao') lista = lista.filter(naoLida);
+  if (f === 'ped') lista = lista.filter(c => c.sol && c.sol.status === 'aberta');
+  const ts = turmas();
+  return moldura('conversas', `
+    <div class="page-h"><div><h1>Conversas</h1><p>Comentários e pedidos, com respostas, num lugar só.</p></div>
+      ${ts.length > 1 ? `<select class="sel-c" data-c="c-turma"><option value="">Todas as turmas</option>${ts.map(t => `<option value="${h(t.turma_id)}" ${S.cTurma === t.turma_id ? 'selected' : ''}>Turma ${h(t.codigo)}</option>`).join('')}</select>` : ''}</div>
+    <div class="seg">${[['todas', 'Todas', 0], ['nao', 'Não lidas', nNao], ['ped', 'Pedidos abertos', nPed]].map(([id, nm, n]) =>
+      `<button class="seg-i ${f === id ? 'on' : ''}" data-a="c-filtro" data-id="${id}">${nm}${n ? ` <b>${n}</b>` : ''}</button>`).join('')}</div>
+    ${listaConversas(lista, f === 'nao' ? 'Você está em dia com as conversas.' : 'Quando alguém comentar ou fizer um pedido, aparece aqui.')}`);
+}
+
+/* Aba "Conversas" dentro da turma */
+function abaConversasTurma(t) {
+  const lista = conversas().filter(c => c.turma_id === t.turma_id);
+  return `
+    <div class="card composer">
+      <div class="f"><label for="c-texto">Nova mensagem para a turma ${h(t.codigo)} · ${h(mesNome(S.mes))}</label><textarea id="c-texto" rows="2" placeholder="${gestao() ? 'Retorno geral para o professor…' : 'Mensagem para a coordenação…'}"></textarea></div>
+      <div class="composer-acts">${gestao() ? `<select id="c-marc" aria-label="Marcador"><option value="">Sem marcador</option>${MARCADORES.map(m => `<option>${m}</option>`).join('')}</select>` : '<span></span>'}
+        <button class="btn btn-n btn-s" data-a="comentar" id="c-btn">${I.send} Enviar</button></div>
+    </div>
+    ${listaConversas(lista, 'Comentários gerais, sobre alunos e pedidos desta turma aparecem aqui.')}`;
+}
+
+/* ═════════ BANDEJA LATERAL ═════════ */
+function abrirBandeja(estado) { S.bandeja = estado; atualizarBandeja(true); }
+function fecharBandeja() {
+  S.bandeja = null;
+  const t = $('#tray'); if (!t) return;
+  t.classList.remove('on'); setTimeout(() => { if (!S.bandeja) t.innerHTML = ''; }, 260);
+}
+function atualizarBandeja(nova) {
+  let t = $('#tray');
+  if (!S.bandeja) return;
+  if (!t) { t = document.createElement('div'); t.id = 'tray'; document.body.appendChild(t); }
+  const rasc = $('#tray-txt') ? $('#tray-txt').value : '';
+  const corpo = S.bandeja.tipo === 'conv' ? bandejaConversa(S.bandeja.id) : bandejaFicha(S.bandeja.id);
+  if (!corpo) { fecharBandeja(); return; }
+  t.innerHTML = `<div class="tray-bg" data-a="fechar-tray"></div><aside class="tray-p" role="dialog" aria-modal="true">${corpo}</aside>`;
+  if (rasc && $('#tray-txt')) $('#tray-txt').value = rasc;
+  requestAnimationFrame(() => {
+    t.classList.add('on');
+    const msgs = t.querySelector('.msgs'); if (msgs) msgs.scrollTop = msgs.scrollHeight;
+    if (nova && $('#tray-txt') && matchMedia('(min-width:640px)').matches) $('#tray-txt').focus();
+  });
+}
+
+function bandejaConversa(id) {
+  const c = conversas().find(x => x.id === id);
+  if (!c) return '';
+  marcarVisto(c.id, c.ultimoEm);
+  const me = user().user_id, t = turma(c.turma_id), al = c.aluno_id ? alunoPorId(c.aluno_id) : null;
+  const bolha = (autor, perfil, em, texto) => `<div class="msg ${autor === me ? 'eu' : ''} ${perfil !== 'prof' ? 'g' : ''}">
+      <div class="msg-h"><b>${h(primeiroNome(nomeUsuario(autor)))}</b><span>${h(PERFIS[perfil] || '')} · ${h(fmtData(em))}</span></div>
+      <div class="msg-t">${h(texto)}</div></div>`;
+  let acoes = '';
+  if (c.sol && c.sol.status === 'aberta') {
+    const pode = c.sol.tipo === 'alterar_nivel' ? user().perfil === 'prof' : gestao();
+    acoes = pode ? `<div class="tray-dec"><span>Decisão sobre o pedido</span><div><button class="btn btn-g btn-s" data-a="sol" data-id="${h(c.id)}" data-ok="0">${c.sol.tipo === 'alterar_nivel' ? 'Manter nível' : 'Recusar'}</button><button class="btn btn-p btn-s" data-a="sol" data-id="${h(c.id)}" data-ok="1">Aceitar</button></div></div>`
+      : `<div class="tray-dec espera">Aguardando ${c.sol.tipo === 'alterar_nivel' ? 'o professor' : 'a coordenação'} decidir. Vocês podem conversar abaixo.</div>`;
+  } else if (c.sol) {
+    acoes = `<div class="tray-dec fim">${chipConversa(c)} ${c.sol.resolvido_em ? `em ${h(fmtData(c.sol.resolvido_em))}` : ''}${c.sol.resposta ? ` · “${h(c.sol.resposta)}”` : ''}</div>`;
+  }
+  return `
+    <header class="tray-h">
+      <div><span class="tray-k">${h(c.titulo)}</span><h2>${al ? `<button class="lnk-n" data-a="ficha" data-id="${h(al.aluno_id)}">${h(al.nome)}</button>` : `Turma ${h(t?.codigo || '')}`}</h2>
+        <p>${t ? `Turma ${h(t.codigo)} · ` : ''}${c.mes_ref ? h(mesNome(c.mes_ref)) : ''}${c.marcador ? ` · ${h(c.marcador)}` : ''}</p></div>
+      <button class="ico-x" data-a="fechar-tray" aria-label="Fechar">${I.x}</button>
+    </header>
+    ${acoes}
+    <div class="msgs">${bolha(c.autor, c.perfil, c.criado_em, c.texto)}${c.respostas.map(r => bolha(r.autor_id, r.perfil, r.criado_em, r.texto)).join('')}</div>
+    <form class="tray-f" id="f-resp" data-id="${h(c.id)}">
+      <textarea id="tray-txt" rows="2" placeholder="Escreva uma resposta…" required></textarea>
+      <button class="btn btn-p" type="submit" id="tray-btn" aria-label="Responder">${I.send}</button>
+    </form>`;
+}
+
+function bandejaFicha(id) {
+  const a = alunoPorId(id);
+  if (!a) return '';
+  const t = turma(a.turma_id), meses = mesesLetivos();
+  const flu = Object.values(ix().flu[id] || {}).sort((x, y) => String(x.mes_ref).localeCompare(String(y.mes_ref)));
+  const todas = (S.dados.fluencia || []).filter(r => r.aluno_id === id).sort((x, y) => String(y.data).localeCompare(String(x.data)));
+  const conv = conversas().filter(c => c.aluno_id === id);
+  const al = alertasDe(id, S.mes);
+  return `
+    <header class="tray-h">
+      <div><span class="tray-k">Ficha do aluno</span><h2>${h(a.nome)}</h2>
+        <p>Turma ${h(t?.codigo)} · nº ${h(a.numero || '—')}${a.aee === true || a.aee === 'TRUE' ? ' · AEE' : ''}${a.situacao !== 'ativo' ? ' · ' + h(SITUACOES[a.situacao] || a.situacao) : ''}</p></div>
+      <button class="ico-x" data-a="fechar-tray" aria-label="Fechar">${I.x}</button>
+    </header>
+    <div class="tray-b">
+      ${al.length ? `<div class="alertas">${al.map(x => `<span class="alerta">${I.alerta}${h(x)}</span>`).join('')}</div>` : ''}
+      <div class="sec-t">Escrita mês a mês</div>
+      <div class="linha-meses">${meses.map(m => `<div class="lm ${m === S.mes ? 'atual' : ''}">${siglaChip(nivelEm(id, m))}<small>${MESES[+m.slice(5) - 1].slice(0, 3)}</small></div>`).join('')}</div>
+      <div class="sec-t">Leitura mês a mês (perfil CAEd)</div>
+      <div class="linha-meses">${meses.map(m => `<div class="lm ${m === S.mes ? 'atual' : ''}">${siglaPerfil(perfilEm(id, m))}<small>${MESES[+m.slice(5) - 1].slice(0, 3)}</small></div>`).join('')}</div>
+      ${gestao() ? `<div class="sec-t">Fluência · estatística (ppm)</div>` : ''}
+      ${gestao() && flu.length > 1 ? `<div class="card chart-c">${grafLinha(flu.map(r => ({ rot: MESES[+r.mes_ref.slice(5) - 1].slice(0, 3), valor: Number(r.ppm) || 0, tip: `${mesNome(r.mes_ref)}: ${r.ppm} ppm (${MODOS[r.modo] || r.modo})` })), { sufixo: ' ppm', alt: 170, W: 440 })}</div>` : ''}
+      ${todas.length ? `<table class="tb"><thead><tr><th>Data</th><th>Modo</th><th>Perfil</th>${gestao() ? '<th class="n">ppm</th>' : ''}</tr></thead><tbody>${todas.map(r => `<tr><td>${h(fmtData(r.data).slice(0, 5))}</td><td>${h(MODOS[r.modo] || r.modo)}</td><td>${chipPerfil(perfilDe(r.ppm))}</td>${gestao() ? `<td class="n">${h(r.ppm)}</td>` : ''}</tr>`).join('')}</tbody></table>` : '<p class="muted">Sem avaliações de leitura ainda.</p>'}
+      <div class="sec-t">Conversas sobre o aluno</div>
+      ${conv.length ? `<div class="convs">${conv.map(c => itemConversa(c, true)).join('')}</div>` : '<p class="muted">Nenhuma conversa.</p>'}
+      ${gestao() ? `<div class="tray-acts"><button class="btn btn-n btn-s" data-a="cmt-aluno-f" data-id="${h(id)}">${I.chat} Comentar</button>${nivelEm(id, S.mes) ? `<button class="btn btn-g btn-s" data-a="pedir-nivel-f" data-id="${h(id)}">Pedir alteração de nível</button>` : ''}</div>` : ''}
+    </div>`;
+}
+
+/* ═════════ ALERTAS E AGREGADOS ═════════ */
+function alertasDe(id, mes) {
+  const k = Math.max(2, Number(S.dados?.config?.alerta_parado_meses) || 2);
+  const hist = mesesLetivos().filter(m => m <= mes).map(m => nivelEm(id, m)).filter(Boolean);
+  const out = [];
+  const atual = nivelEm(id, mes);
+  if (atual && hist.length >= 2 && ORD(hist[hist.length - 1]) < ORD(hist[hist.length - 2])) out.push('Escrita caiu de nível');
+  if (atual && atual !== 'l6' && hist.length >= k && hist.slice(-k).every(n => n === atual)) out.push(`Escrita parada há ${hist.slice(-k).length} meses`);
+  const pf = perfilEm(id, mes);
+  if (pf) {
+    const ant = mesesLetivos().filter(m => m < mes).reverse().map(m => perfilEm(id, m)).find(Boolean);
+    if (ant && ordCat(pf) < ordCat(ant)) out.push('Perfil leitor caiu');
+    const hp = mesesLetivos().filter(m => m <= mes).map(m => perfilEm(id, m)).filter(Boolean);
+    if (pf === 'p1' && hp.length >= k && hp.slice(-k).every(x => x === 'p1')) out.push(`Pré-leitor há ${hp.slice(-k).length} meses`);
+  }
+  return out;
+}
+function turmasEscopo() {
+  const e = S.pEscopo || 'escola';
+  if (e.startsWith('turno:')) return turmas().filter(t => t.turno === e.slice(6));
+  if (e.startsWith('turma:')) return turmas().filter(t => t.turma_id === e.slice(6));
+  return turmas();
+}
+function nomeEscopo() {
+  const e = S.pEscopo || 'escola';
+  if (e.startsWith('turno:')) return 'Turno ' + e.slice(6);
+  if (e.startsWith('turma:')) return 'Turma ' + (turma(e.slice(6))?.codigo || '');
+  return 'Escola inteira';
+}
+function resumo(alunos, mes) {
+  const dist = { l1: 0, l2: 0, l3: 0, l4: 0, l5: 0, l6: 0 }, distL = { p1: 0, p2: 0, p3: 0 };
+  const pEsc = { l1: 0, l2: 0, l3: 0, l4: 0, l5: 0, l6: 0 }, pLei = { p1: 0, p2: 0, p3: 0 };
+  const avE = { sub: 0, man: 0, cai: 0, n: 0 }, avL = { sub: 0, man: 0, cai: 0, n: 0 };
+  let lanc = 0, med = 0, soma = 0, alfa = 0, flu = 0, sub = 0, man = 0, cai = 0, comp = 0, alertas = 0;
+  const ant = mesAnterior(mes);
+  alunos.forEach(a => {
+    const n = nivelEm(a.aluno_id, mes);
+    if (n) { lanc++; dist[n]++; if (ORD(n) >= 5) alfa++; }
+    const f = fluEm(a.aluno_id, mes);
+    if (f) { med++; soma += Number(f.ppm) || 0; const pf = perfilDe(f.ppm); distL[pf]++; if (pf === 'p3') flu++; }
+    const pe = partida(a.aluno_id, mes, 'esc'), pl = partida(a.aluno_id, mes, 'lei');
+    if (pe) pEsc[pe.v]++;
+    if (pl) pLei[pl.v]++;
+    if (pe && n && pe.m < mes) { avE.n++; const d = ORD(n) - ORD(pe.v); d > 0 ? avE.sub++ : d < 0 ? avE.cai++ : avE.man++; }
+    const pfa = f ? perfilDe(f.ppm) : '';
+    if (pl && pfa && pl.m < mes) { avL.n++; const d = ordCat(pfa) - ordCat(pl.v); d > 0 ? avL.sub++ : d < 0 ? avL.cai++ : avL.man++; }
+    const p = nivelEm(a.aluno_id, ant);
+    if (n && p) { comp++; if (ORD(n) > ORD(p)) sub++; else if (ORD(n) < ORD(p)) cai++; else man++; }
+    if (alertasDe(a.aluno_id, mes).length) alertas++;
+  });
+  return { total: alunos.length, lanc, med, media: med ? Math.round(soma / med) : 0, alfa, pAlfa: pct(alfa, lanc), dist, distL, flu, pFlu: pct(flu, med), pEsc, pLei, avE, avL,
+    sub, man, cai, comp, pSub: pct(sub, comp), alertas };
+}
+function ppmPorNivel(alunos, mes) {
+  return NIVEIS.map(n => {
+    const v = alunos.filter(a => nivelEm(a.aluno_id, mes) === n.id).map(a => fluEm(a.aluno_id, mes)).filter(Boolean).map(f => Number(f.ppm) || 0);
+    return { n: n.id, qtd: v.length, media: v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length) : 0 };
+  });
+}
+
+/* ═════════ GRÁFICOS (SVG, com dica ao passar o mouse) ═════════ */
+function grafBarras100(linhas, W = 640, cats = CATS_ESC) {
+  const ROT = W > 700 ? 70 : 52, H = 30, G = 10, w = W - ROT - 44;
+  const alt = linhas.length * (H + G) + 4;
+  const corpo = linhas.map((l, i) => {
+    const y = i * (H + G), tot = cats.reduce((s, n) => s + (l.dist[n.id] || 0), 0);
+    let x = ROT, segs = '';
+    if (!tot) segs = `<rect x="${ROT}" y="${y}" width="${w}" height="${H}" rx="4" fill="#eef2f7"/><text x="${ROT + 10}" y="${y + H / 2 + 4}" class="t-s">sem lançamento</text>`;
+    else cats.forEach(n => {
+      const q = l.dist[n.id] || 0; if (!q) return;
+      const sw = q / tot * w;
+      segs += `<rect x="${x + 1}" y="${y}" width="${Math.max(sw - 2, 1)}" height="${H}" rx="4" fill="var(--${n.id})" data-tip="${h(l.rot)} · ${h(n.nome)}: ${q} (${pct(q, tot)}%)"/>`;
+      if (sw > 22) segs += `<text x="${x + sw / 2}" y="${y + H / 2 + 4}" text-anchor="middle" class="t-in" fill="${corTxtCat(n.id)}">${q}</text>`;
+      x += sw;
+    });
+    return `<text x="${ROT - 10}" y="${y + H / 2 + 4}" text-anchor="end" class="t-r">${h(l.rot)}</text>${segs}<text x="${W - 4}" y="${y + H / 2 + 4}" text-anchor="end" class="t-s">${tot}</text>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${alt}" class="g" role="img">${corpo}</svg>`;
+}
+function grafColunas(itens, o = {}) {
+  const W = o.W || 640, A = o.alt || 200, B = 34, T = 22, max = Math.max(1, ...itens.map(i => i.valor)) * 1.1;
+  const bw = Math.min(64, (W - 20) / itens.length - 18);
+  const passo = (W - 20) / itens.length;
+  const grade = [0.5, 1].map(f => { const y = T + (A - T - B) * (1 - f); return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" class="gl"/><text x="0" y="${y - 4}" class="t-s">${Math.round(max * f)}</text>`; }).join('');
+  const barras = itens.map((it, i) => {
+    const hgt = (A - T - B) * it.valor / max, x = 20 + passo * i + (passo - bw) / 2, y = A - B - hgt;
+    const r = Math.min(4, hgt / 2);
+    return `${it.valor ? `<path d="M${x},${A - B} V${y + r} q0,-${r} ${r},-${r} H${x + bw - r} q${r},0 ${r},${r} V${A - B} Z" fill="${it.cor}" data-tip="${h(it.tip)}"/>
+      <text x="${x + bw / 2}" y="${y - 6}" text-anchor="middle" class="t-v">${it.valor}${o.sufixo || ''}</text>` : `<text x="${x + bw / 2}" y="${A - B - 6}" text-anchor="middle" class="t-s">—</text>`}
+      <text x="${x + bw / 2}" y="${A - B + 15}" text-anchor="middle" class="t-r">${h(it.rot)}</text>
+      ${it.sub ? `<text x="${x + bw / 2}" y="${A - B + 28}" text-anchor="middle" class="t-s">${h(it.sub)}</text>` : ''}`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${A}" class="g" role="img">${grade}<line x1="0" x2="${W}" y1="${A - B}" y2="${A - B}" class="gb"/>${barras}</svg>`;
+}
+function grafLinha(pts, o = {}) {
+  const W = o.W || 640, A = o.alt || 190, E = 30, D = 20, T = 20, B = 26;
+  const vals = pts.map(p => p.valor), max = o.max || Math.max(10, ...vals) * 1.15;
+  const passo = pts.length > 1 ? (W - E - D) / (pts.length - 1) : 0;
+  const X = i => pts.length > 1 ? E + passo * i : W / 2, Y = v => T + (A - T - B) * (1 - v / max);
+  const grade = [0.5, 1].map(f => `<line x1="${E}" x2="${W - D}" y1="${Y(max * f)}" y2="${Y(max * f)}" class="gl"/><text x="0" y="${Y(max * f) + 4}" class="t-s">${Math.round(max * f)}</text>`).join('');
+  const val = pts.map((p, i) => p.valor == null ? null : [X(i), Y(p.valor)]);
+  const caminho = val.filter(Boolean).map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1]}`).join(' ');
+  const ultimo = val.map((p, i) => [p, i]).filter(x => x[0]).pop();
+  return `<svg viewBox="0 0 ${W} ${A}" class="g" role="img">${grade}<line x1="${E}" x2="${W - D}" y1="${A - B}" y2="${A - B}" class="gb"/>
+    <path d="${caminho}" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${val.map((p, i) => p ? `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--teal)" stroke="#fff" stroke-width="2"/><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="transparent" data-tip="${h(pts[i].tip || pts[i].rot + ': ' + pts[i].valor + (o.sufixo || ''))}"/>` : '').join('')}
+    ${ultimo ? `<text x="${ultimo[0][0]}" y="${ultimo[0][1] - 10}" text-anchor="middle" class="t-v">${pts[ultimo[1]].valor}${o.sufixo || ''}</text>` : ''}
+    ${pts.map((p, i) => `<text x="${X(i)}" y="${A - 8}" text-anchor="middle" class="t-r">${h(p.rot)}</text>`).join('')}</svg>`;
+}
+const legendaNiveis = () => `<div class="legend">${NIVEIS.map(n => `<span><b style="background:var(--${n.id});color:${corTxt(n.id)}">${n.sg}</b>${n.nome}</span>`).join('')}</div>`;
+
+/* ═════════ PAINEL (coordenação e direção) ═════════ */
+function telaPainel() {
+  if (!gestao()) return telaHome();
+  const mes = S.mes, aba = S.pAba || 'geral', ts = turmasEscopo();
+  const alunos = ts.flatMap(t => alunosDa(t.turma_id));
+  const turnos = [...new Set(turmas().map(t => t.turno))];
+  const esc = S.pEscopo || 'escola';
+  const filtro = `<div class="filtros card">
+    <label>Recorte<select data-c="p-escopo"><option value="escola" ${esc === 'escola' ? 'selected' : ''}>Escola inteira</option>
+      ${turnos.length > 1 ? `<optgroup label="Turno">${turnos.map(x => `<option value="turno:${h(x)}" ${esc === 'turno:' + x ? 'selected' : ''}>${h(x)}</option>`).join('')}</optgroup>` : ''}
+      <optgroup label="Turma">${turmas().map(t => `<option value="turma:${h(t.turma_id)}" ${esc === 'turma:' + t.turma_id ? 'selected' : ''}>${h(t.codigo)} · ${h(t.turno)}</option>`).join('')}</optgroup></select></label>
+    <label>Mês<select data-c="mes-home">${mesesLetivos().map(m => `<option value="${m}" ${m === mes ? 'selected' : ''}>${mesNome(m)}</option>`).join('')}</select></label>
+    <span class="sp"></span>
+    <button class="btn btn-g btn-s" data-a="csv">Planilha (CSV)</button>
+    <button class="btn btn-p btn-s" data-a="pdf" id="btn-pdf">${I.pdf} Relatório PDF</button>
+  </div>`;
+  const abas = [['geral', 'Visão geral'], ['evolucao', 'Evolução'], ['registros', 'Registros'], ['pendencias', 'Pendências']];
+  let corpo;
+  if (!ts.length) corpo = '<div class="card vazio"><b>Nenhuma turma neste recorte</b>Cadastre as turmas para ver o painel.</div>';
+  else if (aba === 'evolucao') corpo = painelEvolucao(ts, alunos, mes);
+  else if (aba === 'registros') corpo = painelRegistros(ts, alunos, mes);
+  else if (aba === 'pendencias') corpo = painelPendencias(ts, mes);
+  else corpo = painelGeral(ts, alunos, mes);
+  return moldura('painel', `
+    <div class="page-h"><div><h1>Painel</h1><p>${h(nomeEscopo())} · ${h(mesNome(mes))}</p></div></div>
+    ${filtro}
+    <div class="tabs">${abas.map(([id, nm]) => `<button class="tab ${aba === id ? 'on' : ''}" data-a="p-aba" data-id="${id}">${nm}</button>`).join('')}</div>
+    ${corpo}`);
+}
+
+function kpiHtml(r) {
+  const k = (rot, val, sub, cls = '') => `<div class="kpi ${cls}"><span>${rot}</span><b>${val}</b><small>${sub}</small></div>`;
+  return `<div class="kpis">
+    ${k('Alunos ativos', r.total, 'no recorte')}
+    ${k('Escrita lançada', pct(r.lanc, r.total) + '%', `${r.lanc} de ${r.total}`)}
+    ${k('Leitura avaliada', pct(r.med, r.total) + '%', `${r.med} de ${r.total}`)}
+    ${k('Alfabéticos', r.pAlfa + '%', 'A + O entre os lançados')}
+    ${k('Leitores fluentes', r.pFlu + '%', 'entre os avaliados')}
+    ${k('Alertas', r.alertas, 'parados ou em queda', r.alertas ? 'warn' : '')}
+  </div>`;
+}
+function frase(av, oque) {
+  if (!av.n) return `<p class="frase muted">Ainda não há meses suficientes para comparar ${oque}.</p>`;
+  return `<p class="frase"><b class="up">${av.sub} de ${av.n}</b> avançaram${oque === 'a leitura' ? ' de perfil' : ' de nível'} (${pct(av.sub, av.n)}%) · ${av.man} mantiveram · <span class="down">${av.cai} recuaram</span></p>`;
+}
+function blocoPartida(r, mes) {
+  const curto = MESES[+mes.slice(5) - 1].slice(0, 3);
+  return `<div class="card chart-c destaque"><h3>Da 1ª avaliação até ${h(mesNome(mes))}</h3>
+    <p class="muted">Onde cada aluno estava na primeira avaliação e para onde os professores o conduziram</p>
+    <div class="duo sem-m">
+      <div><h4>Escrita</h4>${grafBarras100([{ rot: '1ª aval.', dist: r.pEsc }, { rot: curto, dist: r.dist }], 480)}${frase(r.avE, 'a escrita')}</div>
+      <div><h4>Leitura (perfil CAEd)</h4>${grafBarras100([{ rot: '1ª aval.', dist: r.pLei }, { rot: curto, dist: r.distL }], 480, CATS_LEI)}${frase(r.avL, 'a leitura')}</div>
+    </div>
+    <div class="duo sem-m">${legendaNiveis()}${legendaPerfis()}</div></div>`;
+}
+function cruzEscLei(alunos, mes) {
+  return NIVEIS.map(n => {
+    const d = { p1: 0, p2: 0, p3: 0 };
+    alunos.forEach(a => { if (nivelEm(a.aluno_id, mes) === n.id) { const p = perfilEm(a.aluno_id, mes); if (p) d[p]++; } });
+    return { rot: n.sg, dist: d };
+  });
+}
+function painelGeral(ts, alunos, mes) {
+  const r = resumo(alunos, mes);
+  const rank = ts.map(t => Object.assign({ t }, resumo(alunosDa(t.turma_id), mes)))
+    .sort((a, b) => pct(b.avE.sub, b.avE.n) + pct(b.avL.sub, b.avL.n) - pct(a.avE.sub, a.avE.n) - pct(a.avL.sub, a.avL.n) || b.pAlfa - a.pAlfa);
+  const av = (x) => x.n ? `${x.sub}/${x.n} <small>(${pct(x.sub, x.n)}%)</small>` : '—';
+  return `${kpiHtml(r)}
+    ${blocoPartida(r, mes)}
+    <div class="card chart-c"><h3>Condução das turmas</h3><p class="muted">Quantos alunos de cada turma avançaram desde a 1ª avaliação</p>
+      <div class="tb-wrap"><table class="tb"><thead><tr><th>Turma</th><th>Professor(a)</th><th class="n">Escrita: avançaram</th><th class="n">Leitura: avançaram</th><th class="n">Alfabéticos</th><th class="n">Leitores fluentes</th><th class="n">Alertas</th></tr></thead>
+      <tbody>${rank.map((x, i) => `<tr class="clic" data-a="abrir-turma" data-id="${h(x.t.turma_id)}"><td><b>${i === 0 && (x.avE.sub || x.avL.sub) ? '★ ' : ''}${h(x.t.codigo)}</b> <small class="muted">${h(x.t.turno)}</small></td><td>${h(primeiroNome(nomeUsuario(x.t.professor_id)))}</td>
+        <td class="n up">${av(x.avE)}</td><td class="n up">${av(x.avL)}</td><td class="n">${x.lanc ? x.pAlfa + '%' : '—'}</td><td class="n">${x.med ? x.pFlu + '%' : '—'}</td><td class="n">${x.alertas || ''}</td></tr>`).join('')}</tbody></table></div></div>
+    <div class="duo">
+      <div class="card chart-c"><h3>Níveis de escrita ${ts.length > 1 ? 'por turma' : 'da turma'}</h3><p class="muted">${h(mesNome(mes))} · alunos em cada nível</p>${grafBarras100(ts.map(t => ({ rot: t.codigo, dist: resumo(alunosDa(t.turma_id), mes).dist })), 480)}${legendaNiveis()}</div>
+      <div class="card chart-c"><h3>Escrita × leitura</h3><p class="muted">Perfil leitor dos alunos de cada nível de escrita · ${h(mesNome(mes))}</p>${grafBarras100(cruzEscLei(alunos, mes), 480, CATS_LEI)}${legendaPerfis()}</div>
+    </div>
+    ${quadroPerfis()}`;
+}
+function matrizTransicao(alunos, mes, qual) {
+  const cats = qual === 'lei' ? PERFIS_LEITOR : NIVEIS;
+  const m = {}; let max = 0;
+  alunos.forEach(a => {
+    const p = partida(a.aluno_id, mes, qual), at = qual === 'lei' ? perfilEm(a.aluno_id, mes) : nivelEm(a.aluno_id, mes);
+    if (!p || !at) return;
+    const k = p.v + '>' + at; m[k] = (m[k] || 0) + 1; max = Math.max(max, m[k]);
+  });
+  if (!max) return '<p class="muted">Sem dados suficientes.</p>';
+  const cel = (de, para) => { const v = m[de + '>' + para] || 0; const o = ordCat(para) - ordCat(de);
+    const a = v ? 0.12 + 0.6 * v / max : 0;
+    return `<td class="mx ${o > 0 ? 'up' : o < 0 ? 'down' : 'eq'}" style="--a:${a}" ${v ? `data-tip="${h((qual === 'lei' ? PERFIL[de] : NIVEL[de]).nome)} → ${h((qual === 'lei' ? PERFIL[para] : NIVEL[para]).nome)}: ${v} aluno(s)"` : ''}>${v || ''}</td>`; };
+  return `<div class="tb-wrap"><table class="tb matriz"><thead><tr><th>1ª aval. ↓ · agora →</th>${cats.map(c => `<th class="c">${c.sg}</th>`).join('')}</tr></thead>
+    <tbody>${cats.map(de => `<tr><th>${de.sg} <small class="muted">${h(de.nome)}</small></th>${cats.map(pa => cel(de.id, pa.id)).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="muted mx-leg"><span class="mx-k up"></span> avançou <span class="mx-k eq"></span> manteve <span class="mx-k down"></span> recuou</p>`;
+}
+function painelEvolucao(ts, alunos, mes) {
+  const ms = mesesLetivos().filter(m => m <= mes);
+  const serie = ms.map(m => Object.assign({ m }, resumo(alunos, m)));
+  const curto = m => MESES[+m.slice(5) - 1].slice(0, 3);
+  if (!serie.filter(s => s.lanc || s.med).length) return '<div class="card vazio"><b>Ainda sem dados</b>A evolução aparece a partir dos primeiros lançamentos.</div>';
+  return `
+    <div class="duo">
+      <div class="card chart-c"><h3>Escrita mês a mês</h3><p class="muted">${h(nomeEscopo())} · alunos em cada nível</p>${grafBarras100(serie.map(s => ({ rot: curto(s.m), dist: s.dist })), 480)}${legendaNiveis()}</div>
+      <div class="card chart-c"><h3>Leitura mês a mês</h3><p class="muted">${h(nomeEscopo())} · alunos em cada perfil CAEd</p>${grafBarras100(serie.map(s => ({ rot: curto(s.m), dist: s.distL })), 480, CATS_LEI)}${legendaPerfis()}</div>
+    </div>
+    <div class="duo">
+      <div class="card chart-c"><h3>Alunos alfabéticos (A + O)</h3><p class="muted">% entre os lançados no mês</p>${grafLinha(serie.map(s => ({ rot: curto(s.m), valor: s.lanc ? s.pAlfa : null, tip: `${mesNome(s.m)}: ${s.pAlfa}% (${s.alfa} de ${s.lanc})` })), { sufixo: '%', max: 100, W: 480 })}</div>
+      <div class="card chart-c"><h3>Leitores fluentes</h3><p class="muted">% entre os avaliados no mês</p>${grafLinha(serie.map(s => ({ rot: curto(s.m), valor: s.med ? s.pFlu : null, tip: `${mesNome(s.m)}: ${s.pFlu}% (${s.flu} de ${s.med})` })), { sufixo: '%', max: 100, W: 480 })}</div>
+    </div>
+    <div class="duo">
+      <div class="card chart-c"><h3>Caminho na escrita</h3><p class="muted">Nível na 1ª avaliação × nível em ${h(mesNome(mes))}</p>${matrizTransicao(alunos, mes, 'esc')}</div>
+      <div class="card chart-c"><h3>Caminho na leitura</h3><p class="muted">Perfil na 1ª avaliação × perfil em ${h(mesNome(mes))}</p>${matrizTransicao(alunos, mes, 'lei')}</div>
+    </div>
+    <div class="card chart-c estat"><h3>Estatística da gestão · média de palavras por minuto</h3><p class="muted">Dado complementar; a leitura dos alunos é acompanhada pelos perfis CAEd</p>${grafLinha(serie.map(s => ({ rot: curto(s.m), valor: s.med ? s.media : null, tip: `${mesNome(s.m)}: ${s.media} ppm (${s.med} aluno${s.med === 1 ? '' : 's'})` })), { sufixo: ' ppm', W: 1000, alt: 170 })}</div>`;
+}
+
+function painelRegistros(ts, alunos, mes) {
+  const ms = mesesLetivos().filter(m => m <= mes);
+  const busca = normalizarBusca(S.pBusca || '');
+  let lista = alunos.map(a => ({ a, t: turma(a.turma_id), al: alertasDe(a.aluno_id, mes), f: fluEm(a.aluno_id, mes) }));
+  if (S.pSoAlerta) lista = lista.filter(x => x.al.length);
+  if (busca) lista = lista.filter(x => normalizarBusca(x.a.nome).includes(busca));
+  return `
+    <div class="toolbar"><input class="busca" data-c="p-busca" placeholder="Buscar aluno…" value="${h(S.pBusca || '')}">
+      <label class="check"><input type="checkbox" data-c="p-alerta" ${S.pSoAlerta ? 'checked' : ''}> Só alunos com alerta</label><span class="muted">${lista.length} aluno(s) · em cada mês: escrita e perfil leitor · *ppm = estatística da gestão</span></div>
+    <div class="card tb-wrap"><table class="tb reg"><thead><tr><th>Aluno</th>${ts.length > 1 ? '<th>Turma</th>' : ''}${ms.map(m => `<th class="c">${MESES[+m.slice(5) - 1].slice(0, 3)}</th>`).join('')}<th class="n">ppm*</th><th>Alertas</th></tr></thead>
+      <tbody>${lista.map(x => `<tr class="clic" data-a="ficha" data-id="${h(x.a.aluno_id)}"><td><b>${h(x.a.nome)}</b></td>${ts.length > 1 ? `<td>${h(x.t?.codigo)}</td>` : ''}
+        ${ms.map(m => `<td class="c"><span class="par">${siglaChip(nivelEm(x.a.aluno_id, m))}${siglaPerfil(perfilEm(x.a.aluno_id, m))}</span></td>`).join('')}<td class="n">${x.f ? h(x.f.ppm) : '—'}</td>
+        <td>${x.al.map(t => `<span class="alerta mini">${I.alerta}${h(t)}</span>`).join('')}</td></tr>`).join('') || `<tr><td colspan="${ms.length + 4}" class="muted">Nenhum aluno encontrado.</td></tr>`}</tbody></table></div>`;
+}
+function normalizarBusca(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+function painelPendencias(ts, mes) {
+  const prazo = prazoDoMes(mes);
+  return `<p class="muted" style="margin:0 0 12px">Prazo de ${h(mesNome(mes))}: <b>${h(fmtPrazo(prazo))}</b></p>
+    <div class="card tb-wrap"><table class="tb"><thead><tr><th>Turma</th><th>Professor(a)</th><th class="n">Escrita</th><th class="n">Fluência</th><th>Situação</th><th></th></tr></thead>
+    <tbody>${ts.map(t => {
+      const st = statusTurmaMes(t.turma_id, mes), al = alunosDa(t.turma_id);
+      const fl = al.filter(a => fluEm(a.aluno_id, mes)).length;
+      return `<tr><td><b>${h(t.codigo)}</b> <small class="muted">${h(t.turno)}</small></td><td>${h(nomeUsuario(t.professor_id))}</td>
+        <td class="n">${st.lancados}/${st.total}</td><td class="n">${fl}/${al.length}</td><td>${chipStatus(st)}</td>
+        <td class="n"><button class="btn btn-g btn-s" data-a="abrir-turma" data-id="${h(t.turma_id)}">Abrir</button></td></tr>`;
+    }).join('')}</tbody></table></div>`;
+}
+
+function exportarCsv() {
+  const ts = turmasEscopo(), ms = mesesLetivos().filter(m => m <= S.mes);
+  const linhas = [['Turma', 'Nº', 'Aluno', ...ms.map(m => 'Escrita ' + mesNome(m)), ...ms.map(m => 'Leitura ' + mesNome(m)), `ppm ${mesNome(S.mes)}`, 'Alertas']];
+  ts.forEach(t => alunosDa(t.turma_id).forEach(a => linhas.push([t.codigo, a.numero, a.nome, ...ms.map(m => NIVEL[nivelEm(a.aluno_id, m)]?.nome || ''), ...ms.map(m => PERFIL[perfilEm(a.aluno_id, m)]?.nome || ''), fluEm(a.aluno_id, S.mes)?.ppm || '', alertasDe(a.aluno_id, S.mes).join('; ')])));
+  const csv = '\ufeff' + linhas.map(l => l.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const link = document.createElement('a'); link.href = url; link.download = `Fluir_Registros_${nomeEscopo().replace(/\s+/g, '_')}_${S.mes}.csv`;
+  document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast('Planilha gerada.', 'ok');
+}
+
+/* ═════════ RELATÓRIO PDF ═════════ */
+function carregarScript(src) {
+  return new Promise((ok, erro) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => erro(new Error('Sem internet para preparar o PDF. Tente de novo com conexão.')); document.head.appendChild(s); });
+}
+async function libsPdf() {
+  if (!window.jspdf) await carregarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  if (!window.jspdf.jsPDF.API.autoTable) await carregarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js');
+}
+const COR = { navy: '#1c3d6e', teal: '#0e9f8a', ink: '#1f2a37', ink2: '#5b6778', linha: '#dfe5ee', fundo: '#f4f7fb' };
+function corNivel(n) { return getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim() || '#999'; }
+
+async function gerarPdf(btn) {
+  ocupado(btn, true, 'Preparando');
+  try {
+    await libsPdf();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const PW = 210, M = 14, CW = PW - M * 2;
+    const mes = S.mes, ts = turmasEscopo(), alunos = ts.flatMap(t => alunosDa(t.turma_id));
+    const r = resumo(alunos, mes), esc = S.dados.escola || {};
+    let y = 0;
+
+    // Cabeçalho
+    doc.setFillColor(COR.navy); doc.rect(0, 0, PW, 34, 'F');
+    doc.setFillColor(COR.teal); doc.rect(0, 34, PW, 1.4, 'F');
+    doc.setTextColor('#ffffff'); doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+    doc.text('Relatório de Avaliação Diagnóstica', M, 13);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+    doc.text('Escrita e fluência leitora', M, 19);
+    doc.setFontSize(9); doc.setTextColor('#cfe0f2');
+    doc.text(`${esc.nome || ''}  ·  INEP ${esc.inep || ''}  ·  ${[esc.bairro, esc.municipio].filter(Boolean).join(', ')}${esc.uf ? ' - ' + esc.uf : ''}`, M, 27);
+    doc.setTextColor('#ffffff'); doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+    doc.text(nomeEscopo(), PW - M, 13, { align: 'right' });
+    doc.setFont('helvetica', 'normal'); doc.text(`Referência: ${mesNome(mes)}`, PW - M, 19, { align: 'right' });
+    const hoje = new Date();
+    doc.setFontSize(8); doc.setTextColor('#cfe0f2'); doc.text(`Emitido em ${pad(hoje.getDate())}/${pad(hoje.getMonth() + 1)}/${hoje.getFullYear()} por ${user().nome}`, PW - M, 27, { align: 'right' });
+    y = 44;
+
+    // Indicadores
+    const kpis = [['Alunos ativos', String(r.total)], ['Escrita lançada', `${pct(r.lanc, r.total)}%`], ['Leitura avaliada', `${pct(r.med, r.total)}%`],
+      ['Alfabéticos', `${r.pAlfa}%`], ['Leitores fluentes', `${r.pFlu}%`], ['Alertas', String(r.alertas)]];
+    const kw = (CW - 5 * 3) / 6;
+    kpis.forEach(([rot, v], i) => {
+      const x = M + i * (kw + 3);
+      doc.setFillColor(COR.fundo); doc.roundedRect(x, y, kw, 19, 2, 2, 'F');
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(COR.ink2); doc.text(rot.toUpperCase(), x + 3, y + 5.5);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(i === 5 && r.alertas ? '#b45309' : COR.navy); doc.text(v, x + 3, y + 14);
+    });
+    y += 27;
+
+    const titulo = (t, sub) => {
+      if (y > 262) { doc.addPage(); y = 18; }
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11.5); doc.setTextColor(COR.navy); doc.text(t, M, y);
+      if (sub) { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(COR.ink2); doc.text(sub, M, y + 4.6); y += 4.6; }
+      y += 5;
+    };
+    const corCat = id => corNivel(id);
+    const legenda = (cats) => {
+      let x = M; doc.setFontSize(7.5);
+      cats.forEach(n => { doc.setFillColor(corCat(n.id)); doc.roundedRect(x, y - 2.8, 6, 3.6, 0.8, 0.8, 'F'); doc.setTextColor(COR.ink2); doc.text(n.nome, x + 7.5, y); x += 8 + doc.getTextWidth(n.nome) + 4; });
+      y += 9;
+    };
+    const barras100 = (linhas, cats = CATS_ESC, semLegenda) => {
+      const ROT = 18, bw = CW - ROT - 10, H = 6.2;
+      linhas.forEach(l => {
+        if (y > 280) { doc.addPage(); y = 18; }
+        const tot = cats.reduce((s, n) => s + (l.dist[n.id] || 0), 0);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(COR.ink); doc.text(String(l.rot), M + ROT - 2, y + H / 2 + 1.2, { align: 'right' });
+        let x = M + ROT;
+        if (!tot) { doc.setFillColor('#eef2f7'); doc.roundedRect(x, y, bw, H, 1, 1, 'F'); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(COR.ink2); doc.text('sem dados', x + 2, y + H / 2 + 1.1); }
+        cats.forEach(n => {
+          const q = l.dist[n.id] || 0; if (!q) return;
+          const sw = q / tot * bw;
+          doc.setFillColor(corCat(n.id)); doc.roundedRect(x + 0.3, y, Math.max(sw - 0.6, 0.4), H, 1, 1, 'F');
+          if (sw > 5) { doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(corTxtCat(n.id)); doc.text(String(q), x + sw / 2, y + H / 2 + 1.1, { align: 'center' }); }
+          x += sw;
+        });
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(COR.ink2); doc.text(String(tot), M + CW, y + H / 2 + 1.1, { align: 'right' });
+        y += H + 2.4;
+      });
+      y += 2; if (!semLegenda) legenda(cats);
+    };
+    const fraseAv = (av, oque) => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(COR.ink);
+      doc.text(av.n ? `${av.sub} de ${av.n} alunos avançaram ${oque} (${pct(av.sub, av.n)}%) · ${av.man} mantiveram · ${av.cai} recuaram` : 'Ainda não há meses suficientes para comparar.', M, y);
+      y += 8;
+    };
+    const linhaGraf = (x0, w, hgt, pts, sufixo, maxFix) => {
+      const vals = pts.map(p => p.v).filter(v => v != null);
+      const max = maxFix || Math.max(10, ...vals) * 1.15, E = 8, B = 6, T = 4;
+      const X = i => x0 + E + (pts.length > 1 ? (w - E - 4) * i / (pts.length - 1) : (w - E) / 2), Y = v => y + T + (hgt - T - B) * (1 - v / max);
+      doc.setDrawColor(COR.linha); doc.setLineWidth(0.2);
+      [0.5, 1].forEach(f => { doc.line(x0 + E, Y(max * f), x0 + w, Y(max * f)); doc.setFontSize(6.5); doc.setTextColor(COR.ink2); doc.text(String(Math.round(max * f)), x0, Y(max * f) + 1); });
+      doc.setDrawColor(COR.teal); doc.setLineWidth(0.7);
+      let ant = null;
+      pts.forEach((p, i) => { if (p.v == null) return; const c = [X(i), Y(p.v)]; if (ant) doc.line(ant[0], ant[1], c[0], c[1]); ant = c; });
+      pts.forEach((p, i) => {
+        if (p.v != null) { doc.setFillColor(COR.teal); doc.circle(X(i), Y(p.v), 1.1, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(COR.ink); doc.text(p.v + sufixo, X(i), Y(p.v) - 2.2, { align: 'center' }); }
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(COR.ink2); doc.text(p.r, X(i), y + hgt, { align: 'center' });
+      });
+    };
+    const curto = m => MESES[+m.slice(5) - 1].slice(0, 3);
+
+    // Ponto de partida → agora
+    titulo(`Da 1ª avaliação até ${mesNome(mes)}`, 'Onde cada aluno estava na primeira avaliação e para onde os professores o conduziram');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(COR.ink); doc.text('Escrita', M, y + 1); y += 4;
+    barras100([{ rot: '1ª aval.', dist: r.pEsc }, { rot: curto(mes), dist: r.dist }], CATS_ESC, true);
+    fraseAv(r.avE, 'de nível'); legenda(CATS_ESC);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5); doc.setTextColor(COR.ink); doc.text('Leitura (perfil CAEd)', M, y + 1); y += 4;
+    barras100([{ rot: '1ª aval.', dist: r.pLei }, { rot: curto(mes), dist: r.distL }], CATS_LEI, true);
+    fraseAv(r.avL, 'de perfil'); legenda(CATS_LEI);
+
+    // Perfis CAEd
+    const lim = limitesLeitor();
+    if (y > 245) { doc.addPage(); y = 18; }
+    doc.setFillColor(COR.fundo); doc.roundedRect(M, y, CW, 31, 2, 2, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(COR.navy); doc.text('Perfis de leitor (CAEd) · palavras lidas corretamente em 60 segundos', M + 4, y + 6);
+    PERFIS_LEITOR.forEach((p, i) => {
+      const yy = y + 12 + i * 6.4;
+      doc.setFillColor(corCat(p.id)); doc.roundedRect(M + 4, yy - 3.3, 8, 4.4, 0.8, 0.8, 'F');
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(corTxtCat(p.id)); doc.text(p.sg, M + 8, yy, { align: 'center' });
+      doc.setFontSize(8.3); doc.setTextColor(COR.ink); doc.text(`${p.nome} (${i === 0 ? 'menos de ' + lim.iniciante : i === 1 ? lim.iniciante + ' a ' + (lim.fluente - 1) : lim.fluente + ' ou mais'} palavras):`, M + 15, yy);
+      const w0 = doc.getTextWidth(`${p.nome} (${i === 0 ? 'menos de ' + lim.iniciante : i === 1 ? lim.iniciante + ' a ' + (lim.fluente - 1) : lim.fluente + ' ou mais'} palavras):`);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(COR.ink2); doc.text(p.desc, M + 16 + w0, yy, { maxWidth: CW - 22 - w0 });
+    });
+    y += 39;
+
+    // Condução das turmas
+    const cabTab = { fillColor: COR.navy, textColor: '#ffffff', fontStyle: 'bold', fontSize: 8 };
+    const estilo = { font: 'helvetica', fontSize: 8, cellPadding: 1.8, textColor: COR.ink, lineColor: COR.linha, lineWidth: 0.15 };
+    const avTxt = x => x.n ? `${x.sub}/${x.n} (${pct(x.sub, x.n)}%)` : '—';
+    if (y > 225) { doc.addPage(); y = 18; }
+    titulo('Condução das turmas', 'Alunos que avançaram desde a 1ª avaliação');
+    doc.autoTable({ startY: y, margin: { left: M, right: M }, theme: 'grid', styles: estilo, headStyles: cabTab, alternateRowStyles: { fillColor: COR.fundo },
+      head: [['Turma', 'Turno', 'Professor(a)', 'Alunos', 'Escrita lançada', 'Leitura avaliada', 'Escrita: avançaram', 'Leitura: avançaram', 'Alfabéticos', 'Fluentes', 'Situação']],
+      body: ts.map(t => { const x = resumo(alunosDa(t.turma_id), mes), st = statusTurmaMes(t.turma_id, mes);
+        return [t.codigo, t.turno, primeiroNome(nomeUsuario(t.professor_id)), x.total, `${x.lanc}/${x.total}`, `${x.med}/${x.total}`, avTxt(x.avE), avTxt(x.avL), x.lanc ? x.pAlfa + '%' : '—', x.med ? x.pFlu + '%' : '—', st.status === 'lido' ? 'Lido' : (st.status === 'rec' ? 'Recebido' : (st.atrasado ? 'Atrasado' : 'Pendente'))]; }),
+      columnStyles: { 3: { halign: 'right' }, 4: { halign: 'right' }, 5: { halign: 'right' }, 6: { halign: 'right' }, 7: { halign: 'right' }, 8: { halign: 'right' }, 9: { halign: 'right' } } });
+    y = doc.lastAutoTable.finalY + 9;
+
+    // Retrato do mês
+    titulo(ts.length > 1 ? 'Níveis de escrita por turma' : 'Níveis de escrita da turma', `${mesNome(mes)} · alunos em cada nível`);
+    barras100(ts.map(t => ({ rot: t.codigo, dist: resumo(alunosDa(t.turma_id), mes).dist })));
+    titulo('Escrita × leitura', `Perfil leitor dos alunos de cada nível de escrita · ${mesNome(mes)}`);
+    barras100(cruzEscLei(alunos, mes), CATS_LEI);
+
+    // Evolução
+    const ms = mesesLetivos().filter(m => m <= mes), serie = ms.map(m => Object.assign({ m }, resumo(alunos, m)));
+    if (serie.filter(s => s.lanc || s.med).length > 1) {
+      if (y > 200) { doc.addPage(); y = 18; }
+      titulo('Evolução no ano', `${nomeEscopo()} · ${mesNome(ms[0])} a ${mesNome(mes)}`);
+      const gw = (CW - 8) / 2;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(COR.ink); doc.text('Alfabéticos (A + O), em %', M, y); doc.text('Leitores fluentes, em %', M + gw + 8, y); y += 2;
+      linhaGraf(M, gw, 36, serie.map(s => ({ r: curto(s.m), v: s.lanc ? s.pAlfa : null })), '%', 100);
+      linhaGraf(M + gw + 8, gw, 36, serie.map(s => ({ r: curto(s.m), v: s.med ? s.pFlu : null })), '%', 100);
+      y += 44;
+      titulo('Escrita mês a mês');
+      barras100(serie.map(s => ({ rot: curto(s.m), dist: s.dist })));
+      titulo('Leitura mês a mês (perfil CAEd)');
+      barras100(serie.map(s => ({ rot: curto(s.m), dist: s.distL })), CATS_LEI);
+    }
+
+    // Alertas
+    const comAlerta = alunos.map(a => ({ a, al: alertasDe(a.aluno_id, mes) })).filter(x => x.al.length);
+    if (y > 250) { doc.addPage(); y = 18; }
+    titulo('Alunos em alerta', comAlerta.length ? `${comAlerta.length} aluno(s) parados ou em queda na escrita ou na leitura` : 'Nenhum aluno em alerta neste mês');
+    if (comAlerta.length) {
+      doc.autoTable({ startY: y, margin: { left: M, right: M }, theme: 'grid', styles: estilo, headStyles: Object.assign({}, cabTab, { fillColor: '#b45309' }),
+        head: [['Turma', 'Aluno', 'Escrita', 'Leitura', 'Alerta']],
+        body: comAlerta.map(x => [turma(x.a.turma_id)?.codigo, x.a.nome, NIVEL[nivelEm(x.a.aluno_id, mes)]?.nome || '—', PERFIL[perfilEm(x.a.aluno_id, mes)]?.nome || '—', x.al.join('; ')]) });
+      y = doc.lastAutoTable.finalY + 9;
+    }
+
+    // Estatística complementar
+    if (serie.some(s => s.med)) {
+      if (y > 250) { doc.addPage(); y = 18; }
+      titulo('Estatística complementar · média de palavras por minuto', 'Dado de apoio à gestão; a leitura é acompanhada pelos perfis CAEd');
+      doc.autoTable({ startY: y, margin: { left: M, right: M }, theme: 'grid', styles: estilo, headStyles: Object.assign({}, cabTab, { fillColor: '#5b6778' }),
+        head: [['', ...serie.map(s => curto(s.m))]], body: [['Média ppm', ...serie.map(s => s.med ? s.media : '—')], ['Alunos avaliados', ...serie.map(s => s.med)]] });
+      y = doc.lastAutoTable.finalY + 9;
+    }
+
+    // Detalhamento por turma
+    ts.forEach(t => {
+      doc.addPage(); y = 18;
+      titulo(`Turma ${t.codigo} · ${t.ano_escolar} · ${t.turno}`, `Professor(a): ${nomeUsuario(t.professor_id)} · da 1ª avaliação até ${mesNome(mes)}`);
+      const al = alunosDa(t.turma_id);
+      const lin = al.map(a => { const pe = partida(a.aluno_id, mes, 'esc'), pl = partida(a.aluno_id, mes, 'lei'), n = nivelEm(a.aluno_id, mes), pf = perfilEm(a.aluno_id, mes), f = fluEm(a.aluno_id, mes);
+        const seta = (de, para) => !de || !para || de.m === mes ? '—' : (ordCat(para) > ordCat(de.v) ? 'Avançou' : ordCat(para) < ordCat(de.v) ? 'Recuou' : 'Manteve');
+        return { a, pe, pl, n, pf, f, te: seta(pe, n), tl: seta(pl, pf) }; });
+      doc.autoTable({ startY: y, margin: { left: M, right: M }, theme: 'grid', styles: Object.assign({}, estilo, { fontSize: 7.3 }), headStyles: cabTab, alternateRowStyles: { fillColor: COR.fundo },
+        head: [[{ content: 'Nº', rowSpan: 2 }, { content: 'Aluno', rowSpan: 2 }, { content: 'Escrita', colSpan: 3, styles: { halign: 'center' } }, { content: 'Leitura (CAEd)', colSpan: 3, styles: { halign: 'center' } }, { content: 'ppm', rowSpan: 2 }],
+          ['1ª aval.', 'Agora', 'Caminho', '1ª aval.', 'Agora', 'Caminho']],
+        body: lin.map(x => [x.a.numero || '', x.a.nome + (x.a.aee === true || x.a.aee === 'TRUE' ? ' (AEE)' : ''), x.pe ? NIVEL[x.pe.v].sg : '—', x.n ? NIVEL[x.n].sg : '—', x.te, x.pl ? PERFIL[x.pl.v].nome : '—', x.pf ? PERFIL[x.pf].nome : '—', x.tl, x.f ? x.f.ppm : '—']),
+        columnStyles: { 0: { halign: 'right', cellWidth: 7 }, 1: { cellWidth: 52 }, 2: { halign: 'center', cellWidth: 13 }, 3: { halign: 'center', cellWidth: 13 }, 4: { cellWidth: 16 }, 5: { cellWidth: 23 }, 6: { cellWidth: 23 }, 7: { cellWidth: 16 }, 8: { halign: 'right' } },
+        didParseCell: d => {
+          if (d.section !== 'body') return;
+          const x = lin[d.row.index], c = d.column.index;
+          const pinta = id => { if (id) { d.cell.styles.fillColor = corCat(id); d.cell.styles.textColor = corTxtCat(id); d.cell.styles.fontStyle = 'bold'; } };
+          if (c === 2) pinta(x.pe && x.pe.v); if (c === 3) pinta(x.n); if (c === 5) pinta(x.pl && x.pl.v); if (c === 6) pinta(x.pf);
+          if (c === 4 || c === 7) { const v = d.cell.raw; d.cell.styles.textColor = v === 'Avançou' ? '#15803d' : v === 'Recuou' ? '#b91c1c' : COR.ink2; d.cell.styles.fontStyle = 'bold'; }
+        } });
+      y = doc.lastAutoTable.finalY + 6;
+      if (y > 280) { doc.addPage(); y = 18; }
+      const r2 = resumo(al, mes);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(COR.ink2);
+      doc.text(`Resumo: escrita ${r2.avE.n ? `${r2.avE.sub}/${r2.avE.n} avançaram` : 'sem comparação'} · leitura ${r2.avL.n ? `${r2.avL.sub}/${r2.avL.n} avançaram` : 'sem comparação'} · ${r2.pAlfa}% alfabéticos · ${r2.pFlu}% leitores fluentes.`, M, y);
+      y += 8;
+    });
+
+    // Assinaturas
+    if (y > 250) { doc.addPage(); y = 30; } else y += 18;
+    doc.setDrawColor(COR.ink2); doc.setLineWidth(0.3);
+    [['Direção', M], ['Orientação Pedagógica', M + CW / 2 + 6]].forEach(([rot, x]) => { doc.line(x, y, x + CW / 2 - 6, y); doc.setFontSize(8.5); doc.setTextColor(COR.ink2); doc.text(rot, x + (CW / 2 - 6) / 2, y + 4.5, { align: 'center' }); });
+
+    // Rodapé
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) {
+      doc.setPage(i);
+      doc.setDrawColor(COR.linha); doc.setLineWidth(0.2); doc.line(M, 287, PW - M, 287);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(COR.ink2);
+      doc.text('Fluir Diagnóstica · A.R.S. HTML5 GAMES e APPS PEDAGÓGICOS', M, 291);
+      doc.text(`${nomeEscopo()} · ${mesNome(mes)} · página ${i} de ${n}`, PW - M, 291, { align: 'right' });
+    }
+    const nome = `Fluir_Relatorio_${nomeEscopo().replace(/\s+/g, '_')}_${mes}.pdf`;
+    doc.save(nome);
+    toast('Relatório gerado.', 'ok');
+  } catch (e) { toast(e.message || 'Não foi possível gerar o PDF.', 'erro'); }
+  ocupado(btn, false);
+}
+
+/* ═════════ DICA (tooltip) ═════════ */
+(function () {
+  let tip = null;
+  const mostrar = (el, x, y) => {
+    if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; document.body.appendChild(tip); }
+    tip.textContent = el.getAttribute('data-tip'); tip.style.opacity = 1;
+    const w = tip.offsetWidth; tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2)) + 'px'; tip.style.top = (y - tip.offsetHeight - 12) + 'px';
+  };
+  document.addEventListener('mousemove', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) mostrar(el, e.clientX, e.clientY); else if (tip) tip.style.opacity = 0; });
+  document.addEventListener('touchstart', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) { const t = e.touches[0]; mostrar(el, t.clientX, t.clientY); } else if (tip) tip.style.opacity = 0; }, { passive: true });
+})();
+
+/* ═════════ AÇÕES E FORMULÁRIOS NOVOS ═════════ */
+Object.assign(ACOES, {
+  nav: el => { fecharBandeja(); S.abertos = {}; ir(el.dataset.id); },
+  'abrir-conv': el => abrirBandeja({ tipo: 'conv', id: el.dataset.id }),
+  ficha: el => abrirBandeja({ tipo: 'ficha', id: el.dataset.id }),
+  'fechar-tray': fecharBandeja,
+  'c-filtro': el => { S.cFiltro = el.dataset.id; render(); },
+  'p-aba': el => { S.pAba = el.dataset.id; render(); },
+  csv: exportarCsv,
+  async 'salvar-perfis'(el) {
+    const ini = Number($('#cfg-ini').value), flu = Number($('#cfg-flu').value);
+    if (!(ini >= 1 && flu > ini)) return toast('O limite de fluente precisa ser maior que o de iniciante.', 'erro');
+    ocupado(el, true, 'Salvando');
+    try { await Fluir.salvarConfig({ perfil_leitor: JSON.stringify({ iniciante: ini, fluente: flu }) }); await recarregar(); ocupado(el, false); toast('Perfis de leitor atualizados.', 'ok'); }
+    catch (e) { ocupado(el, false); toast(e.message, 'erro'); }
+  },
+  pdf: el => gerarPdf(el),
+  'cmt-aluno-f': el => { fecharBandeja(); modalComentarAluno(el.dataset.id); },
+  'pedir-nivel-f': el => { const a = alunoPorId(el.dataset.id); fecharBandeja(); S.turmaId = a.turma_id; modalPedirNivel(el.dataset.id); }
+});
+Object.assign(FORMS, {
+  async 'f-resp'(f) {
+    const txt = $('#tray-txt').value.trim(); if (!txt) return tremer($('#tray-txt'));
+    const c = conversas().find(x => x.id === f.dataset.id); if (!c) return;
+    const btn = $('#tray-btn'); ocupado(btn, true, '');
+    try {
+      await Fluir.comentar({ turma_id: c.turma_id, mes_ref: c.mes_ref || S.mes, alvo_tipo: 'resposta', alvo_id: c.id, texto: txt, responde_a: c.tipo === 'cmt' ? c.id : undefined });
+      $('#tray-txt').value = ''; vibra(15);
+      await recarregar();
+    } catch (e) { ocupado(btn, false); toast(e.message, 'erro'); }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.bandeja && !$('#modal')) fecharBandeja();
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target.id === 'tray-txt') { e.preventDefault(); $('#f-resp').requestSubmit(); }
+});
+document.addEventListener('change', e => {
+  const c = e.target.dataset.c;
+  if (c === 'p-escopo') { S.pEscopo = e.target.value; render(); }
+  if (c === 'p-alerta') { S.pSoAlerta = e.target.checked; render(); }
+  if (c === 'c-turma') { S.cTurma = e.target.value; render(); }
+});
+let _buscaT = null;
+document.addEventListener('input', e => {
+  if (e.target.dataset.c !== 'p-busca') return;
+  S.pBusca = e.target.value; clearTimeout(_buscaT);
+  _buscaT = setTimeout(() => { render(); const i = document.querySelector('[data-c="p-busca"]'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 220);
+});
+
 
 /* ── Eventos globais ── */
 document.addEventListener('click', e => {
