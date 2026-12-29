@@ -742,7 +742,7 @@ svg.g [data-tip]:hover{opacity:.82}
 (function () {
 'use strict';
 
-const VERSAO = '1.3.0';
+const VERSAO = '1.3.1';
 const SERVIDOR_PADRAO = 'https://script.google.com/macros/s/AKfycbxcL1bOAWqSQ8yK5EPiojRxk_TSOn0ZSWsqppOy1S9zepERBL9_xU5BShPugqhirZT_/exec';
 if (!Fluir.servidor()) Fluir.servidor(SERVIDOR_PADRAO);
 
@@ -890,7 +890,25 @@ function ocupado(btn, sim, texto) {
 
 /* ═════════════════════ NAVEGAÇÃO E CARGA ═════════════════════ */
 
+/* O endereço do servidor vem do arquivo fluir-config.json publicado junto com o app.
+   Para mudar a conta Google que guarda os dados, a escola só edita esse arquivo: todos os aparelhos seguem. */
+async function lerConfigSite() {
+  try {
+    const r = await fetch('fluir-config.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    const c = await r.json();
+    const url = String(c && c.servidor || '').trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return;
+    S.servidorFixo = true;
+    const antes = Fluir.servidor();
+    if (url === antes) return;
+    Fluir.servidor(url);
+    if (antes && Fluir.usuario()) { Fluir.sair(); S.erroLogin = 'A escola mudou o local dos dados do Fluir. Entre de novo com a sua senha de sempre.'; }
+  } catch (e) { /* sem internet: segue com o endereço já guardado */ }
+}
+
 async function iniciar() {
+  await lerConfigSite();
   Fluir.ouvir((tipo) => {
     if (tipo === 'sessao-expirada') { S.view = 'login'; S.erroLogin = 'Sua sessão expirou. Entre novamente.'; render(); }
   });
@@ -1203,8 +1221,8 @@ function fecharModal() { const m = $('#modal'); if (m) m.remove(); }
 function modalConfig() {
   const logado = !!user() && S.view !== 'login';
   abrirModal(`<h2>Configurações</h2><p class="sub">Fluir Diagnóstica v${VERSAO}</p>
-    <div class="f"><label for="cfg-url">Endereço do servidor</label><input id="cfg-url" value="${h(Fluir.servidor())}"><span class="hint">URL /exec do Apps Script da escola. Só muda se a escola trocar de servidor.</span></div>
-    <div class="modal-acts" style="justify-content:flex-start;margin-bottom:18px"><button class="btn btn-g btn-s" data-a="testar" id="cfg-testar">Testar conexão</button><button class="btn btn-g btn-s" data-a="salvar-url">Salvar endereço</button><span id="cfg-res" style="font-size:13px;align-self:center"></span></div>
+    <div class="f"><label for="cfg-url">Endereço do servidor</label><input id="cfg-url" value="${h(Fluir.servidor())}" ${S.servidorFixo ? 'readonly' : ''}><span class="hint">${S.servidorFixo ? 'Definido pela escola no arquivo <b>fluir-config.json</b> do site. Para trocar a conta que guarda os dados, altere esse arquivo.' : 'URL /exec do Apps Script da escola.'}</span></div>
+    <div class="modal-acts" style="justify-content:flex-start;margin-bottom:18px"><button class="btn btn-g btn-s" data-a="testar" id="cfg-testar">Testar conexão</button>${S.servidorFixo ? '' : '<button class="btn btn-g btn-s" data-a="salvar-url">Salvar endereço</button>'}<span id="cfg-res" style="font-size:13px;align-self:center"></span></div>
     ${logado ? `<div class="modal-acts" style="justify-content:flex-start">
       <button class="btn btn-g" data-a="meu-perfil">Meu perfil</button>
       <button class="btn btn-g" data-a="minha-senha">Trocar senha</button>

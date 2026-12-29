@@ -8,7 +8,7 @@
 
 <br>
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1-0e9f8a?style=for-the-badge)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.3-0e9f8a?style=for-the-badge)
 ![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-1c3d6e?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/funciona-offline-16a34a?style=for-the-badge)
 ![LGPD](https://img.shields.io/badge/LGPD-dados%20m%C3%ADnimos-2563eb?style=for-the-badge)
@@ -28,7 +28,7 @@ O **Fluir Diagnóstica** é o aplicativo de gestão pedagógica do **Ecossistema
 
 O professor lança. A coordenação acompanha e devolve. A direção enxerga a escola inteira. Tudo sincronizado na nuvem, sem planilhas soltas, sem papel perdido e sem retrabalho.
 
-> 🎓 Produto desenvolvido para o **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
+> 🎓 Produto desenvolvido no **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
 
 ---
 
@@ -93,7 +93,8 @@ flowchart LR
 - **Evolução mês a mês** por aluno, turma e turno
 - **Alertas** de alunos parados ou em queda
 - Turmas em **melhor desenvolvimento**
-- **Relatório em PDF** para a Secretaria, num clique *(em desenvolvimento)*
+- **Painel** com indicadores, gráficos e registros por escola, turno ou turma
+- **Relatório em PDF** profissional para a Secretaria e **planilha CSV**, num clique
 
 </td>
 <td width="50%" valign="top">
@@ -111,6 +112,16 @@ flowchart LR
 </table>
 
 ---
+
+## 📖 Perfis de leitor (CAEd)
+
+| Perfil | Palavras lidas corretamente em 60 s* | O que significa |
+|:---|:---:|:---|
+| 🟠 **Pré-leitor** | menos de 10 | Ainda não lê corretamente; começa a decodificar letras e palavras |
+| 🟡 **Leitor iniciante** | 10 a 19 | Lê algumas palavras, ainda com dificuldade na decodificação e na ortografia |
+| 🟢 **Leitor fluente** | 20 ou mais | Domina a decodificação e lê com fluidez e compreensão |
+
+<sub>* Limites ajustáveis pela Direção em Configurações. O valor em palavras por minuto fica como estatística da gestão.</sub>
 
 ## 📊 Níveis de escrita
 
@@ -173,6 +184,18 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
 
 </details>
 
+<details>
+<summary><b>2 · Aplicativo (GitHub Pages)</b></summary>
+
+<br>
+
+1. Envie os arquivos desta pasta para a raiz do repositório.
+2. **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+3. Em cerca de um minuto, o app estará no ar em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+4. No app: ⚙️ **Configurações → endereço do servidor → Testar conexão**.
+
+</details>
+
 ### 📁 Arquivos
 
 ```
@@ -181,6 +204,7 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
  ┣ 🎮 leitura.html            ← Fluir Leitura (jogo Bomba de Palavras)
  ┣ 📜 manifest.webmanifest    ← instalação como app
  ┣ 📜 sw.js                   ← funcionamento offline
+ ┣ ⚙️ fluir-config.json       ← endereço do servidor (conta Google da escola)
  ┣ 🖼️ icon.svg · icon-192.png · icon-512.png · icon-maskable-512.png
  ┗ 📘 README.md
 ```
@@ -189,22 +213,25 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
 
 ## 🔐 Privacidade e ética
 
+- Os dados ficam na **conta Google da escola** (planilha + Apps Script). Trocar de conta é editar um único arquivo, o `fluir-config.json` (veja `MIGRAR-CONTA.md`).
+
 - Coleta **mínima**: nome, número na chamada, situação e dados pedagógicos.
 - Cada perfil vê **somente** o que precisa ver.
-- Os dados ficam na **conta Google da própria escola**.
 - Uso em pesquisa acadêmica **somente após aprovação do Comitê de Ética (CEP)**.
 
 ---
 
-## 🗺️ Roteiro de Atualizações
+## 🗺️ Roteiro
 
 - [x] Servidor na nuvem, login seguro e importação do PGEM
 - [x] Lançamento mensal da escrita com status de envio
 - [x] Comentários, pedidos e gestão de usuários
 - [x] **Fluir Leitura** integrado: fluência enviada direto para a nuvem
 - [ ] Nível adaptativo ("acompanhar nível do aluno")
-- [x] Painéis da coordenação e da direção
-- [x] Relatórios em PDF para a Secretaria de Educação
+- [x] Ponto de partida: onde o aluno estava na 1ª avaliação × onde está agora (escrita e leitura)
+- [x] Painel da coordenação e da direção (visão geral, evolução, registros, pendências)
+- [x] Relatórios em PDF e planilha CSV por turma, turno ou escola
+- [x] Conversas com réplica e tréplica em comentários e pedidos
 - [ ] Trilhas de leitura com textos inspirados no CAEd e no Saeb
 
 ---
