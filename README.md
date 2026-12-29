@@ -203,8 +203,8 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
 - [x] Comentários, pedidos e gestão de usuários
 - [x] **Fluir Leitura** integrado: fluência enviada direto para a nuvem
 - [ ] Nível adaptativo ("acompanhar nível do aluno")
-- [ ] Painéis da coordenação e da direção
-- [ ] Relatórios em PDF para a Secretaria de Educação
+- [x] Painéis da coordenação e da direção
+- [x] Relatórios em PDF para a Secretaria de Educação
 - [ ] Trilhas de leitura com textos inspirados no CAEd e no Saeb
 
 ---
