@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fluir Diagnóstica</title>
+<meta name="description" content="Fluir Diagnóstica: lançamento mensal do nível de escrita, cruzado com a fluência leitora, para professores, orientação e direção.">
+<meta name="theme-color" content="#1c3d6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fluir Diagnóstica">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1c3d6e; --navy-2:#264f8c; --ink:#172033; --ink-2:#4a5672; --mute:#8a94ab;
+  --bg:#f3f5f9; --card:#fff; --line:#e3e8f1; --teal:#0e9f8a; --teal-2:#0b8574;
+  --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --info:#2563eb;
+  --l1:#dc2626; --l2:#ea580c; --l3:#d97706; --l4:#65a30d; --l5:#16a34a; --l6:#2563eb;
+  --r:14px; --sh:0 1px 2px rgba(23,32,51,.06),0 6px 20px rgba(23,32,51,.06);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --head:'Lexend','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hidden{display:none!important}
+h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.01em}
+
+/* ── Topo ── */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.top-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;font-size:18px}
+.brand svg{width:30px;height:30px}
+.brand small{display:block;font-family:var(--font);font-weight:500;font-size:11px;opacity:.7;letter-spacing:.04em;text-transform:uppercase}
+.top .sp{flex:1}
+.who{text-align:right;font-size:13px;line-height:1.25}
+.who b{display:block;font-size:14px}
+.who span{opacity:.75}
+.ico-btn{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.1);transition:background .15s,transform .1s}
+.ico-btn:hover{background:rgba(255,255,255,.2)} .ico-btn:active{transform:scale(.94)}
+.ico-btn svg{width:20px;height:20px}
+.back{color:#fff;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1)}
+
+.banner{background:#fff7e6;color:#8a5300;border-bottom:1px solid #f3d9a4;font-size:14px;text-align:center;padding:8px 16px}
+.banner.erro{background:#fdecec;color:#991b1b;border-color:#f6c4c4}
+
+main{max-width:1040px;margin:0 auto;padding:22px 18px 40px}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.page-h h1{font-size:26px;color:var(--navy)}
+.page-h p{color:var(--ink-2);font-size:14px;margin-top:2px}
+
+/* ── Botões ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:11px;font-weight:600;font-size:15px;transition:transform .1s,box-shadow .15s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn-p{background:var(--teal);color:#fff;box-shadow:0 2px 0 var(--teal-2)} .btn-p:hover{background:var(--teal-2)}
+.btn-n{background:var(--navy);color:#fff} .btn-n:hover{background:var(--navy-2)}
+.btn-g{background:#fff;color:var(--navy);border:1.5px solid var(--line)} .btn-g:hover{border-color:var(--navy)}
+.btn-d{background:#fff;color:var(--bad);border:1.5px solid #f3c7c7}
+.btn-s{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn-b{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── Cartões ── */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.turma{padding:18px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.turma:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(23,32,51,.1)}
+.turma::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal)}
+.turma-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.turma-cod{font-family:var(--head);font-size:30px;font-weight:700;color:var(--navy);line-height:1}
+.turma-sub{font-size:13px;color:var(--ink-2);margin-top:4px}
+.turma-prof{font-size:13px;color:var(--ink-2)}
+.bar{height:8px;background:#edf1f7;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#34c3a8);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.turma-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-2)}
+.nova{display:grid;place-items:center;min-height:170px;border:2px dashed #cdd6e6;border-radius:var(--r);color:var(--navy);font-weight:600;gap:6px;transition:border-color .15s,background .15s}
+.nova:hover{border-color:var(--teal);background:#f0faf8}
+.nova svg{width:28px;height:28px}
+
+/* ── Selos de status ── */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-none{background:#eef1f6;color:#5b6680}
+.c-env{background:#fff4e0;color:#b45309}
+.c-rec{background:#e7f0ff;color:#1d4ed8}
+.c-lido{background:#e6f7ee;color:#15803d}
+.c-late{background:#fdecec;color:#b91c1c}
+.c-aee{background:#f3e8ff;color:#7e22ce}
+.c-sit{background:#eef1f6;color:#5b6680}
+.chip.pulse{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* ── Abas ── */
+.tabs{display:flex;gap:4px;background:#e6ebf3;padding:4px;border-radius:12px;margin-bottom:18px;overflow-x:auto}
+.tab{flex:1;padding:10px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);white-space:nowrap;transition:background .15s,color .15s}
+.tab.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tab .n{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;margin-left:4px}
+
+/* ── Lançamento ── */
+.lanc-top{padding:16px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mes-sel{display:flex;align-items:center;gap:8px}
+.mes-sel select{padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:600}
+.prog{flex:1;min-width:200px}
+.prog-l{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.timeline{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute)}
+.timeline .st{display:flex;align-items:center;gap:6px}
+.timeline .dot{width:22px;height:22px;border-radius:50%;border:2px solid #cfd7e6;display:grid;place-items:center;background:#fff;transition:all .3s}
+.timeline .dot svg{width:12px;height:12px;opacity:0}
+.timeline .st.on{color:var(--ink)}
+.timeline .st.on .dot{background:var(--teal);border-color:var(--teal);color:#fff}
+.timeline .st.on .dot svg{opacity:1}
+.timeline .ln{width:22px;height:2px;background:#cfd7e6}
+.timeline .ln.on{background:var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2);padding:0 4px 12px}
+.legend b{display:inline-block;width:26px;text-align:center;border-radius:6px;color:#fff;font-size:11px;padding:1px 0;margin-right:4px}
+
+.lista{display:flex;flex-direction:column;gap:8px}
+.row{padding:12px 14px;display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:10px 14px;align-items:center;transition:box-shadow .2s,border-color .2s}
+.row.feito{border-color:#bfe6da}
+.row-nome{display:flex;align-items:center;gap:10px;min-width:0}
+.num{flex:none;width:30px;height:30px;border-radius:8px;background:#eef1f6;color:var(--ink-2);display:grid;place-items:center;font-size:12px;font-weight:700}
+.row.feito .num{background:var(--teal);color:#fff}
+.nm{font-weight:600;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;font-weight:500;color:var(--mute);font-size:12px;margin-top:2px}
+.niveis{display:flex;gap:5px;flex-wrap:wrap}
+.nv{min-width:44px;height:40px;padding:0 8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;color:var(--ink-2);transition:all .15s}
+.nv:hover{border-color:var(--c)}
+.nv.on{background:var(--c);border-color:var(--c);color:#fff;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
+.row-ext{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--ink-2)}
+.row-ext .flu b{color:var(--ink)}
+.lnk{color:var(--navy);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.obs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.obs textarea{width:100%;min-height:64px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;resize:vertical;font-size:14px}
+.obs textarea:focus,.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,138,.15)}
+.enviar-bar{position:sticky;bottom:0;margin-top:16px;padding:12px 0;background:linear-gradient(0deg,var(--bg) 70%,rgba(243,245,249,0));display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.enviar-bar .info{flex:1;font-size:13px;color:var(--ink-2)}
+
+/* ── Alunos ── */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.aluno{padding:11px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .15s}
+.aluno:hover{background:#f8fafd}
+.aluno .nm{flex:1}
+.sec-t{font-size:13px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 10px}
+
+/* ── Comentários ── */
+.cmt{padding:12px 14px}
+.cmt-h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-bottom:4px}
+.cmt-h b{color:var(--ink);font-size:13px}
+.cmt.gestao{border-left:4px solid var(--navy)}
+.sol{padding:12px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sol .tx{flex:1;font-size:14px;min-width:200px}
+
+/* ── Formulários ── */
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.f label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.f input,.f select,.f textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font-size:15px}
+.f .hint{font-size:12px;color:var(--mute)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-bottom:14px}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.erro-msg{color:var(--bad);font-size:14px;font-weight:600;min-height:20px;margin-bottom:8px}
+
+/* ── Entrada ── */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(1200px 600px at 10% -10%,#2b5ea8 0%,transparent 60%),radial-gradient(900px 500px at 110% 110%,#0e9f8a 0%,transparent 55%),var(--navy)}
+.gate-box{width:100%;max-width:410px}
+.gate-logo{display:flex;flex-direction:column;align-items:center;color:#fff;margin-bottom:22px;text-align:center}
+.gate-logo svg{width:68px;height:68px;margin-bottom:10px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.25))}
+.gate-logo h1{font-size:32px}
+.gate-logo p{opacity:.75;font-size:14px}
+.gate .card{padding:24px}
+.gate .card h2{font-size:19px;color:var(--navy);margin-bottom:4px}
+.gate .card .sub{font-size:14px;color:var(--ink-2);margin-bottom:18px}
+.gate-foot{text-align:center;color:rgba(255,255,255,.6);font-size:11px;font-weight:700;letter-spacing:.14em;margin-top:22px}
+.gate-cfg{display:block;margin:14px auto 0;color:rgba(255,255,255,.75);font-size:13px;text-decoration:underline}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* ── Modal ── */
+.modal-bg{position:fixed;inset:0;z-index:50;background:rgba(15,25,45,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@media(min-width:640px){.modal-bg{align-items:center;padding:24px}}
+.modal{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px;animation:up .28s cubic-bezier(.2,.9,.3,1)}
+.modal.wide{max-width:780px}
+@media(min-width:640px){.modal{border-radius:18px}}
+.modal h2{font-size:20px;color:var(--navy);margin-bottom:4px}
+.modal .sub{font-size:14px;color:var(--ink-2);margin-bottom:18px}
+.modal-acts{display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.imp-head{background:#f4f7fb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-2);margin-bottom:12px;line-height:1.6}
+.imp-head b{color:var(--ink)}
+.imp-list{border:1px solid var(--line);border-radius:12px;max-height:46vh;overflow:auto}
+.imp-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #eef1f6;font-size:14px}
+.imp-row:last-child{border-bottom:0}
+.imp-row input{width:19px;height:19px;accent-color:var(--teal)}
+.imp-row .nm{flex:1;font-weight:500}
+.drop{border:2px dashed #cdd6e6;border-radius:14px;padding:26px;text-align:center;color:var(--ink-2);cursor:pointer;transition:all .15s;display:block}
+.drop:hover{border-color:var(--teal);background:#f0faf8}
+.drop svg{width:34px;height:34px;color:var(--teal);margin-bottom:6px}
+.drop b{display:block;color:var(--navy);font-size:15px}
+
+/* ── Toast ── */
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:460px}
+.toast{background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;animation:tin .35s cubic-bezier(.2,1.3,.4,1)}
+.toast.ok{background:#0f7a5f} .toast.erro{background:#b91c1c}
+.toast.out{animation:tout .3s forwards}
+@keyframes tin{from{transform:translateY(20px) scale(.95);opacity:0}}
+@keyframes tout{to{transform:translateY(10px);opacity:0}}
+.confete{position:fixed;width:9px;height:9px;top:-12px;z-index:90;pointer-events:none;border-radius:2px;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+
+.vazio{padding:34px;text-align:center;color:var(--ink-2)}
+.vazio b{display:block;color:var(--navy);font-size:17px;margin-bottom:4px;font-family:var(--head)}
+.foot{text-align:center;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--mute);padding:20px 0 30px}
+.skel{height:120px;border-radius:var(--r);background:linear-gradient(90deg,#e9edf4 25%,#f3f6fa 50%,#e9edf4 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+@media(max-width:640px){
+  .row{grid-template-columns:1fr}
+  .obs{grid-template-columns:1fr}
+  .who{display:none}
+  .f-row{grid-template-columns:1fr}
+  .page-h h1{font-size:22px}
+  .nv{min-width:0;flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.top,.enviar-bar,.toolbar,.tabs{display:none}}
+.enviar-bar{background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 18px -10px rgba(28,61,110,.18)}
+@media (max-width:640px){
+  .enviar-bar{flex-wrap:wrap;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .enviar-bar .info{flex-basis:100%;font-size:12px}
+  .enviar-bar .btn{flex:1}
+  .tab{padding:10px 10px;font-size:13px}
+  .tab .lg{display:none}
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   FLUIR · Camada de dados do cliente (Fluir Leitura + Fluir Diagnóstica)
+   A.R.S. HTML5 GAMES e APPS
+   ───────────────────────────────────────────────────────────────────
+   - Única porta de saída para o servidor: trocar Apps Script por
+     Supabase no futuro = reescrever só este arquivo.
+   - POST com Content-Type text/plain (evita o preflight de CORS do
+     Apps Script).
+   - Cache local do último "inicio" para abrir sem internet.
+   - Fila offline de fluência: envia em lotes de até 50, com nova
+     tentativa e espera crescente (respeita o limite de 30 execuções
+     simultâneas do Apps Script).
+   ═══════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  const K = { servidor: 'fluir_servidor', sessao: 'fluir_sessao', cache: 'fluir_cache', fila: 'fluir_fila', disp: 'fluir_dispositivo' };
+  const LOTE = 50;
+  const ouvintes = new Set();
+
+  const ls = {
+    get(k, def) { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  const uid = p => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const dispositivo = () => { let d = ls.get(K.disp); if (!d) { d = uid('dev'); ls.set(K.disp, d); } return d; };
+  const emitir = (tipo, dados) => ouvintes.forEach(fn => { try { fn(tipo, dados); } catch (e) {} });
+
+  class ErroFluir extends Error { constructor(msg, sessao, rede) { super(msg); this.sessao = !!sessao; this.rede = !!rede; } }
+
+  async function chamar(acao, dados, { semToken = false, tempoLimite = 30000 } = {}) {
+    const url = ls.get(K.servidor, '');
+    if (!url) throw new ErroFluir('Configure o endereço do servidor Fluir.', false, false);
+    const sessao = ls.get(K.sessao, null);
+    const corpo = { acao, dados: dados || {}, token: semToken ? undefined : (sessao && sessao.token) };
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), tempoLimite) : null;
+    let resp;
+    try {
+      resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo), redirect: 'follow', signal: ctrl ? ctrl.signal : undefined });
+    } catch (e) {
+      throw new ErroFluir('Sem conexão com o servidor. Os dados ficam guardados neste aparelho.', false, true);
+    } finally { if (timer) clearTimeout(timer); }
+    let json;
+    try { json = await resp.json(); } catch (e) { throw new ErroFluir('Resposta inválida do servidor.', false, true); }
+    if (!json.ok) {
+      if (json.sessao) { ls.del(K.sessao); emitir('sessao-expirada'); }
+      throw new ErroFluir(json.erro || 'Erro desconhecido.', json.sessao, false);
+    }
+    return json;
+  }
+
+  /* ── Sessão ── */
+  async function entrar(nome, senha) {
+    const r = await chamar('login', { nome, senha }, { semToken: true });
+    ls.set(K.sessao, { token: r.token, usuario: r.usuario, desde: Date.now() });
+    emitir('sessao', r.usuario);
+    return r.usuario;
+  }
+  function sair() { ls.del(K.sessao); ls.del(K.cache); emitir('sessao', null); }
+  const usuario = () => (ls.get(K.sessao, null) || {}).usuario || null;
+  async function trocarSenha(atual, nova) {
+    const r = await chamar('trocarSenha', { atual, nova });
+    const s = ls.get(K.sessao, {}); s.usuario = r.usuario; ls.set(K.sessao, s);
+    return r.usuario;
+  }
+  async function salvarPerfil(dados) {
+    const r = await chamar('salvarPerfil', dados);
+    const s = ls.get(K.sessao, {}); s.usuario = r.usuario; ls.set(K.sessao, s);
+    return r.usuario;
+  }
+
+  /* ── Dados iniciais com cache offline ── */
+  async function carregar() {
+    try {
+      const r = await chamar('inicio', {});
+      ls.set(K.cache, { em: Date.now(), dados: r });
+      emitir('dados', r);
+      return { dados: r, offline: false };
+    } catch (e) {
+      if (e.sessao) throw e;
+      const c = ls.get(K.cache, null);
+      if (c) return { dados: c.dados, offline: true, em: c.em };
+      throw e;
+    }
+  }
+  const cache = () => (ls.get(K.cache, null) || {}).dados || null;
+
+  /* ── Fila offline de fluência ── */
+  function registrarFluencia(reg) {
+    const r = Object.assign({ registro_id: uid('flu'), data: new Date().toISOString(), dispositivo_id: dispositivo() }, reg);
+    const fila = ls.get(K.fila, []);
+    fila.push(r);
+    if (!ls.set(K.fila, fila)) emitir('erro-armazenamento');
+    emitir('fila', fila.length);
+    enviarFila();
+    return r.registro_id;
+  }
+  const pendentes = () => ls.get(K.fila, []).length;
+
+  let enviando = false, espera = 2000;
+  async function enviarFila() {
+    if (enviando || !usuario()) return;
+    const fila = ls.get(K.fila, []);
+    if (!fila.length) return;
+    enviando = true;
+    try {
+      const lote = fila.slice(0, LOTE);
+      const r = await chamar('enviarFluencia', { registros: lote });
+      const ok = new Set(r.aceitos.concat((r.recusados || []).filter(x => x.motivo === 'aluno não encontrado').map(x => x.registro_id)));
+      const resto = ls.get(K.fila, []).filter(x => !ok.has(x.registro_id));
+      ls.set(K.fila, resto);
+      espera = 2000;
+      emitir('fila', resto.length);
+      if (r.recusados && r.recusados.length) emitir('recusados', r.recusados);
+      enviando = false;
+      if (resto.length) setTimeout(enviarFila, 400 + Math.random() * 800);
+    } catch (e) {
+      enviando = false;
+      if (!e.sessao) { espera = Math.min(espera * 2, 120000); setTimeout(enviarFila, espera + Math.random() * 1500); }
+      emitir('fila', pendentes());
+    }
+  }
+  if (typeof window !== 'undefined') {
+    window.addEventListener('online', () => { espera = 2000; enviarFila(); });
+    setInterval(enviarFila, 60000);
+  }
+
+  /* ── Atalhos das ações ── */
+  const acoes = {
+    salvarTurma: d => chamar('salvarTurma', d),
+    salvarAluno: d => chamar('salvarAluno', d),
+    importarAlunos: (turma_id, alunos) => chamar('importarAlunos', { turma_id, alunos: alunos.map(a => ({ numero: a.numero, nome: a.nome, situacao: a.situacao })) }),
+    salvarEscrita: (turma_id, mes_ref, registros) => chamar('salvarEscrita', { turma_id, mes_ref, registros }),
+    marcarLido: (turma_id, mes_ref) => chamar('marcarLido', { turma_id, mes_ref }),
+    comentar: d => chamar('comentar', d),
+    solicitar: d => chamar('solicitar', d),
+    resolverSolicitacao: (sol_id, aceitar, resposta) => chamar('resolverSolicitacao', { sol_id, aceitar, resposta }),
+    pendencias: mes_ref => chamar('pendencias', { mes_ref }),
+    salvarUsuario: d => chamar('salvarUsuario', d),
+    redefinirSenha: user_id => chamar('redefinirSenha', { user_id }),
+    salvarConfig: d => chamar('salvarConfig', d)
+  };
+
+  const Fluir = Object.assign({
+    ErroFluir, chamar, entrar, sair, usuario, trocarSenha, salvarPerfil, carregar, cache,
+    registrarFluencia, enviarFila, pendentes, dispositivo,
+    servidor: url => url === undefined ? ls.get(K.servidor, '') : ls.set(K.servidor, String(url).trim()),
+    ping: () => chamar('ping', {}, { semToken: true, tempoLimite: 10000 }),
+    ouvir: fn => { ouvintes.add(fn); return () => ouvintes.delete(fn); },
+    NIVEIS_ESCRITA: { l1: 'Pré-silábico', l2: 'Silábico sem valor sonoro', l3: 'Silábico com valor sonoro', l4: 'Silábico-alfabético', l5: 'Alfabético', l6: 'Ortográfico' }
+  }, acoes);
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = Fluir;
+  else root.Fluir = Fluir;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   FLUIR · Importador de alunos do PGEM (Boletim do Professor em PDF)
+   A.R.S. HTML5 GAMES e APPS
+   ───────────────────────────────────────────────────────────────────
+   Lê o PDF "Boletim do Professor" emitido pelo PGEM e devolve SÓ o que
+   o Fluir precisa: cabeçalho da turma + nº, nome e situação de cada
+   aluno. Notas e faltas são descartadas na leitura (LGPD: mínimo de
+   dados). Funciona no navegador (pdf.js via CDN) e no Node (testes).
+   Também aceita lista colada (um nome por linha) como plano B.
+   ═══════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  const PDFJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  const PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  // Situações conhecidas do PGEM → situação interna do Fluir
+  const SITUACOES = {
+    'APROVADO': 'ativo', 'PROMOVIDO': 'ativo', 'CURSANDO': 'ativo', 'MATRICULADO': 'ativo',
+    'REPROVADO': 'retido', 'RETIDO': 'retido',
+    'TRANSFERIDO': 'transferido', 'REMANEJADO': 'remanejado',
+    'DESISTENTE': 'evadido', 'ABANDONO': 'evadido', 'EVADIDO': 'evadido', 'FALECIDO': 'inativo'
+  };
+
+  // Palavras de cabeçalho que nunca são nome de aluno
+  const NAO_NOME = new Set(['ALUNO', 'NOTA', 'REC', 'EXAME', 'FINAL', 'MEDIA', 'TOTAL', 'FALTAS', 'SITUAÇÃO', 'RESULTADO']);
+
+  const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+  const isInt = s => /^\d{1,3}$/.test(s);
+  const isNome = s => /^[A-ZÀ-ÖØ-Ý'’\-]+( [A-ZÀ-ÖØ-Ý'’\-]+)+$/.test(s) && s.length >= 5 && !NAO_NOME.has(s);
+
+  /** Converte as linhas de texto do PDF em turma + alunos. */
+  function parseTokens(tokens) {
+    const t = tokens.map(x => String(x).trim()).filter(Boolean);
+    const turma = { escola: '', serie: '', turma: '', ano: '', professor: '', turno: '', disciplina: '' };
+    const campo = { 'Série:': 'serie', 'Turma:': 'turma', 'Ano:': 'ano', 'Professor:': 'professor', 'Turno:': 'turno', 'Disciplina:': 'disciplina' };
+
+    for (let i = 0; i < t.length; i++) {
+      const k = campo[t[i]];
+      if (k && !turma[k]) {
+        const v = t[i + 1] || '';
+        if (!/:$/.test(v)) turma[k] = v.trim();
+      }
+      if (!turma.escola && /^ESCOLA MUNICIPAL/i.test(t[i])) turma.escola = t[i].trim();
+    }
+
+    const alunos = [];
+    for (let i = 0; i < t.length - 1; i++) {
+      if (!isInt(t[i]) || !isNome(t[i + 1])) continue;
+      const numero = parseInt(t[i], 10);
+      const nome = t[i + 1].replace(/\s+/g, ' ').trim();
+      let situacaoPgem = '';
+      for (let j = i + 2; j < Math.min(t.length, i + 60); j++) {
+        const up = norm(t[j]);
+        if (SITUACOES[up]) { situacaoPgem = up; break; }
+        if (isInt(t[j]) && isNome(t[j + 1] || '')) break; // chegou no próximo aluno sem situação
+      }
+      alunos.push({ numero, nome, situacao_pgem: situacaoPgem || 'SEM SITUAÇÃO', situacao: SITUACOES[situacaoPgem] || 'ativo' });
+      i++;
+    }
+
+    // Mesmo nome duas vezes (ex.: transferido e rematriculado): fica o registro ativo
+    const porNome = new Map();
+    alunos.forEach(a => {
+      const k = norm(a.nome), atual = porNome.get(k);
+      if (!atual || (atual.situacao !== 'ativo' && a.situacao === 'ativo')) porNome.set(k, a);
+    });
+    const unicos = [...porNome.values()].sort((a, b) => a.numero - b.numero);
+
+    return { turma, alunos: unicos, duplicadosRemovidos: alunos.length - unicos.length };
+  }
+
+  /** Extrai as linhas de texto de um PDF (ArrayBuffer/Uint8Array). */
+  async function pdfParaTokens(dados, pdfjsLib) {
+    const lib = pdfjsLib || await carregarPdfJs();
+    const pdf = await lib.getDocument({ data: dados instanceof Uint8Array ? dados : new Uint8Array(dados) }).promise;
+    const tokens = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const content = await page.getTextContent();
+      content.items.forEach(it => { if (it.str && it.str.trim()) tokens.push(it.str); });
+    }
+    return tokens;
+  }
+
+  function carregarPdfJs() {
+    if (root.pdfjsLib) return Promise.resolve(root.pdfjsLib);
+    return new Promise((ok, erro) => {
+      const s = document.createElement('script');
+      s.src = PDFJS_CDN;
+      s.onload = () => { root.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; ok(root.pdfjsLib); };
+      s.onerror = () => erro(new Error('Não foi possível carregar o leitor de PDF. Verifique a internet.'));
+      document.head.appendChild(s);
+    });
+  }
+
+  /** Lê o arquivo PDF escolhido pelo usuário (input type=file). */
+  async function importarPdf(arquivo, pdfjsLib) {
+    const buf = arquivo.arrayBuffer ? await arquivo.arrayBuffer() : arquivo;
+    const resultado = parseTokens(await pdfParaTokens(buf, pdfjsLib));
+    if (!resultado.alunos.length) throw new Error('Nenhum aluno encontrado. Confira se o PDF é o "Boletim do Professor" do PGEM.');
+    return resultado;
+  }
+
+  /** Plano B: lista colada, um aluno por linha (aceita "1 - NOME" ou "NOME"). */
+  function importarTexto(texto) {
+    const alunos = String(texto || '').split(/\r?\n/)
+      .map(l => l.replace(/^\s*\d+\s*[-.)]?\s*/, '').trim().toUpperCase())
+      .filter(l => l.length >= 3)
+      .map((nome, i) => ({ numero: i + 1, nome, situacao_pgem: 'LISTA', situacao: 'ativo' }));
+    return { turma: {}, alunos, duplicadosRemovidos: 0 };
+  }
+
+  /**
+   * Casa os nomes curtos do Bomba de Palavras (ex.: "ALICE DAMASIO") com os
+   * nomes completos do PGEM (ex.: "ALICE DAMASIO ASSUNCAO"), para migrar o
+   * histórico de fluência de 2026. Devolve {curto: nomeCompleto|null}.
+   */
+  function casarNomes(nomesCurtos, alunos) {
+    const completos = alunos.map(a => ({ nome: a.nome, tokens: norm(a.nome).split(' ') }));
+    const mapa = {};
+    nomesCurtos.forEach(curto => {
+      const tc = norm(curto).split(' ');
+      const candidatos = completos.filter(c => tc.every((tok, i) => c.tokens[i] === tok));
+      mapa[curto] = candidatos.length === 1 ? candidatos[0].nome
+        : (candidatos.length > 1 ? null : (completos.find(c => tc.every(tok => c.tokens.includes(tok))) || {}).nome || null);
+    });
+    return mapa;
+  }
+
+  const api = { parseTokens, pdfParaTokens, importarPdf, importarTexto, casarNomes, normalizarNome: norm, SITUACOES };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.FluirImportadorPGEM = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   FLUIR DIAGNÓSTICA · v1.0 (S1 · núcleo)
+   A.R.S. HTML5 GAMES e APPS
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const VERSAO = '1.0.0-s1';
+const SERVIDOR_PADRAO = 'https://script.google.com/macros/s/AKfycbxcL1bOAWqSQ8yK5EPiojRxk_TSOn0ZSWsqppOy1S9zepERBL9_xU5BShPugqhirZT_/exec';
+if (!Fluir.servidor()) Fluir.servidor(SERVIDOR_PADRAO);
+
+const NIVEIS = [
+  { id: 'l1', sg: 'PS',  nome: 'Pré-silábico' },
+  { id: 'l2', sg: 'SSV', nome: 'Silábico sem valor sonoro' },
+  { id: 'l3', sg: 'SCV', nome: 'Silábico com valor sonoro' },
+  { id: 'l4', sg: 'SA',  nome: 'Silábico-alfabético' },
+  { id: 'l5', sg: 'A',   nome: 'Alfabético' },
+  { id: 'l6', sg: 'O',   nome: 'Ortográfico' }
+];
+const NIVEL = Object.fromEntries(NIVEIS.map((n, i) => [n.id, Object.assign({ ordem: i + 1 }, n)]));
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const SITUACOES = { ativo: 'Ativo', novo: 'Novo', transferido: 'Transferido', remanejado: 'Remanejado', retido: 'Retido', evadido: 'Evadido', inativo: 'Inativo' };
+const ATIVOS = ['ativo', 'novo'];
+const PERFIS = { prof: 'Professor(a)', coord: 'Orientação / Coordenação', dir: 'Direção' };
+const MODOS = { palavras_simples: 'Palavras simples', palavras_complexas: 'Palavras complexas', pseudopalavras: 'Pseudopalavras', texto: 'Texto', trilha: 'Trilha' };
+
+/* ── Ícones ── */
+const I = {
+  logo: '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0e9f8a"/><path d="M16 42c6-10 12-10 16 0s10 10 16 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M16 28c6-10 12-10 16 0s10 10 16 0" fill="none" stroke="#bff3e8" stroke-width="5" stroke-linecap="round"/></svg>',
+  cfg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  back: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>',
+  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>'
+};
+
+/* ── Estado ── */
+const S = { dados: null, offline: false, cacheEm: null, view: 'boot', turmaId: null, aba: 'lanc', mes: null, abertos: {}, carregando: false, erroLogin: '' };
+
+/* ── Utilitários ── */
+const $ = sel => document.querySelector(sel);
+const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const vibra = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const user = () => Fluir.usuario();
+const gestao = () => user() && user().perfil !== 'prof';
+const pad = n => String(n).padStart(2, '0');
+const fmtData = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const mesNome = m => { const [a, mm] = m.split('-'); return `${MESES[+mm - 1]}/${a}`; };
+const nomeUsuario = id => { const u = (S.dados?.usuarios || []).find(x => x.user_id === id); return u ? u.nome : '—'; };
+const primeiroNome = n => String(n || '').split(' ').slice(0, 2).join(' ');
+
+function anoLetivo() { return Number(S.dados?.escola?.ano_letivo) || new Date().getFullYear(); }
+function mesesLetivos() {
+  const lista = String(S.dados?.config?.meses_letivos || '02,03,04,05,06,07,08,09,10,11,12').split(',').map(s => s.trim());
+  return lista.map(mm => `${anoLetivo()}-${mm}`);
+}
+function mesPadrao() {
+  const hoje = new Date(), atual = `${hoje.getFullYear()}-${pad(hoje.getMonth() + 1)}`;
+  const lista = mesesLetivos();
+  if (lista.includes(atual)) return atual;
+  return atual < lista[0] ? lista[0] : lista[lista.length - 1];
+}
+function prazoDoMes(mes) {
+  const cfg = S.dados?.config || {};
+  let exc = {}; try { exc = JSON.parse(cfg.prazo_excecoes || '{}'); } catch (e) {}
+  const mm = mes.slice(5, 7);
+  if (Object.prototype.hasOwnProperty.call(exc, mm)) return exc[mm];
+  const [a, m] = mes.split('-').map(Number);
+  const d = new Date(a, m, Number(cfg.prazo_dia || 10));
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+const fmtPrazo = p => p ? p.split('-').reverse().join('/') : 'sem prazo fixo';
+
+/* ── Dados derivados ── */
+const turmas = () => (S.dados?.turmas || []).filter(t => t.ativa !== false && t.ativa !== 'FALSE').sort((a, b) => String(a.codigo).localeCompare(String(b.codigo), 'pt', { numeric: true }));
+const turma = id => (S.dados?.turmas || []).find(t => t.turma_id === id);
+const alunosDa = (id, ativos = true) => (S.dados?.alunos || []).filter(a => a.turma_id === id && (!ativos || ATIVOS.includes(a.situacao)))
+  .sort((a, b) => (Number(a.numero) || 999) - (Number(b.numero) || 999) || a.nome.localeCompare(b.nome, 'pt'));
+const escritaDe = (turmaId, mes) => (S.dados?.escrita || []).filter(r => r.turma_id === turmaId && r.mes_ref === mes);
+const fluenciaDe = (alunoId, mes) => (S.dados?.fluencia || []).filter(r => r.aluno_id === alunoId && r.mes_ref === mes).sort((a, b) => String(b.data).localeCompare(String(a.data)));
+function mesAnterior(mes) { const [a, m] = mes.split('-').map(Number); const d = new Date(a, m - 2, 1); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; }
+
+function statusTurmaMes(turmaId, mes) {
+  const ids = alunosDa(turmaId).map(a => a.aluno_id);
+  const regs = escritaDe(turmaId, mes).filter(r => r.nivel && ids.includes(r.aluno_id));
+  const lido = regs.length && regs.every(r => r.status === 'lido');
+  const prazo = prazoDoMes(mes);
+  const hoje = new Date().toISOString().slice(0, 10);
+  return {
+    total: ids.length, lancados: regs.length,
+    status: !regs.length ? 'none' : (lido ? 'lido' : 'rec'),
+    enviadoEm: regs.map(r => r.enviado_em).sort().pop() || '',
+    lidoEm: regs.map(r => r.lido_em).filter(Boolean).sort().pop() || '',
+    lidoPor: (regs.find(r => r.lido_por) || {}).lido_por || '',
+    atrasado: !!prazo && hoje > prazo && regs.length < ids.length && ids.length > 0,
+    prazo
+  };
+}
+function chipStatus(st) {
+  if (st.atrasado && st.status === 'none') return '<span class="chip c-late">Atrasado</span>';
+  return { none: '<span class="chip c-none">Sem envio</span>', rec: '<span class="chip c-rec">Recebido</span>', lido: '<span class="chip c-lido">Lido</span>' }[st.status];
+}
+
+/* ── Rascunho local do lançamento (nada se perde sem internet) ── */
+const kRasc = (t, m) => `fluir_rasc_${t}_${m}`;
+function rascunho(t, m) { try { return JSON.parse(localStorage.getItem(kRasc(t, m)) || 'null'); } catch (e) { return null; } }
+function salvarRascunho(t, m, r) { try { localStorage.setItem(kRasc(t, m), JSON.stringify(r)); } catch (e) {} }
+function apagarRascunho(t, m) { try { localStorage.removeItem(kRasc(t, m)); } catch (e) {} }
+
+function estadoLancamento(t, m) {
+  const base = {};
+  escritaDe(t, m).forEach(r => base[r.aluno_id] = { nivel: r.nivel || '', observacao: r.observacao || '', justificativa: r.justificativa || '' });
+  const rasc = rascunho(t, m);
+  if (rasc) Object.keys(rasc).forEach(id => base[id] = Object.assign({}, base[id] || {}, rasc[id]));
+  return { valores: base, sujo: !!rasc };
+}
+
+/* ── Toasts e efeitos ── */
+function toast(msg, tipo = '') {
+  const box = $('#toasts');
+  const el = document.createElement('div');
+  el.className = 'toast ' + tipo;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, tipo === 'erro' ? 4800 : 2800);
+}
+function confete(n = 40) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cores = ['#0e9f8a', '#1c3d6e', '#34c3a8', '#f59e0b', '#2563eb'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'confete';
+    c.style.cssText = `left:${Math.random() * 100}vw;background:${cores[i % cores.length]};animation-duration:${1.2 + Math.random() * 1.4}s;animation-delay:${Math.random() * .3}s;border-radius:${Math.random() > .5 ? '50%' : '2px'}`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+function tremer(el) { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); vibra(60); }
+function ocupado(btn, sim, texto) {
+  if (!btn) return;
+  if (sim) { btn.dataset.txt = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span>${h(texto || 'Aguarde…')}`; }
+  else { btn.disabled = false; if (btn.dataset.txt) btn.innerHTML = btn.dataset.txt; }
+}
+
+/* ═════════════════════ NAVEGAÇÃO E CARGA ═════════════════════ */
+
+async function iniciar() {
+  Fluir.ouvir((tipo) => {
+    if (tipo === 'sessao-expirada') { S.view = 'login'; S.erroLogin = 'Sua sessão expirou. Entre novamente.'; render(); }
+  });
+  window.addEventListener('online', () => { if (S.offline && user()) recarregar(true); });
+  if (!user()) { S.view = 'login'; return render(); }
+  S.view = 'carregando'; render();
+  await recarregar();
+}
+
+async function recarregar(silencioso) {
+  try {
+    const r = await Fluir.carregar();
+    if (!user()) { S.view = 'login'; return render(); }
+    S.dados = r.dados; S.offline = r.offline; S.cacheEm = r.em || null;
+    const u = user();
+    if (u && u.troca_senha) S.view = 'senha';
+    else if (u && !u.dados_ok) S.view = 'perfil';
+    else if (['boot', 'carregando', 'login', 'senha', 'perfil'].includes(S.view)) {
+      let nav = null; try { nav = JSON.parse(sessionStorage.getItem('fluir_nav') || 'null'); } catch (e) {}
+      if (nav && nav.view === 'turma' && turma(nav.turmaId)) Object.assign(S, { view: 'turma', turmaId: nav.turmaId, aba: nav.aba || 'lanc', mes: nav.mes || null });
+      else if (nav && nav.view === 'usuarios' && gestao()) S.view = 'usuarios';
+      else S.view = 'home';
+    }
+    if (!S.mes) S.mes = mesPadrao();
+    render();
+    if (silencioso && !S.offline) toast('Conexão restabelecida. Dados atualizados.', 'ok');
+  } catch (e) {
+    if (e.sessao) { S.view = 'login'; S.erroLogin = e.message; return render(); }
+    S.view = 'falha'; S.erroCarga = e.message; render();
+  }
+}
+
+function ir(view, extra) { Object.assign(S, { view }, extra || {}); render(); window.scrollTo(0, 0); }
+
+/* ═════════════════════ RENDERIZAÇÃO ═════════════════════ */
+
+function render() {
+  const app = $('#app');
+  if (['home', 'turma', 'usuarios'].includes(S.view)) { try { sessionStorage.setItem('fluir_nav', JSON.stringify({ view: S.view, turmaId: S.turmaId, aba: S.aba, mes: S.mes })); } catch (e) {} }
+  const v = S.view;
+  if (v === 'login') app.innerHTML = telaLogin();
+  else if (v === 'senha') app.innerHTML = telaSenha();
+  else if (v === 'perfil') app.innerHTML = telaPerfil(true);
+  else if (v === 'carregando' || v === 'boot') app.innerHTML = moldura('', '<div class="grid"><div class="skel"></div><div class="skel"></div></div>');
+  else if (v === 'falha') app.innerHTML = moldura('', `<div class="card vazio"><b>Não foi possível carregar</b>${h(S.erroCarga)}<div style="margin-top:16px"><button class="btn btn-n" data-a="tentar">Tentar de novo</button></div></div>`);
+  else if (v === 'home') app.innerHTML = telaHome();
+  else if (v === 'turma') app.innerHTML = telaTurma();
+  else if (v === 'usuarios') app.innerHTML = telaUsuarios();
+  animarBarras();
+}
+
+function moldura(voltar, corpo) {
+  const u = user() || {};
+  const esc = S.dados?.escola || {};
+  const banner = S.offline ? `<div class="banner">Sem conexão. Mostrando os dados de ${h(fmtData(new Date(S.cacheEm).toISOString()))}. O que você lançar fica guardado neste aparelho.</div>` : '';
+  return `
+  <header class="top"><div class="top-in">
+    ${voltar ? `<button class="back" data-a="${voltar}">${I.back} Voltar</button>` : `<div class="brand">${I.logo}<div>Fluir Diagnóstica<small>${h(esc.nome || 'Avaliação diagnóstica')}</small></div></div>`}
+    <div class="sp"></div>
+    <div class="who"><b>${h(primeiroNome(u.nome))}</b><span>${h(PERFIS[u.perfil] || '')}</span></div>
+    <button class="ico-btn" data-a="config" title="Configurações">${I.cfg}</button>
+  </div></header>${banner}
+  <main>${corpo}</main>
+  <div class="foot">A.R.S. HTML5 GAMES e APPS · Fluir v${VERSAO}</div>`;
+}
+
+/* ── Entrada ── */
+function telaLogin() {
+  return `<div class="gate"><div class="gate-box">
+    <div class="gate-logo">${I.logo}<h1>Fluir Diagnóstica</h1><p>Escrita e fluência leitora, do lançamento à gestão</p></div>
+    <form class="card" id="f-login" autocomplete="on">
+      <h2>Entrar</h2><p class="sub">Use seu nome completo e sua senha.</p>
+      <div class="f"><label for="l-nome">Nome</label><input id="l-nome" name="username" autocomplete="username" placeholder="Ex.: Maria da Silva" required></div>
+      <div class="f"><label for="l-senha">Senha</label><input id="l-senha" name="password" type="password" autocomplete="current-password" required>
+        <span class="hint">No primeiro acesso, a senha do professor é turma + ano (ex.: 5012027).</span></div>
+      <div class="erro-msg" id="l-erro">${h(S.erroLogin || '')}</div>
+      <button class="btn btn-p btn-b" type="submit" id="l-btn">Entrar</button>
+    </form>
+    <button class="gate-cfg" data-a="config-servidor">Configurar servidor</button>
+    <div class="gate-foot">A.R.S. HTML5 GAMES e APPS</div>
+  </div></div>`;
+}
+
+function telaSenha() {
+  return `<div class="gate"><div class="gate-box">
+    <div class="gate-logo">${I.logo}<h1>Crie sua senha</h1><p>Primeiro acesso de ${h(primeiroNome(user()?.nome))}</p></div>
+    <form class="card" id="f-senha">
+      <h2>Trocar a senha inicial</h2><p class="sub">A senha turma + ano é conhecida por todos. Escolha uma só sua, com pelo menos 6 caracteres.</p>
+      <div class="f"><label for="s-atual">Senha atual</label><input id="s-atual" type="password" autocomplete="current-password" required></div>
+      <div class="f"><label for="s-nova">Nova senha</label><input id="s-nova" type="password" autocomplete="new-password" minlength="6" required></div>
+      <div class="f"><label for="s-conf">Repita a nova senha</label><input id="s-conf" type="password" autocomplete="new-password" minlength="6" required></div>
+      <div class="erro-msg" id="s-erro"></div>
+      <button class="btn btn-p btn-b" type="submit" id="s-btn">Salvar senha</button>
+    </form>
+    <button class="gate-cfg" data-a="sair">Sair</button>
+    <div class="gate-foot">A.R.S. HTML5 GAMES e APPS</div>
+  </div></div>`;
+}
+
+function telaPerfil(primeiro) {
+  const u = user() || {};
+  const form = `
+    <div class="f"><label for="p-nome">Nome completo</label><input id="p-nome" value="${h(u.nome)}" required></div>
+    <div class="f-row">
+      <div class="f"><label for="p-email">E-mail</label><input id="p-email" type="email" value="${h(u.email)}" placeholder="seu@email.com"></div>
+      <div class="f"><label for="p-tel">Telefone</label><input id="p-tel" value="${h(u.telefone)}" placeholder="(24) 9 0000-0000"></div>
+    </div>
+    <div class="f"><label for="p-mat">Matrícula</label><input id="p-mat" value="${h(u.matricula)}"></div>
+    <div class="erro-msg" id="p-erro"></div>`;
+  if (primeiro) return `<div class="gate"><div class="gate-box">
+    <div class="gate-logo">${I.logo}<h1>Seus dados</h1><p>Aparecem nos relatórios e para a gestão da escola</p></div>
+    <form class="card" id="f-perfil"><h2>Complete seu perfil</h2><p class="sub">Confira o nome como deve sair nos documentos.</p>${form}
+      <button class="btn btn-p btn-b" type="submit" id="p-btn">Salvar e continuar</button></form>
+    <div class="gate-foot">A.R.S. HTML5 GAMES e APPS</div></div></div>`;
+  return `<form id="f-perfil"><h2>Meu perfil</h2><p class="sub">${h(PERFIS[u.perfil])}</p>${form}
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="p-btn">Salvar</button></div></form>`;
+}
+
+/* ── Início: turmas ── */
+function telaHome() {
+  const u = user();
+  const ts = turmas();
+  const mes = S.mes;
+  const cards = ts.map(t => {
+    const st = statusTurmaMes(t.turma_id, mes);
+    const pct = st.total ? Math.round(st.lancados / st.total * 100) : 0;
+    return `<div class="card turma" data-a="abrir-turma" data-id="${h(t.turma_id)}">
+      <div class="turma-h"><div><div class="turma-cod">${h(t.codigo)}</div><div class="turma-sub">${h(t.ano_escolar)} · ${h(t.turno)} · ${h(t.ano_letivo)}</div></div>${chipStatus(st)}</div>
+      <div class="turma-prof">${h(nomeUsuario(t.professor_id))}</div>
+      <div><div class="prog-l" style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-bottom:6px"><span>Escrita · ${h(mesNome(mes))}</span><b>${st.lancados}/${st.total}</b></div><div class="bar"><i data-w="${pct}" style="width:0"></i></div></div>
+      <div class="turma-foot"><span>${st.total} aluno(s) ativo(s)</span><span>Prazo: ${h(fmtPrazo(st.prazo))}</span></div>
+    </div>`;
+  }).join('');
+  const opcoesMes = mesesLetivos().map(m => `<option value="${m}" ${m === mes ? 'selected' : ''}>${mesNome(m)}</option>`).join('');
+  const titulo = u.perfil === 'prof' ? (ts.length === 1 ? 'Minha turma' : 'Minhas turmas') : 'Turmas da escola';
+  return moldura('', `
+    <div class="page-h"><div><h1>${titulo}</h1><p>Olá, ${h(primeiroNome(u.nome))}. Escolha uma turma para lançar ou acompanhar.</p></div>
+      <div class="mes-sel"><label for="h-mes" style="font-size:13px;font-weight:600;color:var(--ink-2)">Mês</label><select id="h-mes" data-c="mes-home">${opcoesMes}</select>
+      ${gestao() ? `<button class="btn btn-g btn-s" data-a="usuarios">${I.users} Usuários</button>` : ''}</div></div>
+    <div class="grid">${cards}
+      <button class="nova" data-a="nova-turma">${I.plus}<span>Nova turma</span></button>
+    </div>
+    ${!ts.length ? '<div class="card vazio" style="margin-top:16px"><b>Nenhuma turma ainda</b>Crie a primeira turma para começar.</div>' : ''}`);
+}
+
+function animarBarras() { requestAnimationFrame(() => document.querySelectorAll('.bar i[data-w]').forEach(i => i.style.width = i.dataset.w + '%')); }
+
+/* ── Turma ── */
+function telaTurma() {
+  const t = turma(S.turmaId);
+  if (!t) return moldura('home', '<div class="card vazio"><b>Turma não encontrada</b></div>');
+  const nCom = (S.dados.solicitacoes || []).filter(s => s.turma_id === t.turma_id && s.status === 'aberta').length;
+  const abas = [['lanc', 'Lançamento<span class="lg"> do mês</span>'], ['alunos', 'Alunos'], ['com', 'Comentários<span class="lg"> e pedidos</span>']];
+  const corpo = S.aba === 'alunos' ? abaAlunos(t) : (S.aba === 'com' ? abaComentarios(t) : abaLancamento(t));
+  return moldura('home', `
+    <div class="page-h"><div><h1>Turma ${h(t.codigo)}</h1><p>${h(t.ano_escolar)} · ${h(t.turno)} · ${h(t.ano_letivo)} · ${h(nomeUsuario(t.professor_id))}</p></div>
+      <button class="btn btn-g btn-s" data-a="editar-turma">Editar turma</button></div>
+    <div class="tabs">${abas.map(([id, nm]) => `<button class="tab ${S.aba === id ? 'on' : ''}" data-a="aba" data-id="${id}">${nm}${id === 'com' && nCom ? `<span class="n">${nCom}</span>` : ''}</button>`).join('')}</div>
+    ${corpo}`);
+}
+
+function timelineHtml(st, enviando) {
+  const passos = [['Enviado', enviando || st.status !== 'none'], ['Recebido', st.status === 'rec' || st.status === 'lido'], ['Lido', st.status === 'lido']];
+  return `<div class="timeline" id="timeline">${passos.map(([nm, on], i) => `${i ? `<span class="ln ${on ? 'on' : ''}"></span>` : ''}<span class="st ${on ? 'on' : ''}"><span class="dot">${I.check}</span>${nm}</span>`).join('')}</div>`;
+}
+
+function abaLancamento(t) {
+  const mes = S.mes;
+  const alunos = alunosDa(t.turma_id);
+  const st = statusTurmaMes(t.turma_id, mes);
+  const { valores, sujo } = estadoLancamento(t.turma_id, mes);
+  const anterior = {};
+  escritaDe(t.turma_id, mesAnterior(mes)).forEach(r => anterior[r.aluno_id] = r.nivel);
+  const preenchidos = alunos.filter(a => valores[a.aluno_id]?.nivel).length;
+  const pct = alunos.length ? Math.round(preenchidos / alunos.length * 100) : 0;
+  const opcoesMes = mesesLetivos().map(m => `<option value="${m}" ${m === mes ? 'selected' : ''}>${mesNome(m)}</option>`).join('');
+  const podeLancar = user().perfil === 'prof' || gestao();
+
+  if (!alunos.length) return `<div class="card vazio"><b>A turma ainda não tem alunos</b>Importe a lista do PGEM ou cadastre os alunos na aba Alunos.<div style="margin-top:16px"><button class="btn btn-p" data-a="aba" data-id="alunos">Ir para Alunos</button></div></div>`;
+
+  const linhas = alunos.map(a => {
+    const v = valores[a.aluno_id] || {};
+    const flu = fluenciaDe(a.aluno_id, mes);
+    const ult = flu[0];
+    const ant = anterior[a.aluno_id];
+    const aberto = S.abertos[a.aluno_id] || v.observacao || v.justificativa;
+    return `<div class="card row ${v.nivel ? 'feito' : ''}" data-aluno="${h(a.aluno_id)}">
+      <div class="row-nome"><span class="num">${h(a.numero || '·')}</span><span class="nm">${h(a.nome)}${a.aee === true || a.aee === 'TRUE' ? ' <span class="chip c-aee">AEE</span>' : ''}<small data-nivel-nome>${v.nivel ? h(NIVEL[v.nivel].nome) : 'Sem nível neste mês'}</small></span></div>
+      <div class="niveis">${NIVEIS.map(n => `<button class="nv ${v.nivel === n.id ? 'on' : ''}" style="--c:var(--${n.id})" data-a="nivel" data-n="${n.id}" title="${h(n.nome)}" ${podeLancar ? '' : 'disabled'}>${n.sg}</button>`).join('')}</div>
+      <div class="row-ext">
+        <span class="flu">Fluência no mês: ${ult ? `<b>${h(ult.ppm)} ppm</b> (${h(MODOS[ult.modo] || ult.modo)})` : '<b>—</b>'}</span>
+        ${ant ? `<span>Mês anterior: <b>${h(NIVEL[ant]?.nome || ant)}</b></span>` : ''}
+        <button class="lnk" data-a="obs">${aberto ? 'Ocultar observações' : 'Observação e justificativa'}</button>
+      </div>
+      <div class="obs ${aberto ? '' : 'hidden'}">
+        <textarea data-c="observacao" placeholder="Observação (o que você notou na escrita)">${h(v.observacao)}</textarea>
+        <textarea data-c="justificativa" placeholder="Justificativa (por que este nível, intervenções)">${h(v.justificativa)}</textarea>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+    <div class="card lanc-top">
+      <div class="mes-sel"><label for="t-mes" style="font-size:13px;font-weight:600;color:var(--ink-2)">Mês</label><select id="t-mes" data-c="mes-turma">${opcoesMes}</select></div>
+      <div class="prog"><div class="prog-l"><span>Preenchidos</span><b id="prog-n">${preenchidos}/${alunos.length}</b></div><div class="bar"><i id="prog-bar" data-w="${pct}" style="width:0"></i></div></div>
+      ${timelineHtml(st)}
+    </div>
+    <div class="legend">${NIVEIS.map(n => `<span><b style="background:var(--${n.id})">${n.sg}</b>${n.nome}</span>`).join('')}</div>
+    <div class="lista" id="lista-lanc">${linhas}</div>
+    <div class="enviar-bar">
+      <div class="info" id="env-info">${sujo ? 'Há alterações não enviadas, guardadas neste aparelho.' : (st.enviadoEm ? `Último envio: ${h(fmtData(st.enviadoEm))}${st.lidoEm ? ` · lido em ${h(fmtData(st.lidoEm))} por ${h(primeiroNome(nomeUsuario(st.lidoPor)))}` : ''}` : `Prazo: ${h(fmtPrazo(st.prazo))}`)}</div>
+      ${gestao() && st.status === 'rec' ? `<button class="btn btn-g" data-a="marcar-lido">Marcar como lido</button>` : ''}
+      <button class="btn btn-p" data-a="enviar" id="btn-enviar" ${S.offline ? 'disabled' : ''}>${I.send} Enviar lançamento</button>
+    </div>`;
+}
+
+function abaAlunos(t) {
+  const todos = alunosDa(t.turma_id, false);
+  const ativos = todos.filter(a => ATIVOS.includes(a.situacao));
+  const outros = todos.filter(a => !ATIVOS.includes(a.situacao));
+  const item = a => `<div class="card aluno" data-a="editar-aluno" data-id="${h(a.aluno_id)}">
+    <span class="num">${h(a.numero || '·')}</span><span class="nm">${h(a.nome)}${a.obs_cadastro ? `<small>${h(a.obs_cadastro)}</small>` : ''}</span>
+    ${a.aee === true || a.aee === 'TRUE' ? '<span class="chip c-aee">AEE</span>' : ''}
+    ${a.situacao !== 'ativo' ? `<span class="chip c-sit">${h(SITUACOES[a.situacao] || a.situacao)}</span>` : ''}
+  </div>`;
+  return `
+    <div class="toolbar">
+      <button class="btn btn-p" data-a="importar">${I.up} Importar do PGEM</button>
+      <button class="btn btn-g" data-a="novo-aluno">${I.plus} Adicionar aluno</button>
+    </div>
+    ${ativos.length ? `<div class="lista">${ativos.map(item).join('')}</div>` : '<div class="card vazio"><b>Nenhum aluno ativo</b>Importe o Boletim do Professor do PGEM (PDF) para trazer a lista de uma vez.</div>'}
+    ${outros.length ? `<div class="sec-t">Fora da turma (${outros.length})</div><div class="lista">${outros.map(item).join('')}</div>` : ''}`;
+}
+
+function abaComentarios(t) {
+  const cmts = (S.dados.comentarios || []).filter(c => c.turma_id === t.turma_id).sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)));
+  const sols = (S.dados.solicitacoes || []).filter(s => s.turma_id === t.turma_id).sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)));
+  const alunoNome = id => ((S.dados.alunos || []).find(a => a.aluno_id === id) || {}).nome || '';
+  const tipoSol = { situacao_aluno: 'Mudança de situação', alterar_nivel: 'Alterar nível', cadastro: 'Cadastro' };
+  const solHtml = sols.map(s => `<div class="card sol">
+      <div class="tx"><b>${h(tipoSol[s.tipo] || s.tipo)}</b>${s.alvo_id ? ` · ${h(alunoNome(s.alvo_id))}` : ''}<br><span style="color:var(--ink-2);font-size:13px">${h(s.detalhe)} · por ${h(primeiroNome(nomeUsuario(s.de_user)))} em ${h(fmtData(s.criado_em))}${s.resposta ? ` · resposta: ${h(s.resposta)}` : ''}</span></div>
+      ${s.status === 'aberta' && gestao() ? `<button class="btn btn-g btn-s" data-a="sol" data-id="${h(s.sol_id)}" data-ok="0">Recusar</button><button class="btn btn-p btn-s" data-a="sol" data-id="${h(s.sol_id)}" data-ok="1">Aceitar</button>`
+        : `<span class="chip ${s.status === 'aberta' ? 'c-env' : (s.status === 'aceita' ? 'c-lido' : 'c-late')}">${s.status === 'aberta' ? 'Aguardando' : (s.status === 'aceita' ? 'Aceita' : 'Recusada')}</span>`}
+    </div>`).join('');
+  const cmtHtml = cmts.map(c => `<div class="card cmt ${c.perfil !== 'prof' ? 'gestao' : ''}">
+      <div class="cmt-h"><span><b>${h(primeiroNome(nomeUsuario(c.autor_id)))}</b> · ${h(PERFIS[c.perfil] || '')}${c.mes_ref ? ` · ${h(mesNome(c.mes_ref))}` : ''}</span><span>${h(fmtData(c.criado_em))}</span></div>
+      ${c.marcador ? `<span class="chip c-env" style="margin-bottom:6px">${h(c.marcador)}</span>` : ''}<div style="white-space:pre-wrap;font-size:14px">${h(c.texto)}</div>
+    </div>`).join('');
+  return `
+    <div class="card" style="padding:16px;margin-bottom:16px">
+      <div class="f" style="margin-bottom:10px"><label for="c-texto">Novo comentário · ${h(mesNome(S.mes))}</label><textarea id="c-texto" rows="3" placeholder="${gestao() ? 'Retorno para o professor, orientação, incentivo…' : 'Resposta ou observação para a coordenação…'}"></textarea></div>
+      ${gestao() ? `<div class="f" style="margin-bottom:10px"><label for="c-marc">Marcador (opcional)</label><select id="c-marc"><option value="">Nenhum</option><option>Prioridade fluência</option><option>Indicado reforço</option><option>Revisar nível</option><option>Parabéns pela evolução</option></select></div>` : ''}
+      <div class="modal-acts"><button class="btn btn-n" data-a="comentar" id="c-btn">${I.send} Enviar comentário</button></div>
+    </div>
+    ${sols.length ? `<div class="sec-t">Pedidos</div><div class="lista">${solHtml}</div>` : ''}
+    <div class="sec-t">Comentários</div>
+    ${cmts.length ? `<div class="lista">${cmtHtml}</div>` : '<div class="card vazio"><b>Sem comentários ainda</b>Os retornos da coordenação aparecem aqui.</div>'}`;
+}
+
+/* ── Usuários (gestão) ── */
+function telaUsuarios() {
+  const us = (S.dados.usuarios || []).slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+  const tNome = ids => (ids || []).map(id => (turma(id) || {}).codigo).filter(Boolean).join(', ');
+  return moldura('home', `
+    <div class="page-h"><div><h1>Usuários</h1><p>Professores, orientação e direção com acesso ao Fluir.</p></div>
+      <button class="btn btn-p" data-a="novo-usuario">${I.plus} Novo usuário</button></div>
+    <div class="lista">${us.map(u => `<div class="card aluno" style="cursor:default">
+      <span class="nm">${h(u.nome)}<small>${h(PERFIS[u.perfil])}${tNome(u.turmas) ? ' · Turma ' + h(tNome(u.turmas)) : ''}</small></span>
+      ${u.user_id !== user().user_id ? `<button class="btn btn-g btn-s" data-a="redefinir" data-id="${h(u.user_id)}">Redefinir senha</button>` : ''}
+    </div>`).join('')}</div>`);
+}
+
+/* ═════════════════════ MODAIS ═════════════════════ */
+
+function abrirModal(html, wide) {
+  fecharModal();
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg'; bg.id = 'modal';
+  bg.innerHTML = `<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div>`;
+  bg.addEventListener('mousedown', e => { if (e.target === bg) fecharModal(); });
+  document.body.appendChild(bg);
+  const first = bg.querySelector('input,select,textarea');
+  if (first && matchMedia('(min-width:640px)').matches) setTimeout(() => first.focus(), 60);
+}
+function fecharModal() { const m = $('#modal'); if (m) m.remove(); }
+
+function modalConfig() {
+  const logado = !!user() && S.view !== 'login';
+  abrirModal(`<h2>Configurações</h2><p class="sub">Fluir Diagnóstica v${VERSAO}</p>
+    <div class="f"><label for="cfg-url">Endereço do servidor</label><input id="cfg-url" value="${h(Fluir.servidor())}"><span class="hint">URL /exec do Apps Script da escola. Só muda se a escola trocar de servidor.</span></div>
+    <div class="modal-acts" style="justify-content:flex-start;margin-bottom:18px"><button class="btn btn-g btn-s" data-a="testar" id="cfg-testar">Testar conexão</button><button class="btn btn-g btn-s" data-a="salvar-url">Salvar endereço</button><span id="cfg-res" style="font-size:13px;align-self:center"></span></div>
+    ${logado ? `<div class="modal-acts" style="justify-content:flex-start">
+      <button class="btn btn-g" data-a="meu-perfil">Meu perfil</button>
+      <button class="btn btn-g" data-a="minha-senha">Trocar senha</button>
+      <button class="btn btn-d" data-a="sair">Sair</button></div>` : ''}
+    <div class="modal-acts"><button class="btn btn-n" data-a="fechar">Fechar</button></div>`);
+}
+
+function modalTurma(t) {
+  const novo = !t;
+  t = t || { codigo: '', ano_escolar: '5º ano', turno: 'Vespertino', ano_letivo: anoLetivo(), professor_id: '' };
+  const anos = ['Pré I', 'Pré II', '1º ano', '2º ano', '3º ano', '4º ano', '5º ano'];
+  const turnos = ['Matutino', 'Vespertino', 'Integral', 'Noturno'];
+  const profs = (S.dados.usuarios || []).filter(u => u.perfil === 'prof');
+  abrirModal(`<form id="f-turma" data-id="${h(t.turma_id || '')}"><h2>${novo ? 'Nova turma' : 'Editar turma ' + h(t.codigo)}</h2><p class="sub">${gestao() ? 'Defina também o(a) professor(a) responsável.' : 'A turma fica vinculada a você.'}</p>
+    <div class="f-row"><div class="f"><label for="tu-cod">Código</label><input id="tu-cod" value="${h(t.codigo)}" placeholder="501" required></div>
+      <div class="f"><label for="tu-ano">Ano letivo</label><input id="tu-ano" type="number" value="${h(t.ano_letivo)}"></div></div>
+    <div class="f-row"><div class="f"><label for="tu-serie">Ano escolar</label><select id="tu-serie">${anos.map(a => `<option ${a === t.ano_escolar ? 'selected' : ''}>${a}</option>`).join('')}</select></div>
+      <div class="f"><label for="tu-turno">Turno</label><select id="tu-turno">${turnos.map(a => `<option ${a === t.turno ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
+    ${gestao() ? `<div class="f"><label for="tu-prof">Professor(a)</label><select id="tu-prof"><option value="">Sem professor(a)</option>${profs.map(p => `<option value="${h(p.user_id)}" ${p.user_id === t.professor_id ? 'selected' : ''}>${h(p.nome)}</option>`).join('')}</select></div>` : ''}
+    <div class="erro-msg" id="tu-erro"></div>
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="tu-btn">Salvar turma</button></div></form>`);
+}
+
+function modalAluno(a) {
+  const novo = !a;
+  a = a || { nome: '', numero: '', aee: false, obs_cadastro: '', situacao: 'novo' };
+  const aee = a.aee === true || a.aee === 'TRUE';
+  abrirModal(`<form id="f-aluno" data-id="${h(a.aluno_id || '')}"><h2>${novo ? 'Adicionar aluno' : 'Aluno'}</h2><p class="sub">${novo ? 'Para a turma ' + h(turma(S.turmaId)?.codigo) : h(a.nome)}</p>
+    <div class="f"><label for="al-nome">Nome completo</label><input id="al-nome" value="${h(a.nome)}" required></div>
+    <div class="f-row"><div class="f"><label for="al-num">Nº na chamada</label><input id="al-num" type="number" value="${h(a.numero)}"></div>
+      <div class="f"><label for="al-sit">Situação</label><select id="al-sit">${Object.entries(SITUACOES).filter(([k]) => k !== 'inativo').map(([k, v]) => `<option value="${k}" ${k === a.situacao ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      ${!gestao() && !novo ? '<span class="hint">Transferência e remanejamento viram pedido para a coordenação.</span>' : ''}</div></div>
+    <label class="check"><input type="checkbox" id="al-aee" ${aee ? 'checked' : ''}> Atendido pelo AEE</label>
+    <div class="f"><label for="al-obs">Observação de cadastro</label><input id="al-obs" value="${h(a.obs_cadastro)}" placeholder="Ex.: em investigação, chegou em março…"></div>
+    <div class="erro-msg" id="al-erro"></div>
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="al-btn">Salvar</button></div></form>`);
+}
+
+/* Importação do PGEM */
+let IMPORT = null;
+function modalImportar() {
+  IMPORT = null;
+  abrirModal(`<h2>Importar alunos do PGEM</h2><p class="sub">Envie o PDF "Boletim do Professor" da turma. Só nome, número e situação são lidos; notas e faltas são descartadas.</p>
+    <label class="drop" for="imp-file">${I.up}<b>Escolher o PDF do Boletim</b>ou arraste o arquivo para cá</label>
+    <input type="file" id="imp-file" accept="application/pdf,.pdf" class="hidden">
+    <div style="text-align:center;margin:14px 0 6px;font-size:13px;color:var(--mute)">ou cole a lista de nomes, um por linha</div>
+    <div class="f"><textarea id="imp-texto" rows="4" placeholder="1 ALICE …&#10;2 ANTONIA …"></textarea></div>
+    <div class="erro-msg" id="imp-erro"></div>
+    <div class="modal-acts"><button class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-n" data-a="imp-texto">Usar lista colada</button></div>`, true);
+  const drop = document.querySelector('.drop');
+  ['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.style.borderColor = 'var(--teal)'; }));
+  drop.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) lerPdf(f); });
+  $('#imp-file').addEventListener('change', e => { const f = e.target.files[0]; if (f) lerPdf(f); });
+}
+
+async function lerPdf(arquivo) {
+  const drop = document.querySelector('.drop');
+  drop.innerHTML = '<span class="spin" style="display:inline-block;border-color:#cfe;border-top-color:var(--teal);width:26px;height:26px"></span><b>Lendo o PDF…</b>';
+  try {
+    const r = await FluirImportadorPGEM.importarPdf(arquivo);
+    mostrarPrevia(r);
+  } catch (e) {
+    $('#imp-erro').textContent = e.message || 'Não foi possível ler o PDF.';
+    drop.innerHTML = `${I.up}<b>Escolher o PDF do Boletim</b>tente novamente`;
+    tremer($('.modal'));
+  }
+}
+
+function mostrarPrevia(r) {
+  const t = turma(S.turmaId);
+  const existentes = new Set(alunosDa(t.turma_id, false).map(a => FluirImportadorPGEM.normalizarNome(a.nome)));
+  r.alunos.forEach(a => { a.marcado = a.situacao === 'ativo'; a.ja = existentes.has(FluirImportadorPGEM.normalizarNome(a.nome)); });
+  IMPORT = r;
+  const cab = r.turma || {};
+  const aviso = cab.turma && String(cab.turma) !== String(t.codigo)
+    ? `<div style="margin-top:6px;color:#8a5300">O boletim é da turma <b>${h(cab.turma)}/${h(cab.ano)}</b> e será importado na turma <b>${h(t.codigo)}/${h(t.ano_letivo)}</b>. Aprovados vêm marcados; retidos e transferidos ficam desmarcados.</div>` : '';
+  const sitChip = a => {
+    const cls = a.situacao === 'ativo' ? 'c-lido' : (a.situacao === 'retido' ? 'c-env' : 'c-sit');
+    return `<span class="chip ${cls}">${h(a.situacao_pgem === 'LISTA' ? 'Lista' : a.situacao_pgem.charAt(0) + a.situacao_pgem.slice(1).toLowerCase())}</span>`;
+  };
+  $('.modal').innerHTML = `<h2>Conferir antes de importar</h2>
+    <p class="sub">Desmarque quem não deve entrar na turma ${h(t.codigo)}.</p>
+    ${cab.turma ? `<div class="imp-head"><b>${h(cab.escola || 'Boletim PGEM')}</b><br>Turma <b>${h(cab.turma)}</b> · ${h(cab.serie)} · ${h(cab.ano)} · ${h(cab.turno)} · Prof. ${h(cab.professor)}${r.duplicadosRemovidos ? `<br>${r.duplicadosRemovidos} nome(s) repetido(s) no boletim foram unificados.` : ''}${aviso}</div>` : ''}
+    <div class="imp-list">${r.alunos.map((a, i) => `<label class="imp-row"><input type="checkbox" data-c="imp" data-i="${i}" ${a.marcado ? 'checked' : ''}><span class="num">${h(a.numero)}</span><span class="nm">${h(a.nome)}${a.ja ? ' <small style="color:var(--teal)">já está na turma</small>' : ''}</span>${sitChip(a)}</label>`).join('')}</div>
+    <div class="erro-msg" id="imp-erro" style="margin-top:10px"></div>
+    <div class="modal-acts"><button class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" data-a="imp-confirmar" id="imp-btn">Importar <span id="imp-n">${r.alunos.filter(a => a.marcado).length}</span> aluno(s)</button></div>`;
+}
+
+function modalUsuario() {
+  const ts = turmas();
+  abrirModal(`<form id="f-usuario"><h2>Novo usuário</h2><p class="sub">A pessoa entra com o nome e a senha inicial mostrada a seguir, e troca a senha no primeiro acesso.</p>
+    <div class="f"><label for="us-nome">Nome completo</label><input id="us-nome" required></div>
+    <div class="f-row"><div class="f"><label for="us-perfil">Perfil</label><select id="us-perfil"><option value="prof">Professor(a)</option><option value="coord">Orientação / Coordenação</option>${user().perfil === 'dir' ? '<option value="dir">Direção</option>' : ''}</select></div>
+      <div class="f"><label for="us-turma">Turma (professor)</label><select id="us-turma"><option value="">Nenhuma</option>${ts.map(t => `<option value="${h(t.turma_id)}">${h(t.codigo)} · ${h(t.turno)}</option>`).join('')}</select></div></div>
+    <div class="erro-msg" id="us-erro"></div>
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="us-btn">Criar usuário</button></div></form>`);
+}
+
+function modalSenhaInicial(nome, senha) {
+  abrirModal(`<h2>Senha inicial</h2><p class="sub">${h(nome)}</p>
+    <div class="imp-head" style="font-size:16px;text-align:center">Senha: <b style="font-size:24px;letter-spacing:.06em">${h(senha)}</b></div>
+    <p style="font-size:14px;color:var(--ink-2)">Entregue esta senha à pessoa. No primeiro acesso o Fluir pede uma senha nova.</p>
+    <div class="modal-acts"><button class="btn btn-n" data-a="fechar">Entendi</button></div>`);
+}
+
+function modalTrocarSenha() {
+  abrirModal(`<form id="f-senha2"><h2>Trocar senha</h2><p class="sub">Pelo menos 6 caracteres.</p>
+    <div class="f"><label for="s2-atual">Senha atual</label><input id="s2-atual" type="password" required></div>
+    <div class="f"><label for="s2-nova">Nova senha</label><input id="s2-nova" type="password" minlength="6" required></div>
+    <div class="erro-msg" id="s2-erro"></div>
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="s2-btn">Salvar</button></div></form>`);
+}
+
+/* ═════════════════════ AÇÕES ═════════════════════ */
+
+const ACOES = {
+  tentar: () => { ir('carregando'); recarregar(); },
+  config: modalConfig,
+  'config-servidor': modalConfig,
+  fechar: fecharModal,
+  sair: () => { fecharModal(); try { sessionStorage.removeItem('fluir_nav'); } catch (e) {} Fluir.sair(); S.dados = null; S.erroLogin = ''; ir('login'); },
+  'meu-perfil': () => abrirModal(telaPerfil(false)),
+  'minha-senha': modalTrocarSenha,
+  usuarios: () => ir('usuarios'),
+  'novo-usuario': modalUsuario,
+  home: () => { S.abertos = {}; ir('home'); },
+  'abrir-turma': el => { S.turmaId = el.dataset.id; S.aba = 'lanc'; S.abertos = {}; ir('turma'); },
+  aba: el => { S.aba = el.dataset.id; render(); },
+  'nova-turma': () => modalTurma(null),
+  'editar-turma': () => modalTurma(turma(S.turmaId)),
+  'novo-aluno': () => modalAluno(null),
+  'editar-aluno': el => modalAluno((S.dados.alunos || []).find(a => a.aluno_id === el.dataset.id)),
+  importar: modalImportar,
+
+  async testar(el) {
+    const res = $('#cfg-res'); const url = $('#cfg-url').value.trim();
+    const antigo = Fluir.servidor(); Fluir.servidor(url);
+    ocupado(el, true, 'Testando');
+    try { const r = await Fluir.ping(); res.innerHTML = `<span style="color:var(--ok);font-weight:600">Conectado · API ${h(r.versao)}</span>`; }
+    catch (e) { res.innerHTML = `<span style="color:var(--bad);font-weight:600">${h(e.message)}</span>`; Fluir.servidor(antigo); }
+    ocupado(el, false);
+  },
+  'salvar-url': () => { const url = $('#cfg-url').value.trim(); if (!/^https:\/\//.test(url)) return toast('Endereço inválido.', 'erro'); Fluir.servidor(url); toast('Endereço salvo.', 'ok'); },
+
+  nivel(el) {
+    const row = el.closest('[data-aluno]'); const id = row.dataset.aluno; const n = el.dataset.n;
+    const rasc = rascunho(S.turmaId, S.mes) || {};
+    const atual = estadoLancamento(S.turmaId, S.mes).valores[id] || {};
+    const novo = atual.nivel === n ? '' : n;
+    rasc[id] = Object.assign({}, atual, rasc[id] || {}, { nivel: novo });
+    salvarRascunho(S.turmaId, S.mes, rasc);
+    row.querySelectorAll('.nv').forEach(b => b.classList.toggle('on', b.dataset.n === novo));
+    row.classList.toggle('feito', !!novo);
+    row.querySelector('[data-nivel-nome]').textContent = novo ? NIVEL[novo].nome : 'Sem nível neste mês';
+    vibra(12);
+    atualizarProgresso();
+  },
+  obs(el) {
+    const row = el.closest('[data-aluno]'); const box = row.querySelector('.obs');
+    const abrir = box.classList.contains('hidden');
+    box.classList.toggle('hidden', !abrir); S.abertos[row.dataset.aluno] = abrir;
+    el.textContent = abrir ? 'Ocultar observações' : 'Observação e justificativa';
+    if (abrir) box.querySelector('textarea').focus();
+  },
+
+  async enviar(el) {
+    const t = turma(S.turmaId), alunos = alunosDa(t.turma_id);
+    const { valores } = estadoLancamento(t.turma_id, S.mes);
+    const regs = alunos.filter(a => valores[a.aluno_id] && (valores[a.aluno_id].nivel || valores[a.aluno_id].observacao || valores[a.aluno_id].justificativa))
+      .map(a => Object.assign({ aluno_id: a.aluno_id }, valores[a.aluno_id]));
+    const semNivel = alunos.length - regs.filter(r => r.nivel).length;
+    if (!regs.length) { toast('Marque o nível de pelo menos um aluno.', 'erro'); tremer($('#lista-lanc')); return; }
+    if (semNivel > 0 && !confirm(`${semNivel} aluno(s) ainda sem nível em ${mesNome(S.mes)}. Enviar assim mesmo? Você pode completar e reenviar depois.`)) return;
+    ocupado(el, true, 'Enviando');
+    $('#timeline').outerHTML = timelineHtml(statusTurmaMes(t.turma_id, S.mes), true);
+    try {
+      await Fluir.salvarEscrita(t.turma_id, S.mes, regs);
+      apagarRascunho(t.turma_id, S.mes);
+      await recarregar();
+      const chip = document.querySelector('#timeline .st:nth-of-type(2)');
+      if (chip) chip.classList.add('pulse');
+      confete(semNivel ? 18 : 50); vibra([20, 40, 20]);
+      toast(semNivel ? `Lançamento recebido (${regs.filter(r => r.nivel).length}/${alunos.length}).` : 'Lançamento completo recebido pela escola!', 'ok');
+    } catch (e) {
+      ocupado(el, false);
+      $('#timeline').outerHTML = timelineHtml(statusTurmaMes(t.turma_id, S.mes));
+      toast(e.rede ? 'Sem conexão. O lançamento ficou guardado neste aparelho; envie quando a internet voltar.' : e.message, 'erro');
+    }
+  },
+  async 'marcar-lido'(el) {
+    ocupado(el, true, 'Marcando');
+    try { await Fluir.marcarLido(S.turmaId, S.mes); await recarregar(); toast('Lançamento marcado como lido. O professor vê o retorno.', 'ok'); }
+    catch (e) { ocupado(el, false); toast(e.message, 'erro'); }
+  },
+
+  'imp-texto': () => {
+    const r = FluirImportadorPGEM.importarTexto($('#imp-texto').value);
+    if (!r.alunos.length) { $('#imp-erro').textContent = 'Cole pelo menos um nome.'; return tremer($('.modal')); }
+    mostrarPrevia(r);
+  },
+  async 'imp-confirmar'(el) {
+    const sel = IMPORT.alunos.filter(a => a.marcado).map(a => ({ numero: a.numero, nome: a.nome, situacao: 'ativo' }));
+    if (!sel.length) { $('#imp-erro').textContent = 'Marque pelo menos um aluno.'; return tremer($('.modal')); }
+    ocupado(el, true, 'Importando');
+    try {
+      const r = await Fluir.importarAlunos(S.turmaId, sel);
+      fecharModal(); await recarregar(); confete(30);
+      toast(`${r.novos} aluno(s) novo(s), ${r.atualizados} atualizado(s).`, 'ok');
+    } catch (e) { ocupado(el, false); $('#imp-erro').textContent = e.message; }
+  },
+
+  async comentar(el) {
+    const texto = $('#c-texto').value.trim();
+    if (!texto) return tremer($('#c-texto'));
+    ocupado(el, true, 'Enviando');
+    try {
+      await Fluir.comentar({ turma_id: S.turmaId, mes_ref: S.mes, alvo_tipo: 'turma', alvo_id: S.turmaId, texto, marcador: $('#c-marc') ? $('#c-marc').value : '' });
+      await recarregar(); toast('Comentário enviado.', 'ok');
+    } catch (e) { ocupado(el, false); toast(e.message, 'erro'); }
+  },
+  async sol(el) {
+    const aceitar = el.dataset.ok === '1';
+    const resposta = aceitar ? '' : (prompt('Motivo da recusa (opcional):') || '');
+    ocupado(el, true, '…');
+    try { await Fluir.resolverSolicitacao(el.dataset.id, aceitar, resposta); await recarregar(); toast(aceitar ? 'Pedido aceito.' : 'Pedido recusado.', 'ok'); }
+    catch (e) { ocupado(el, false); toast(e.message, 'erro'); }
+  },
+  async redefinir(el) {
+    const nome = el.closest('.aluno').querySelector('.nm').firstChild.textContent;
+    if (!confirm(`Redefinir a senha de ${nome}? A pessoa vai precisar criar uma nova no próximo acesso.`)) return;
+    ocupado(el, true, '…');
+    try { const r = await Fluir.redefinirSenha(el.dataset.id); ocupado(el, false); modalSenhaInicial(nome, r.senha_inicial); }
+    catch (e) { ocupado(el, false); toast(e.message, 'erro'); }
+  }
+};
+
+function atualizarProgresso() {
+  const t = turma(S.turmaId); const alunos = alunosDa(t.turma_id);
+  const { valores } = estadoLancamento(t.turma_id, S.mes);
+  const n = alunos.filter(a => valores[a.aluno_id]?.nivel).length;
+  $('#prog-n').textContent = `${n}/${alunos.length}`;
+  $('#prog-bar').style.width = (alunos.length ? n / alunos.length * 100 : 0) + '%';
+  $('#env-info').textContent = 'Há alterações não enviadas, guardadas neste aparelho.';
+  if (n === alunos.length && alunos.length) { $('#btn-enviar').animate && $('#btn-enviar').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 400 }); }
+}
+
+/* ── Formulários ── */
+const FORMS = {
+  async 'f-login'(f) {
+    const btn = $('#l-btn'), nome = $('#l-nome').value.trim(), senha = $('#l-senha').value;
+    S.erroLogin = '';
+    ocupado(btn, true, 'Entrando');
+    try {
+      await Fluir.entrar(nome, senha);
+      S.view = 'carregando'; render(); await recarregar();
+    } catch (e) {
+      ocupado(btn, false); $('#l-erro').textContent = e.rede ? 'Sem conexão com o servidor. Verifique a internet.' : e.message; tremer(f);
+    }
+  },
+  async 'f-senha'(f) {
+    const atual = $('#s-atual').value, nova = $('#s-nova').value, conf = $('#s-conf').value;
+    if (nova !== conf) { $('#s-erro').textContent = 'As senhas novas não conferem.'; return tremer(f); }
+    const btn = $('#s-btn'); ocupado(btn, true, 'Salvando');
+    try { await Fluir.trocarSenha(atual, nova); toast('Senha criada.', 'ok'); S.view = 'carregando'; await recarregar(); }
+    catch (e) { ocupado(btn, false); $('#s-erro').textContent = e.message; tremer(f); }
+  },
+  async 'f-senha2'(f) {
+    const btn = $('#s2-btn'); ocupado(btn, true, 'Salvando');
+    try { await Fluir.trocarSenha($('#s2-atual').value, $('#s2-nova').value); fecharModal(); toast('Senha alterada.', 'ok'); }
+    catch (e) { ocupado(btn, false); $('#s2-erro').textContent = e.message; tremer(f); }
+  },
+  async 'f-perfil'(f) {
+    const btn = $('#p-btn'); ocupado(btn, true, 'Salvando');
+    try {
+      await Fluir.salvarPerfil({ nome: $('#p-nome').value, email: $('#p-email').value, telefone: $('#p-tel').value, matricula: $('#p-mat').value });
+      fecharModal(); toast('Perfil salvo.', 'ok'); await recarregar();
+    } catch (e) { ocupado(btn, false); $('#p-erro').textContent = e.message; tremer(f); }
+  },
+  async 'f-turma'(f) {
+    const btn = $('#tu-btn'); ocupado(btn, true, 'Salvando');
+    const d = { turma_id: f.dataset.id || undefined, codigo: $('#tu-cod').value.trim(), ano_letivo: $('#tu-ano').value, ano_escolar: $('#tu-serie').value, turno: $('#tu-turno').value };
+    if ($('#tu-prof')) d.professor_id = $('#tu-prof').value;
+    try { const r = await Fluir.salvarTurma(d); fecharModal(); await recarregar(); toast(`Turma ${r.turma.codigo} salva.`, 'ok'); if (!f.dataset.id) { S.turmaId = r.turma.turma_id; S.aba = 'alunos'; ir('turma'); } }
+    catch (e) { ocupado(btn, false); $('#tu-erro').textContent = e.message; tremer(f); }
+  },
+  async 'f-aluno'(f) {
+    const btn = $('#al-btn'); ocupado(btn, true, 'Salvando');
+    const d = { aluno_id: f.dataset.id || undefined, turma_id: S.turmaId, nome: $('#al-nome').value, numero: $('#al-num').value, situacao: $('#al-sit').value, aee: $('#al-aee').checked, obs_cadastro: $('#al-obs').value };
+    try {
+      const r = await Fluir.salvarAluno(d); fecharModal(); await recarregar();
+      toast(r.pendente ? 'Pedido enviado à coordenação.' : 'Aluno salvo.', 'ok');
+    } catch (e) { ocupado(btn, false); $('#al-erro').textContent = e.message; tremer(f); }
+  },
+  async 'f-usuario'(f) {
+    const btn = $('#us-btn'); ocupado(btn, true, 'Criando');
+    const t = $('#us-turma').value;
+    try {
+      const r = await Fluir.salvarUsuario({ nome: $('#us-nome').value, perfil: $('#us-perfil').value, turmas_ids: t ? [t] : [] });
+      await recarregar(); modalSenhaInicial(r.usuario.nome, r.senha_inicial);
+    } catch (e) { ocupado(btn, false); $('#us-erro').textContent = e.message; tremer(f); }
+  }
+};
+
+/* ── Eventos globais ── */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el || el.disabled) return;
+  const fn = ACOES[el.dataset.a];
+  if (fn) { e.preventDefault(); fn(el); }
+});
+document.addEventListener('submit', e => {
+  const fn = FORMS[e.target.id];
+  if (fn) { e.preventDefault(); fn(e.target); }
+});
+document.addEventListener('change', e => {
+  const c = e.target.dataset.c;
+  if (c === 'mes-home' || c === 'mes-turma') { S.mes = e.target.value; S.abertos = {}; render(); }
+  if (c === 'imp') { IMPORT.alunos[+e.target.dataset.i].marcado = e.target.checked; $('#imp-n').textContent = IMPORT.alunos.filter(a => a.marcado).length; }
+});
+document.addEventListener('input', e => {
+  const c = e.target.dataset.c;
+  if (c === 'observacao' || c === 'justificativa') {
+    const id = e.target.closest('[data-aluno]').dataset.aluno;
+    const rasc = rascunho(S.turmaId, S.mes) || {};
+    const atual = estadoLancamento(S.turmaId, S.mes).valores[id] || {};
+    rasc[id] = Object.assign({}, atual, rasc[id] || {}, { [c]: e.target.value });
+    salvarRascunho(S.turmaId, S.mes, rasc);
+    $('#env-info').textContent = 'Há alterações não enviadas, guardadas neste aparelho.';
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharModal(); });
+
+if ('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+window.FluirApp = { S, render, recarregar };
+iniciar();
+})();
+
+</script>
+</body>
+</html>
