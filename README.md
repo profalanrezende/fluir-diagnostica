@@ -28,7 +28,7 @@ O **Fluir Diagnóstica** é o aplicativo de gestão pedagógica do **Ecossistema
 
 O professor lança. A coordenação acompanha e devolve. A direção enxerga a escola inteira. Tudo sincronizado na nuvem, sem planilhas soltas, sem papel perdido e sem retrabalho.
 
-> 🎓 Produto desenvolvido no **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
+> 🎓 Produto desenvolvido para o **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
 
 ---
 
@@ -173,18 +173,6 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
 
 </details>
 
-<details>
-<summary><b>2 · Aplicativo (GitHub Pages)</b></summary>
-
-<br>
-
-1. Envie os arquivos desta pasta para a raiz do repositório.
-2. **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
-3. Em cerca de um minuto, o app estará no ar em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
-4. No app: ⚙️ **Configurações → endereço do servidor → Testar conexão**.
-
-</details>
-
 ### 📁 Arquivos
 
 ```
@@ -208,7 +196,7 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
 
 ---
 
-## 🗺️ Roteiro
+## 🗺️ Roteiro de Atualizações
 
 - [x] Servidor na nuvem, login seguro e importação do PGEM
 - [x] Lançamento mensal da escrita com status de envio
