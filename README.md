@@ -2,7 +2,7 @@
 
 # 🌊 Fluir Diagnóstica
 
-### Escrita e fluência leitora, do lançamento em sala à gestão da escola
+### Escrita e fluência leitora, do lançamento em sala à gestão da escola!
 
 *Cada aluno visto mês a mês. Cada turma acompanhada. Cada decisão baseada em dados.*
 
