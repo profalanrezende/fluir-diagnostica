@@ -239,6 +239,23 @@ main{max-width:1040px;margin:0 auto;padding:22px 18px 40px}
   .tab{padding:10px 10px;font-size:13px}
   .tab .lg{display:none}
 }
+/* v1.1 · gestão somente leitura, comentários por aluno, zona de risco, leitura */
+.nv:disabled{cursor:default;opacity:1}
+.nv:disabled:not(.on){opacity:.45}
+.aviso-gestao{display:flex;gap:10px;align-items:flex-start;background:#eef6ff;border:1px solid #cfe0f7;color:#1c3d6e;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+.aviso-gestao svg{width:18px;height:18px;flex:none;margin-top:1px}
+.row .chip svg,.pedido svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.pedido{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff8eb;border:1px solid #f6dfb0;font-size:13.5px;animation:pop .35s ease}
+.pedido-acts{display:flex;gap:6px}
+.mini-cmts{margin-top:10px;display:grid;gap:6px}
+.mini-cmt{font-size:13px;padding:8px 12px;border-radius:10px;background:#f4f7fb;border-left:3px solid var(--ink-2)}
+.mini-cmt.gestao{border-left-color:var(--teal);background:#eefaf7}
+.mini-cmt small{color:var(--mute)}
+.zona-risco{margin-top:18px;padding:14px;border-radius:12px;border:1px solid #f3c4c4;background:#fff5f5}
+.zona-risco p{font-size:13px;color:var(--ink-2);margin:4px 0 10px}
+.btn-leitura{background:linear-gradient(135deg,#f97316,#ef4444);box-shadow:0 6px 16px -6px rgba(239,68,68,.6)}
+.btn-leitura svg{width:14px;height:14px}
+.btn-leitura:hover{filter:brightness(1.08)}
 
 </style>
 </head>
@@ -389,7 +406,8 @@ main{max-width:1040px;margin:0 auto;padding:22px 18px 40px}
     pendencias: mes_ref => chamar('pendencias', { mes_ref }),
     salvarUsuario: d => chamar('salvarUsuario', d),
     redefinirSenha: user_id => chamar('redefinirSenha', { user_id }),
-    salvarConfig: d => chamar('salvarConfig', d)
+    salvarConfig: d => chamar('salvarConfig', d),
+    limparHistorico: (senha) => chamar('limparHistorico', { confirmacao: 'LIMPAR', senha })
   };
 
   const Fluir = Object.assign({
@@ -551,7 +569,7 @@ main{max-width:1040px;margin:0 auto;padding:22px 18px 40px}
 (function () {
 'use strict';
 
-const VERSAO = '1.0.0-s1';
+const VERSAO = '1.1.0';
 const SERVIDOR_PADRAO = 'https://script.google.com/macros/s/AKfycbxcL1bOAWqSQ8yK5EPiojRxk_TSOn0ZSWsqppOy1S9zepERBL9_xU5BShPugqhirZT_/exec';
 if (!Fluir.servidor()) Fluir.servidor(SERVIDOR_PADRAO);
 
@@ -579,6 +597,8 @@ const I = {
   up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3-3 3 3"/></svg>',
   send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/></svg>'
 };
 
@@ -656,11 +676,16 @@ function salvarRascunho(t, m, r) { try { localStorage.setItem(kRasc(t, m), JSON.
 function apagarRascunho(t, m) { try { localStorage.removeItem(kRasc(t, m)); } catch (e) {} }
 
 function estadoLancamento(t, m) {
-  const base = {};
-  escritaDe(t, m).forEach(r => base[r.aluno_id] = { nivel: r.nivel || '', observacao: r.observacao || '', justificativa: r.justificativa || '' });
+  const base = {}, servidorEm = {};
+  escritaDe(t, m).forEach(r => { base[r.aluno_id] = { nivel: r.nivel || '', observacao: r.observacao || '', justificativa: r.justificativa || '' }; servidorEm[r.aluno_id] = String(r.atualizado_em || ''); });
   const rasc = rascunho(t, m);
-  if (rasc) Object.keys(rasc).forEach(id => base[id] = Object.assign({}, base[id] || {}, rasc[id]));
-  return { valores: base, sujo: !!rasc };
+  let sujo = false;
+  // O rascunho só vale para o que foi mexido DEPOIS da última versão do servidor (ex.: pedido aceito pela gestão vence o rascunho antigo).
+  if (rasc) Object.keys(rasc).forEach(id => {
+    if (servidorEm[id] && String(rasc[id].em || '') <= servidorEm[id]) return;
+    base[id] = Object.assign({}, base[id] || {}, rasc[id]); sujo = true;
+  });
+  return { valores: base, sujo };
 }
 
 /* ── Toasts e efeitos ── */
@@ -699,6 +724,7 @@ async function iniciar() {
   window.addEventListener('online', () => { if (S.offline && user()) recarregar(true); });
   if (!user()) { S.view = 'login'; return render(); }
   S.view = 'carregando'; render();
+  try { await Fluir.enviarFila(); } catch (e) {}
   await recarregar();
 }
 
@@ -849,7 +875,7 @@ function telaTurma() {
   const corpo = S.aba === 'alunos' ? abaAlunos(t) : (S.aba === 'com' ? abaComentarios(t) : abaLancamento(t));
   return moldura('home', `
     <div class="page-h"><div><h1>Turma ${h(t.codigo)}</h1><p>${h(t.ano_escolar)} · ${h(t.turno)} · ${h(t.ano_letivo)} · ${h(nomeUsuario(t.professor_id))}</p></div>
-      <button class="btn btn-g btn-s" data-a="editar-turma">Editar turma</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${user().perfil === 'prof' ? `<button class="btn btn-p btn-s btn-leitura" data-a="leitura">${I.play} Tirar fluência</button>` : ''}<button class="btn btn-g btn-s" data-a="editar-turma">Editar turma</button></div></div>
     <div class="tabs">${abas.map(([id, nm]) => `<button class="tab ${S.aba === id ? 'on' : ''}" data-a="aba" data-id="${id}">${nm}${id === 'com' && nCom ? `<span class="n">${nCom}</span>` : ''}</button>`).join('')}</div>
     ${corpo}`);
 }
@@ -869,8 +895,11 @@ function abaLancamento(t) {
   const preenchidos = alunos.filter(a => valores[a.aluno_id]?.nivel).length;
   const pct = alunos.length ? Math.round(preenchidos / alunos.length * 100) : 0;
   const opcoesMes = mesesLetivos().map(m => `<option value="${m}" ${m === mes ? 'selected' : ''}>${mesNome(m)}</option>`).join('');
-  const podeLancar = user().perfil === 'prof' || gestao();
+  const podeLancar = user().perfil === 'prof';
+  const cmtsAluno = id => (S.dados.comentarios || []).filter(c => c.alvo_tipo === 'aluno' && c.alvo_id === id && (!c.mes_ref || c.mes_ref === mes)).sort((a, b) => String(a.criado_em).localeCompare(String(b.criado_em)));
+  const pedidosAluno = id => (S.dados.solicitacoes || []).filter(x => x.tipo === 'alterar_nivel' && x.alvo_id === id && x.status === 'aberta' && String(x.detalhe).split(' · ')[1] === mes);
 
+  const aviso = gestao() ? `<div class="aviso-gestao">${I.chat}<span>Você está vendo o lançamento do professor. Para pedir uma mudança, use <b>Comentar</b> ou <b>Pedir alteração de nível</b> no aluno, ou o <b>Comentário geral</b>.</span></div>` : '';
   if (!alunos.length) return `<div class="card vazio"><b>A turma ainda não tem alunos</b>Importe a lista do PGEM ou cadastre os alunos na aba Alunos.<div style="margin-top:16px"><button class="btn btn-p" data-a="aba" data-id="alunos">Ir para Alunos</button></div></div>`;
 
   const linhas = alunos.map(a => {
@@ -878,19 +907,28 @@ function abaLancamento(t) {
     const flu = fluenciaDe(a.aluno_id, mes);
     const ult = flu[0];
     const ant = anterior[a.aluno_id];
-    const aberto = S.abertos[a.aluno_id] || v.observacao || v.justificativa;
+    const aberto = S.abertos[a.aluno_id] || (podeLancar && (v.observacao || v.justificativa));
+    const cm = cmtsAluno(a.aluno_id), pd = pedidosAluno(a.aluno_id);
+    const pedidosHtml = pd.map(x => { const [nv, , motivo] = String(x.detalhe).split(' · ');
+      return `<div class="pedido"><span>${I.chat}<b>${h(primeiroNome(nomeUsuario(x.de_user)))}</b> pede mudar para <b style="color:var(--${h(nv)})">${h(NIVEL[nv]?.nome || nv)}</b>${motivo ? `: ${h(motivo)}` : ''}</span>
+        ${podeLancar ? `<span class="pedido-acts"><button class="btn btn-g btn-s" data-a="sol" data-id="${h(x.sol_id)}" data-ok="0">Manter</button><button class="btn btn-p btn-s" data-a="sol" data-id="${h(x.sol_id)}" data-ok="1">Aceitar</button></span>` : '<span class="chip c-env">Aguardando professor</span>'}</div>`; }).join('');
+    const cmHtml = cm.map(c => `<div class="mini-cmt ${c.perfil !== 'prof' ? 'gestao' : ''}"><b>${h(primeiroNome(nomeUsuario(c.autor_id)))}</b>${c.marcador ? ` <span class="chip c-env">${h(c.marcador)}</span>` : ''} <small>${h(fmtData(c.criado_em))}</small><div>${h(c.texto)}</div></div>`).join('');
     return `<div class="card row ${v.nivel ? 'feito' : ''}" data-aluno="${h(a.aluno_id)}">
       <div class="row-nome"><span class="num">${h(a.numero || '·')}</span><span class="nm">${h(a.nome)}${a.aee === true || a.aee === 'TRUE' ? ' <span class="chip c-aee">AEE</span>' : ''}<small data-nivel-nome>${v.nivel ? h(NIVEL[v.nivel].nome) : 'Sem nível neste mês'}</small></span></div>
       <div class="niveis">${NIVEIS.map(n => `<button class="nv ${v.nivel === n.id ? 'on' : ''}" style="--c:var(--${n.id})" data-a="nivel" data-n="${n.id}" title="${h(n.nome)}" ${podeLancar ? '' : 'disabled'}>${n.sg}</button>`).join('')}</div>
       <div class="row-ext">
         <span class="flu">Fluência no mês: ${ult ? `<b>${h(ult.ppm)} ppm</b> (${h(MODOS[ult.modo] || ult.modo)})` : '<b>—</b>'}</span>
         ${ant ? `<span>Mês anterior: <b>${h(NIVEL[ant]?.nome || ant)}</b></span>` : ''}
-        <button class="lnk" data-a="obs">${aberto ? 'Ocultar observações' : 'Observação e justificativa'}</button>
+        ${podeLancar ? `<button class="lnk" data-a="obs">${aberto ? 'Ocultar observações' : 'Observação e justificativa'}</button>`
+          : `${v.observacao || v.justificativa ? `<button class="lnk" data-a="obs">${aberto ? 'Ocultar' : 'Ver'} observação do professor</button>` : ''}
+             <button class="lnk" data-a="cmt-aluno">Comentar</button>${v.nivel ? '<button class="lnk" data-a="pedir-nivel">Pedir alteração de nível</button>' : ''}`}
+        ${cm.length ? `<span class="chip c-rec">${I.chat}${cm.length}</span>` : ''}
       </div>
       <div class="obs ${aberto ? '' : 'hidden'}">
-        <textarea data-c="observacao" placeholder="Observação (o que você notou na escrita)">${h(v.observacao)}</textarea>
-        <textarea data-c="justificativa" placeholder="Justificativa (por que este nível, intervenções)">${h(v.justificativa)}</textarea>
+        <textarea data-c="observacao" placeholder="Observação (o que você notou na escrita)" ${podeLancar ? '' : 'readonly'}>${h(v.observacao)}</textarea>
+        <textarea data-c="justificativa" placeholder="Justificativa (por que este nível, intervenções)" ${podeLancar ? '' : 'readonly'}>${h(v.justificativa)}</textarea>
       </div>
+      ${pedidosHtml}${cmHtml ? `<div class="mini-cmts">${cmHtml}</div>` : ''}
     </div>`;
   }).join('');
 
@@ -900,12 +938,13 @@ function abaLancamento(t) {
       <div class="prog"><div class="prog-l"><span>Preenchidos</span><b id="prog-n">${preenchidos}/${alunos.length}</b></div><div class="bar"><i id="prog-bar" data-w="${pct}" style="width:0"></i></div></div>
       ${timelineHtml(st)}
     </div>
-    <div class="legend">${NIVEIS.map(n => `<span><b style="background:var(--${n.id})">${n.sg}</b>${n.nome}</span>`).join('')}</div>
+    ${aviso}<div class="legend">${NIVEIS.map(n => `<span><b style="background:var(--${n.id})">${n.sg}</b>${n.nome}</span>`).join('')}</div>
     <div class="lista" id="lista-lanc">${linhas}</div>
     <div class="enviar-bar">
-      <div class="info" id="env-info">${sujo ? 'Há alterações não enviadas, guardadas neste aparelho.' : (st.enviadoEm ? `Último envio: ${h(fmtData(st.enviadoEm))}${st.lidoEm ? ` · lido em ${h(fmtData(st.lidoEm))} por ${h(primeiroNome(nomeUsuario(st.lidoPor)))}` : ''}` : `Prazo: ${h(fmtPrazo(st.prazo))}`)}</div>
-      ${gestao() && st.status === 'rec' ? `<button class="btn btn-g" data-a="marcar-lido">Marcar como lido</button>` : ''}
-      <button class="btn btn-p" data-a="enviar" id="btn-enviar" ${S.offline ? 'disabled' : ''}>${I.send} Enviar lançamento</button>
+      <div class="info" id="env-info">${sujo && podeLancar ? 'Há alterações não enviadas, guardadas neste aparelho.' : (st.enviadoEm ? `Último envio: ${h(fmtData(st.enviadoEm))}${st.lidoEm ? ` · lido em ${h(fmtData(st.lidoEm))} por ${h(primeiroNome(nomeUsuario(st.lidoPor)))}` : ''}` : `Prazo: ${h(fmtPrazo(st.prazo))}`)}</div>
+      ${gestao() && st.status === 'rec' ? `<button class="btn btn-p" data-a="marcar-lido">${I.check} Marcar como lido</button>` : ''}
+      ${gestao() ? `<button class="btn btn-n" data-a="cmt-geral">${I.chat} Comentário geral</button>` : ''}
+      ${podeLancar ? `<button class="btn btn-p" data-a="enviar" id="btn-enviar" ${S.offline ? 'disabled' : ''}>${I.send} Enviar lançamento</button>` : ''}
     </div>`;
 }
 
@@ -931,14 +970,15 @@ function abaComentarios(t) {
   const cmts = (S.dados.comentarios || []).filter(c => c.turma_id === t.turma_id).sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)));
   const sols = (S.dados.solicitacoes || []).filter(s => s.turma_id === t.turma_id).sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)));
   const alunoNome = id => ((S.dados.alunos || []).find(a => a.aluno_id === id) || {}).nome || '';
-  const tipoSol = { situacao_aluno: 'Mudança de situação', alterar_nivel: 'Alterar nível', cadastro: 'Cadastro' };
+  const tipoSol = { situacao_aluno: 'Mudança de situação', alterar_nivel: 'Alterar nível de escrita', cadastro: 'Cadastro' };
+  const detSol = s => s.tipo === 'alterar_nivel' ? (([nv, m, mot]) => `para ${NIVEL[nv]?.nome || nv} em ${m ? mesNome(m) : ''}${mot ? ' · ' + mot : ''}`)(String(s.detalhe).split(' · ')) : s.detalhe;
   const solHtml = sols.map(s => `<div class="card sol">
-      <div class="tx"><b>${h(tipoSol[s.tipo] || s.tipo)}</b>${s.alvo_id ? ` · ${h(alunoNome(s.alvo_id))}` : ''}<br><span style="color:var(--ink-2);font-size:13px">${h(s.detalhe)} · por ${h(primeiroNome(nomeUsuario(s.de_user)))} em ${h(fmtData(s.criado_em))}${s.resposta ? ` · resposta: ${h(s.resposta)}` : ''}</span></div>
-      ${s.status === 'aberta' && gestao() ? `<button class="btn btn-g btn-s" data-a="sol" data-id="${h(s.sol_id)}" data-ok="0">Recusar</button><button class="btn btn-p btn-s" data-a="sol" data-id="${h(s.sol_id)}" data-ok="1">Aceitar</button>`
+      <div class="tx"><b>${h(tipoSol[s.tipo] || s.tipo)}</b>${s.alvo_id ? ` · ${h(alunoNome(s.alvo_id))}` : ''}<br><span style="color:var(--ink-2);font-size:13px">${h(detSol(s))} · por ${h(primeiroNome(nomeUsuario(s.de_user)))} em ${h(fmtData(s.criado_em))}${s.resposta ? ` · resposta: ${h(s.resposta)}` : ''}</span></div>
+      ${s.status === 'aberta' && (s.tipo === 'alterar_nivel' ? user().perfil === 'prof' : gestao()) ? `<button class="btn btn-g btn-s" data-a="sol" data-id="${h(s.sol_id)}" data-ok="0">Recusar</button><button class="btn btn-p btn-s" data-a="sol" data-id="${h(s.sol_id)}" data-ok="1">Aceitar</button>`
         : `<span class="chip ${s.status === 'aberta' ? 'c-env' : (s.status === 'aceita' ? 'c-lido' : 'c-late')}">${s.status === 'aberta' ? 'Aguardando' : (s.status === 'aceita' ? 'Aceita' : 'Recusada')}</span>`}
     </div>`).join('');
   const cmtHtml = cmts.map(c => `<div class="card cmt ${c.perfil !== 'prof' ? 'gestao' : ''}">
-      <div class="cmt-h"><span><b>${h(primeiroNome(nomeUsuario(c.autor_id)))}</b> · ${h(PERFIS[c.perfil] || '')}${c.mes_ref ? ` · ${h(mesNome(c.mes_ref))}` : ''}</span><span>${h(fmtData(c.criado_em))}</span></div>
+      <div class="cmt-h"><span><b>${h(primeiroNome(nomeUsuario(c.autor_id)))}</b> · ${h(PERFIS[c.perfil] || '')}${c.alvo_tipo === 'aluno' ? ` · sobre <b>${h(alunoNome(c.alvo_id))}</b>` : ''}${c.mes_ref ? ` · ${h(mesNome(c.mes_ref))}` : ''}</span><span>${h(fmtData(c.criado_em))}</span></div>
       ${c.marcador ? `<span class="chip c-env" style="margin-bottom:6px">${h(c.marcador)}</span>` : ''}<div style="white-space:pre-wrap;font-size:14px">${h(c.texto)}</div>
     </div>`).join('');
   return `
@@ -987,7 +1027,8 @@ function modalConfig() {
     ${logado ? `<div class="modal-acts" style="justify-content:flex-start">
       <button class="btn btn-g" data-a="meu-perfil">Meu perfil</button>
       <button class="btn btn-g" data-a="minha-senha">Trocar senha</button>
-      <button class="btn btn-d" data-a="sair">Sair</button></div>` : ''}
+      <button class="btn btn-d" data-a="sair">Sair</button></div>
+    ${user().perfil === 'dir' ? `<div class="zona-risco"><b>Zona de risco</b><p>Apaga todas as turmas, alunos, lançamentos, fluências, comentários e pedidos da escola. Os usuários continuam.</p><button class="btn btn-d btn-s" data-a="limpar-hist">Limpar histórico</button></div>` : ''}` : ''}
     <div class="modal-acts"><button class="btn btn-n" data-a="fechar">Fechar</button></div>`);
 }
 
@@ -1082,6 +1123,34 @@ function modalUsuario() {
     <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="us-btn">Criar usuário</button></div></form>`);
 }
 
+function modalComentarAluno(alunoId) {
+  const a = (S.dados.alunos || []).find(x => x.aluno_id === alunoId);
+  abrirModal(`<form id="f-cmt-aluno" data-id="${h(alunoId)}"><h2>Comentar</h2><p class="sub">${h(a?.nome)} · ${h(mesNome(S.mes))}</p>
+    <div class="f"><label for="ca-texto">Comentário para o professor</label><textarea id="ca-texto" rows="4" required placeholder="Ex.: trabalhar leitura de sílabas complexas; indicar para o reforço…"></textarea></div>
+    <div class="f"><label for="ca-marc">Marcador</label><select id="ca-marc"><option value="">Nenhum</option><option>Prioridade fluência</option><option>Indicado reforço</option><option>Revisar nível</option><option>Parabéns pela evolução</option></select></div>
+    <div class="erro-msg" id="ca-erro"></div>
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="ca-btn">${I.send} Enviar</button></div></form>`);
+}
+
+function modalPedirNivel(alunoId) {
+  const a = (S.dados.alunos || []).find(x => x.aluno_id === alunoId);
+  const atual = (escritaDe(S.turmaId, S.mes).find(r => r.aluno_id === alunoId) || {}).nivel;
+  abrirModal(`<form id="f-pedir" data-id="${h(alunoId)}"><h2>Pedir alteração de nível</h2><p class="sub">${h(a?.nome)} · ${h(mesNome(S.mes))} · lançado: <b>${h(NIVEL[atual]?.nome || '—')}</b></p>
+    <div class="f"><label>Nível sugerido</label><div class="niveis" id="pn-niveis">${NIVEIS.filter(n => n.id !== atual).map(n => `<button type="button" class="nv" style="--c:var(--${n.id})" data-a="pn-nivel" data-n="${n.id}" title="${h(n.nome)}">${n.sg}</button>`).join('')}</div></div>
+    <div class="f"><label for="pn-motivo">Motivo</label><textarea id="pn-motivo" rows="3" required placeholder="O que foi observado?"></textarea><span class="hint">O professor recebe o pedido no aluno e decide se aceita.</span></div>
+    <div class="erro-msg" id="pn-erro"></div>
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-p" type="submit" id="pn-btn">${I.send} Enviar pedido</button></div></form>`);
+}
+
+function modalLimpar() {
+  abrirModal(`<form id="f-limpar"><h2 style="color:var(--bad)">Limpar histórico da escola</h2>
+    <p class="sub">Isto apaga <b>todas</b> as turmas, alunos, lançamentos de escrita, registros de fluência, comentários e pedidos. Os usuários e as senhas continuam. Não dá para desfazer.</p>
+    <div class="f"><label for="lp-conf">Digite LIMPAR</label><input id="lp-conf" autocomplete="off" required></div>
+    <div class="f"><label for="lp-senha">Sua senha</label><input id="lp-senha" type="password" autocomplete="current-password" required></div>
+    <div class="erro-msg" id="lp-erro"></div>
+    <div class="modal-acts"><button type="button" class="btn btn-g" data-a="fechar">Cancelar</button><button class="btn btn-d" type="submit" id="lp-btn">Apagar tudo</button></div></form>`);
+}
+
 function modalSenhaInicial(nome, senha) {
   abrirModal(`<h2>Senha inicial</h2><p class="sub">${h(nome)}</p>
     <div class="imp-head" style="font-size:16px;text-align:center">Senha: <b style="font-size:24px;letter-spacing:.06em">${h(senha)}</b></div>
@@ -1117,6 +1186,12 @@ const ACOES = {
   'novo-aluno': () => modalAluno(null),
   'editar-aluno': el => modalAluno((S.dados.alunos || []).find(a => a.aluno_id === el.dataset.id)),
   importar: modalImportar,
+  'cmt-aluno': el => modalComentarAluno(el.closest('[data-aluno]').dataset.aluno),
+  'pedir-nivel': el => modalPedirNivel(el.closest('[data-aluno]').dataset.aluno),
+  'cmt-geral': () => { S.aba = 'com'; render(); setTimeout(() => $('#c-texto') && $('#c-texto').focus(), 50); },
+  'pn-nivel': el => { document.querySelectorAll('#pn-niveis .nv').forEach(b => b.classList.toggle('on', b === el)); vibra(12); },
+  'limpar-hist': modalLimpar,
+  leitura: () => { location.href = `leitura.html?turma=${encodeURIComponent(S.turmaId)}&mes=${encodeURIComponent(S.mes)}`; },
 
   async testar(el) {
     const res = $('#cfg-res'); const url = $('#cfg-url').value.trim();
@@ -1133,7 +1208,7 @@ const ACOES = {
     const rasc = rascunho(S.turmaId, S.mes) || {};
     const atual = estadoLancamento(S.turmaId, S.mes).valores[id] || {};
     const novo = atual.nivel === n ? '' : n;
-    rasc[id] = Object.assign({}, atual, rasc[id] || {}, { nivel: novo });
+    rasc[id] = Object.assign({}, atual, rasc[id] || {}, { nivel: novo, em: new Date().toISOString() });
     salvarRascunho(S.turmaId, S.mes, rasc);
     row.querySelectorAll('.nv').forEach(b => b.classList.toggle('on', b.dataset.n === novo));
     row.classList.toggle('feito', !!novo);
@@ -1153,7 +1228,7 @@ const ACOES = {
     const t = turma(S.turmaId), alunos = alunosDa(t.turma_id);
     const { valores } = estadoLancamento(t.turma_id, S.mes);
     const regs = alunos.filter(a => valores[a.aluno_id] && (valores[a.aluno_id].nivel || valores[a.aluno_id].observacao || valores[a.aluno_id].justificativa))
-      .map(a => Object.assign({ aluno_id: a.aluno_id }, valores[a.aluno_id]));
+      .map(a => { const v = valores[a.aluno_id]; return { aluno_id: a.aluno_id, nivel: v.nivel || '', observacao: v.observacao || '', justificativa: v.justificativa || '' }; });
     const semNivel = alunos.length - regs.filter(r => r.nivel).length;
     if (!regs.length) { toast('Marque o nível de pelo menos um aluno.', 'erro'); tremer($('#lista-lanc')); return; }
     if (semNivel > 0 && !confirm(`${semNivel} aluno(s) ainda sem nível em ${mesNome(S.mes)}. Enviar assim mesmo? Você pode completar e reenviar depois.`)) return;
@@ -1277,6 +1352,34 @@ const FORMS = {
       toast(r.pendente ? 'Pedido enviado à coordenação.' : 'Aluno salvo.', 'ok');
     } catch (e) { ocupado(btn, false); $('#al-erro').textContent = e.message; tremer(f); }
   },
+  async 'f-cmt-aluno'(f) {
+    const btn = $('#ca-btn'); ocupado(btn, true, 'Enviando');
+    try {
+      await Fluir.comentar({ turma_id: S.turmaId, mes_ref: S.mes, alvo_tipo: 'aluno', alvo_id: f.dataset.id, texto: $('#ca-texto').value, marcador: $('#ca-marc').value });
+      fecharModal(); await recarregar(); toast('Comentário enviado ao professor.', 'ok');
+    } catch (e) { ocupado(btn, false); $('#ca-erro').textContent = e.message; tremer(f); }
+  },
+  async 'f-pedir'(f) {
+    const sel = document.querySelector('#pn-niveis .nv.on');
+    if (!sel) { $('#pn-erro').textContent = 'Escolha o nível sugerido.'; return tremer(f); }
+    const btn = $('#pn-btn'); ocupado(btn, true, 'Enviando');
+    const t = turma(S.turmaId);
+    try {
+      await Fluir.solicitar({ tipo: 'alterar_nivel', alvo_id: f.dataset.id, turma_id: S.turmaId, para_user: t.professor_id, detalhe: `${sel.dataset.n} · ${S.mes} · ${$('#pn-motivo').value.trim().replace(/ · /g, ' - ')}` });
+      fecharModal(); await recarregar(); toast('Pedido enviado ao professor.', 'ok');
+    } catch (e) { ocupado(btn, false); $('#pn-erro').textContent = e.message; tremer(f); }
+  },
+  async 'f-limpar'(f) {
+    if ($('#lp-conf').value.trim().toUpperCase() !== 'LIMPAR') { $('#lp-erro').textContent = 'Digite LIMPAR para confirmar.'; return tremer(f); }
+    const btn = $('#lp-btn'); ocupado(btn, true, 'Apagando');
+    try {
+      const r = await Fluir.limparHistorico($('#lp-senha').value);
+      try { Object.keys(localStorage).filter(k => k.startsWith('fluir_rasc_') || k.startsWith('bombaFluir_')).forEach(k => localStorage.removeItem(k)); sessionStorage.removeItem('fluir_nav'); } catch (e) {}
+      fecharModal(); S.turmaId = null; await recarregar(); ir('home');
+      const n = Object.values(r.apagados || {}).reduce((x, y) => x + y, 0);
+      toast(`Histórico apagado (${n} registro(s)). Usuários mantidos.`, 'ok');
+    } catch (e) { ocupado(btn, false); $('#lp-erro').textContent = e.message; tremer(f); }
+  },
   async 'f-usuario'(f) {
     const btn = $('#us-btn'); ocupado(btn, true, 'Criando');
     const t = $('#us-turma').value;
@@ -1309,7 +1412,7 @@ document.addEventListener('input', e => {
     const id = e.target.closest('[data-aluno]').dataset.aluno;
     const rasc = rascunho(S.turmaId, S.mes) || {};
     const atual = estadoLancamento(S.turmaId, S.mes).valores[id] || {};
-    rasc[id] = Object.assign({}, atual, rasc[id] || {}, { [c]: e.target.value });
+    rasc[id] = Object.assign({}, atual, rasc[id] || {}, { [c]: e.target.value, em: new Date().toISOString() });
     salvarRascunho(S.turmaId, S.mes, rasc);
     $('#env-info').textContent = 'Há alterações não enviadas, guardadas neste aparelho.';
   }

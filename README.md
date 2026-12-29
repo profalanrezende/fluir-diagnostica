@@ -8,7 +8,7 @@
 
 <br>
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0-0e9f8a?style=for-the-badge)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1-0e9f8a?style=for-the-badge)
 ![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-1c3d6e?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/funciona-offline-16a34a?style=for-the-badge)
 ![LGPD](https://img.shields.io/badge/LGPD-dados%20m%C3%ADnimos-2563eb?style=for-the-badge)
@@ -28,7 +28,7 @@ O **Fluir Diagnóstica** é o aplicativo de gestão pedagógica do **Ecossistema
 
 O professor lança. A coordenação acompanha e devolve. A direção enxerga a escola inteira. Tudo sincronizado na nuvem, sem planilhas soltas, sem papel perdido e sem retrabalho.
 
-> 🎓 Produto desenvolvido no e para o **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
+> 🎓 Produto desenvolvido no **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
 
 ---
 
@@ -47,7 +47,7 @@ flowchart LR
 
 | Etapa | Quem | O que acontece |
 |:---:|:---|:---|
-| **1** | 🎮 Professor | Mede a fluência dos alunos no **Fluir Leitura**, pelo menos uma vez no mês |
+| **1** | 🎮 Professor | Toca em **Tirar fluência** na turma e mede a leitura dos alunos no **Fluir Leitura**, pelo menos uma vez no mês |
 | **2** | ✍️ Professor | Lança o nível de escrita de cada aluno, com observação e justificativa |
 | **3** | 📨 Sistema | O envio percorre a linha do tempo **Enviado → Recebido → Lido** |
 | **4** | 🧑‍🏫 Coordenação | Vê quem ainda não lançou, marca como lido e devolve comentários |
@@ -76,7 +76,9 @@ flowchart LR
 
 ### 🧑‍🏫 Para a coordenação
 - Painel de **turmas pendentes** no mês
-- **Comentários com marcadores** ("Prioridade fluência", "Indicado reforço"…)
+- Visão **somente leitura** dos lançamentos: quem lança é o professor
+- **Comentário por aluno** ou **geral**, com marcadores ("Prioridade fluência", "Indicado reforço"…)
+- **Pedido de alteração de nível**: o professor aceita ou mantém
 - Cadastro e edição de **alunos novos e transferidos**
 - Aceite ou recusa de **pedidos** dos professores
 - Gestão de **usuários e senhas**
@@ -171,11 +173,24 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
 
 </details>
 
+<details>
+<summary><b>2 · Aplicativo (GitHub Pages)</b></summary>
+
+<br>
+
+1. Envie os arquivos desta pasta para a raiz do repositório.
+2. **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
+3. Em cerca de um minuto, o app estará no ar em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+4. No app: ⚙️ **Configurações → endereço do servidor → Testar conexão**.
+
+</details>
+
 ### 📁 Arquivos
 
 ```
 📦 fluir-diagnostica
- ┣ 📜 index.html              ← o aplicativo completo
+ ┣ 📜 index.html              ← Fluir Diagnóstica (gestão)
+ ┣ 🎮 leitura.html            ← Fluir Leitura (jogo Bomba de Palavras)
  ┣ 📜 manifest.webmanifest    ← instalação como app
  ┣ 📜 sw.js                   ← funcionamento offline
  ┣ 🖼️ icon.svg · icon-192.png · icon-512.png · icon-maskable-512.png
@@ -193,12 +208,13 @@ Continue lançando normalmente. O app avisa que está **offline**, guarda tudo n
 
 ---
 
-## 🗺️ Roteiro de Atualizações
+## 🗺️ Roteiro
 
 - [x] Servidor na nuvem, login seguro e importação do PGEM
 - [x] Lançamento mensal da escrita com status de envio
 - [x] Comentários, pedidos e gestão de usuários
-- [ ] **Fluir Leitura 2.0** integrado à nuvem, com nível adaptativo
+- [x] **Fluir Leitura** integrado: fluência enviada direto para a nuvem
+- [ ] Nível adaptativo ("acompanhar nível do aluno")
 - [ ] Painéis da coordenação e da direção
 - [ ] Relatórios em PDF para a Secretaria de Educação
 - [ ] Trilhas de leitura com textos inspirados no CAEd e no Saeb
