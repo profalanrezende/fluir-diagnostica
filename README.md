@@ -28,7 +28,7 @@ O **Fluir Diagnóstica** é o aplicativo de gestão pedagógica do **Ecossistema
 
 O professor lança. A coordenação acompanha e devolve. A direção enxerga a escola inteira. Tudo sincronizado na nuvem, sem planilhas soltas, sem papel perdido e sem retrabalho.
 
-> 🎓 Produto desenvolvido no **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
+> 🎓 Produto desenvolvido para o **Mestrado Profissional em Educação e Tecnologias Digitais da UniCarioca**, na linha de pesquisa *Gestão Educacional e Tecnologias Digitais*, com piloto na **E. M. Dr. Jorge Miguel Jayme** (Resende, RJ).
 
 ---
 
